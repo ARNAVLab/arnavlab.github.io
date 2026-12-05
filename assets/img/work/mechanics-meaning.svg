@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<style>
+.l{fill:none;stroke:#F4F8FC;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lt{fill:none;stroke:#F4F8FC;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.s{fill:none;stroke:#A8C6E6;stroke-width:1;opacity:.5}
+.d{stroke-dasharray:3 4}
+.a{fill:none;stroke:#FF7A59;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:#F4F8FC}.fa{fill:#FF7A59}.fb{fill:#1B3F73}.fm{fill:#2C5A93}
+</style>
+<rect width="320" height="180" fill="#1B3F73"/>
+<rect class="l fb" x="18" y="26" width="132" height="128" rx="3"/>
+<line class="s" x1="50" y1="26" x2="50" y2="154"/>
+<line class="s" x1="82" y1="26" x2="82" y2="154"/>
+<line class="s" x1="114" y1="26" x2="114" y2="154"/>
+<line class="s" x1="146" y1="26" x2="146" y2="154"/>
+<line class="s" x1="18" y1="58" x2="150" y2="58"/>
+<line class="s" x1="18" y1="90" x2="150" y2="90"/>
+<line class="s" x1="18" y1="122" x2="150" y2="122"/>
+<circle class="l fb" cx="56" cy="64" r="13"/>
+<path class="l fb" d="M104 52 L118 78 H90 Z"/>
+<rect class="l fb" x="44" y="106" width="24" height="24"/>
+<polygon class="a" points="112.0,104.0 115.5,113.1 125.3,113.7 117.7,119.9 120.2,129.3 112.0,124.0 103.8,129.3 106.3,119.9 98.7,113.7 108.5,113.1"/>
+<path class="lt" d="M70.0 72.0 Q89.5 85.3 96.0 108.0"/><path class="lt" d="M92.0 103.5 L96.0 108.0 L97.0 102.1"/>
+<path class="lt" d="M98.0 82.0 Q86.5 99.6 66.0 104.0"/><path class="lt" d="M70.7 100.3 L66.0 104.0 L71.8 105.4"/>
+<path class="a" d="M158.0 90.0 Q177.0 90.0 196.0 90.0"/><path class="a" d="M189.7 93.0 L196.0 90.0 L189.7 87.0"/>
+<rect class="l fb" x="206" y="36" width="96" height="108" rx="4"/>
+<circle class="l" cx="228" cy="60" r="11"/><path class="lt" d="M217 60 H239 M228 49 Q220 60 228 71 Q236 60 228 49"/>
+<path class="lt" d="M248 54 H290 M248 64 H282"/>
+<path class="lt" d="M218 88 H290 M218 100 H284 M218 112 H290 M218 124 H268"/>
+</svg>

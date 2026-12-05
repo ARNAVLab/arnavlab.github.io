@@ -10,7 +10,8 @@
   <meta property="og:title" content="Arnav Jhala">
   <meta property="og:description" content="Computational narrative, games and AI at NC State University.">
   <meta property="og:url" content="https://arnavlab.github.io/">
-  <meta name="theme-color" content="#F3F5F4">
+  <meta property="og:image" content="https://arnavlab.github.io/assets/img/work/cinematic-discourse.svg">
+  <meta name="theme-color" content="#1B3F73">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
@@ -21,6 +22,7 @@
     "@type": "Person",
     "name": "Arnav Jhala",
     "jobTitle": "Associate Professor of Computer Science",
+    "image": "https://arnavlab.github.io/assets/img/people/arnav-jhala.jpg",
     "affiliation": {"@type": "CollegeOrUniversity", "name": "North Carolina State University", "url": "https://www.csc.ncsu.edu/"},
     "alumniOf": [
       {"@type": "CollegeOrUniversity", "name": "North Carolina State University"},
@@ -32,7 +34,8 @@
     "sameAs": [
       "https://scholar.google.com/citations?user=8x0RJd0AAAAJ",
       "https://github.com/arnurb",
-      "https://github.com/ARNAVLab"
+      "https://github.com/ARNAVLab",
+      "https://www.linkedin.com/in/arnav"
     ]
   }
   </script>
@@ -47,7 +50,8 @@
         <ul>
           <li><a href="#research">Research</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#publications">Publications</a></li>
+          <li><a href="#publications">Papers</a></li>
+          <li><a href="#people">People</a></li>
           <li><a href="#cv">CV</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -56,42 +60,47 @@
   </header>
 
   <main id="main">
-    <section class="hero wrap" id="top" aria-labelledby="name">
-      <h1 id="name">Arnav Jhala</h1>
-      <p class="role" data-verify="Rank taken from the 2023 lab site. Update if it has changed.">Associate Professor of Computer Science, North Carolina State University</p>
+    <div class="hero-band">
+      <section class="hero wrap" id="top" aria-labelledby="name">
+        <h1 id="name">Arnav Jhala</h1>
+        <p class="role" data-verify="Rank taken from the 2023 lab site. Update if it has changed.">Associate Professor of Computer Science, North Carolina State University</p>
 
-      <div class="hero-grid">
-        <div class="hero-text">
-          <p class="intro">I study how people tell and understand stories in interactive visual media, like film and games, and build computational tools that help them do it. My group works on visual narrative, the aesthetics of play and simulated characters, lately including language-model agents.</p>
-          <ul class="quick-links">
-            <li><a href="mailto:ahjhala@ncsu.edu">Email</a></li>
-            <li><a href="https://scholar.google.com/citations?user=8x0RJd0AAAAJ">Google Scholar</a></li>
-            <li><a href="https://github.com/arnurb">GitHub</a></li>
-            <li><a href="https://github.com/ARNAVLab">Lab code</a></li>
-          </ul>
-        </div>
-
-        <figure class="storyboard" data-storyboard>
-          <div class="world-frame">
-            <canvas class="world" role="img" aria-label="A drawn street with a library, a café, a lab and a park. Small figures walk between them and stop to talk, and a red camera frame moves to whichever conversation the camera planner chooses."></canvas>
+        <div class="hero-grid">
+          <div class="hero-text">
+            <p class="intro">I study how people tell and understand stories in interactive visual media, like film and games, and build computational tools that help them do it. My group works on visual narrative, the aesthetics of play and simulated characters, lately including language-model agents.</p>
+            <ul class="quick-links">
+              <li><a href="mailto:ahjhala@ncsu.edu">Email</a></li>
+              <li><a href="https://scholar.google.com/citations?user=8x0RJd0AAAAJ">Google Scholar</a></li>
+              <li><a href="https://github.com/arnurb">GitHub</a></li>
+              <li><a href="https://github.com/ARNAVLab">Lab code</a></li>
+            </ul>
           </div>
-          <ol class="strip" aria-label="Shots chosen so far"></ol>
-          <figcaption>
-            <p>A tiny street of simulated people, filmed live by a rule-based camera planner. It picks the most interesting moment, frames the shot and adds it to the storyboard.</p>
-            <div class="controls">
-              <button type="button" data-action="toggle">Pause</button>
-              <button type="button" data-action="cut">Cut to next shot</button>
+
+          <figure class="storyboard" data-storyboard>
+            <div class="world-frame">
+              <canvas class="world" role="img" aria-label="A drawn street with a library, a café, a lab and a park. Small figures walk between them and stop to talk, and a coral camera frame moves to whichever conversation the camera planner chooses."></canvas>
             </div>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
+            <ol class="strip" aria-label="Shots chosen so far"></ol>
+            <figcaption>
+              <p>A tiny street of simulated people, filmed live by a rule-based camera planner. It picks the most interesting moment, frames the shot and adds it to the storyboard.</p>
+              <div class="controls">
+                <button type="button" data-action="toggle">Pause</button>
+                <button type="button" data-action="cut">Cut to next shot</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
 
     <section class="section wrap" id="bio" aria-labelledby="bio-title">
       <h2 id="bio-title">Bio</h2>
-      <div class="section-body">
-        <p id="bio-text">Arnav Jhala is an associate professor of computer science at North Carolina State University<span data-verify="From the 2023 lab site. Confirm this role is current.">, where he co-directs the Digital Games Research Initiative</span>. He joined NC State in August 2016 as part of the Chancellor’s Faculty Excellence Program cluster in Visual Narrative<span data-verify="From memory, not from your files. Confirm, and add years if you keep it.">, after serving on the faculty of the University of California, Santa Cruz</span>. His research investigates computational structures and methods for representing and mediating how people interpret and communicate narrative in interactive visual media such as film and games. He received his PhD (2009) and MS (2004) in computer science from NC State and his BEng in computer engineering from Gujarat University (2001).</p>
-        <button type="button" class="copy" data-copy="#bio-text">Copy bio</button>
+      <div class="section-body bio">
+        <img class="headshot" src="assets/img/people/arnav-jhala.jpg" alt="Arnav Jhala" width="400" height="600" loading="lazy" data-verify="Photo from your author profile on the 2023 lab site. Swap it if you have a newer one.">
+        <div>
+          <p id="bio-text">Arnav Jhala is an associate professor of computer science at North Carolina State University<span data-verify="From the 2023 lab site. Confirm this role is current.">, where he co-directs the Digital Games Research Initiative</span>. He joined NC State in August 2016 as part of the Chancellor’s Faculty Excellence Program cluster in Visual Narrative<span data-verify="From memory, not from your files. Confirm, and add years if you keep it.">, after serving on the faculty of the University of California, Santa Cruz</span>. His research investigates computational structures and methods for representing and mediating how people interpret and communicate narrative in interactive visual media such as film and games. He received his PhD (2009) and MS (2004) in computer science from NC State and his BEng in computer engineering from Gujarat University (2001).</p>
+          <button type="button" class="copy" data-copy="#bio-text">Copy bio</button>
+        </div>
       </div>
     </section>
 
@@ -119,38 +128,18 @@
 
     <section class="section wrap" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
-      <div class="section-body wide">
+      <div class="section-body">
         <ul class="projects">
           <li class="project">
-            <svg class="frame-art" viewBox="0 0 160 90" aria-hidden="true">
-              <line class="b" x1="0" y1="70" x2="160" y2="70"/>
-              <g class="g">
-                <circle class="f" cx="30" cy="40" r="7"/><path d="M18 70 Q18 52 30 52 Q42 52 42 70"/><path d="M27 42 q3 3 6 0"/>
-                <circle class="f" cx="64" cy="40" r="7"/><path d="M52 70 Q52 52 64 52 Q76 52 76 70"/><path d="M61 44 q3 -3 6 0"/>
-                <circle class="f" cx="98" cy="40" r="7"/><path d="M86 70 Q86 52 98 52 Q110 52 110 70"/><path d="M95 43 h6"/>
-                <circle class="f" cx="132" cy="40" r="7"/><path d="M120 70 Q120 52 132 52 Q144 52 144 70"/><path d="M129 42 q3 3 6 0"/>
-              </g>
-              <g class="dots"><circle cx="28" cy="38" r=".9"/><circle cx="32" cy="38" r=".9"/><circle cx="62" cy="38" r=".9"/><circle cx="66" cy="38" r=".9"/><circle cx="96" cy="38" r=".9"/><circle cx="100" cy="38" r=".9"/><circle cx="130" cy="38" r=".9"/><circle cx="134" cy="38" r=".9"/></g>
-              <g class="r"><ellipse class="f" cx="74" cy="17" rx="10" ry="7"/><path d="M70 23 L66 29"/><path d="M74 13 v5 M74 20.5 v.5"/></g>
-              <g class="g"><ellipse class="f" cx="110" cy="17" rx="10" ry="7"/><path d="M106 23 L102 29"/><path d="M106 17 h.5 M110 17 h.5 M114 17 h.5"/></g>
-            </svg>
+            <div class="print neg"><img src="assets/img/work/empath.webp" width="800" height="450" loading="lazy" alt="EMPATH study chart: agents' belief over six debate rounds on universal basic income, with no emotion, changing anger and constant anger."></div>
             <p class="meta">2026, ongoing</p>
             <h3>EMPATH</h3>
-            <p>Language-model agents with personalities and starting opinions debate a statement, while an emotion layer shifts with what they hear. Every message is scored for opinion and emotion to show who moves and who digs in, across 205 recorded debates so far.</p>
+            <p>Language-model agents with personalities and starting opinions debate a statement, while an emotion layer shifts with what they hear. Every message is scored for opinion and emotion to show who moves and who digs in, across 205 recorded debates so far. With Rehan Mohammed and Nitish Pravin Talekar.</p>
             <p class="links"><a href="https://github.com/ARNAVLab/EMPATH">Code</a></p>
           </li>
 
           <li class="project">
-            <svg class="frame-art" viewBox="0 0 160 90" aria-hidden="true">
-              <g class="b"><line x1="14" y1="78" x2="150" y2="78"/><line x1="14" y1="10" x2="14" y2="78"/><line x1="14" y1="44" x2="150" y2="44" stroke-dasharray="2 3"/></g>
-              <g class="g">
-                <polyline points="14,16 40,22 66,30 92,36 118,40 148,42"/>
-                <polyline points="14,70 40,64 66,56 92,50 118,47 148,46"/>
-                <polyline points="14,28 40,32 66,38 92,41 118,43 148,44"/>
-                <polyline points="14,58 40,55 66,51 92,48 118,46 148,45"/>
-              </g>
-              <polyline class="r" points="14,38 40,34 66,28 92,22 118,18 148,14"/>
-            </svg>
+            <div class="print neg"><img src="assets/img/work/opinion-chart.webp" width="800" height="450" loading="lazy" alt="Chart from the opinion dynamics paper: average opinion per turn in nine conversations on a controversial topic, with some groups converging and others splitting toward the extremes."></div>
             <p class="meta">2025</p>
             <h3>Multi-turn opinion dynamics</h3>
             <p>A framework for long, many-party conversations among language-model agents with rich personality models, testing how consistent they stay and how their opinions change on facts, debatable claims and controversial topics. With Nitish Pravin Talekar.</p>
@@ -158,12 +147,7 @@
           </li>
 
           <li class="project">
-            <svg class="frame-art" viewBox="0 0 160 90" aria-hidden="true">
-              <g class="b"><rect x="12" y="10" width="42" height="28"/><rect x="104" y="12" width="44" height="30"/><rect x="56" y="54" width="46" height="26"/></g>
-              <g class="g" stroke-dasharray="3 3"><path d="M40 30 Q70 40 112 30"/><path d="M30 34 Q40 60 70 64"/><path d="M120 38 Q118 62 92 66"/></g>
-              <g class="dots"><circle cx="24" cy="22" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="118" cy="24" r="3"/><circle cx="132" cy="30" r="3"/><circle cx="70" cy="66" r="3"/><circle cx="86" cy="70" r="3"/><circle cx="62" cy="38" r="3"/></g>
-              <circle class="r-fill" cx="96" cy="32" r="3.4"/>
-            </svg>
+            <div class="print neg"><img src="assets/img/work/anthology-mpss.webp" width="800" height="450" loading="lazy" alt="The multipurpose social sim in Unity: a grid of houses, workplaces and parks with agents moving between them."></div>
             <p class="meta">2022 to 2024</p>
             <h3>Anthology and the multipurpose social sim</h3>
             <p>A framework for simulating believable characters with needs, actions and places to go, plus a Unity front end that any social simulation can plug into. Led by Sasha Azad, co-advised with Chris Martens; presented at AIIDE 2022.</p>
@@ -171,15 +155,7 @@
           </li>
 
           <li class="project">
-            <svg class="frame-art" viewBox="0 0 160 90" aria-hidden="true">
-              <path class="b" d="M0 76 q8 -5 16 0 t16 0 t16 0 t16 0"/>
-              <g class="g">
-                <path class="f" d="M18 62 v-12 l9 -8 l9 8 v12 z"/><path class="f" d="M44 64 v-10 l8 -7 l8 7 v10 z"/><path class="f" d="M70 60 v-12 l9 -8 l9 8 v12 z"/>
-                <path d="M30 70 L150 46" stroke-dasharray="4 3"/><path d="M142 42 l9 4 l-6 7"/>
-                <rect class="f" x="112" y="8" width="20" height="32" rx="3"/>
-              </g>
-              <g class="r"><path d="M117 16 h10 M117 21 h10 M117 26 h6"/><path d="M122 31 v3"/></g>
-            </svg>
+            <div class="print art"><img src="assets/img/work/evacuation.svg" width="320" height="180" loading="lazy" alt="Drawing: a hurricane offshore, houses along the coast, residents and a phone showing an alert, with a dashed evacuation route inland."></div>
             <p class="meta">2026</p>
             <h3>Evacuation messages and simulated residents</h3>
             <p>Language-model personas of Manteo, North Carolina residents, including older adults, people with disabilities, people without cars and people with limited English, read a hurricane evacuation alert. An evaluator agent scores how well each understood it, so alert wordings can be compared. With Mac Gagné.</p>
@@ -187,11 +163,7 @@
           </li>
 
           <li class="project">
-            <svg class="frame-art" viewBox="0 0 160 90" aria-hidden="true">
-              <g class="g"><rect class="f" x="10" y="12" width="76" height="56"/><path d="M18 58 h22 M48 46 h30 M30 34 h18"/><circle class="f" cx="56" cy="40" r="4"/><path d="M56 44 v6"/></g>
-              <path class="r" d="M90 40 h16 m-5 -4 l5 4 l-5 4"/>
-              <g class="b"><path d="M112 20 h38 M112 28 h34 M112 36 h38 M112 44 h28 M112 52 h36 M112 60 h22"/></g>
-            </svg>
+            <div class="print"><img src="assets/img/work/emmas-journey.webp" width="800" height="450" loading="lazy" alt="Title screen of Emma’s Journey, a generative game about climate change, set in an assembly hall."></div>
             <p class="meta">2016 to 2017</p>
             <h3>Emma’s Journey</h3>
             <p>A game about climate change that generates story and gameplay together, built on Gemini, a system that reads meaning from a game’s mechanics. With Adam Summerville, Chris Martens, Michael Mateas, Noah Wardrip-Fruin and colleagues at UC Santa Cruz.</p>
@@ -199,28 +171,20 @@
           </li>
 
           <li class="project">
-            <svg class="frame-art ascii" viewBox="0 0 160 90" aria-hidden="true">
-              <g class="mono">
-                <text x="10" y="20">##########################</text>
-                <text x="10" y="32">#......*.........#.......#</text>
-                <text x="10" y="44">#.............==#==.....*#</text>
-                <text x="10" y="56">#....=====..............#</text>
-                <text x="10" y="68">#..<tspan class="hero-glyph">@</tspan>....................#</text>
-                <text x="10" y="80">##########################</text>
-              </g>
-            </svg>
+            <div class="print"><img src="assets/img/work/asciiforge.webp" width="800" height="450" loading="lazy" alt="Runestead, a real-time strategy game drawn entirely in text characters: forests, a river and gold deposits."></div>
             <p class="meta">2026, side project</p>
             <h3>ASCIIForge</h3>
             <p>A 3D ASCII game engine for the browser, written in TypeScript. A platformer, a small real-time strategy game, a brick breaker and a particle-flow music puzzle, all drawn in character cells, with a raycast first-person prototype on the way.</p>
             <p class="links"><a href="https://github.com/arnurb/ASCIIForge">Code</a></p>
           </li>
         </ul>
+        <p class="note">Hover over or focus an image to see it in its original colors.</p>
       </div>
     </section>
 
     <section class="section wrap" id="publications" aria-labelledby="pubs-title">
       <h2 id="pubs-title">Selected publications</h2>
-      <div class="section-body wide">
+      <div class="section-body">
         <div class="filters" role="group" aria-label="Filter publications by research thread">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="visual" aria-pressed="false">Visual narrative</button>
@@ -231,64 +195,72 @@
 
         <ol class="pubs">
           <li class="pub" id="pub-talekar-2025" data-thread="agents">
+            <div class="print"><img src="assets/img/work/opinion-ui.webp" width="800" height="450" loading="lazy" alt=""></div>
             <span class="year">2025</span>
-            <div>
+            <div class="pub-text">
               <p class="title">Multi-turn Opinion Dynamics Simulation</p>
               <p class="authors">Nitish Pravin Talekar and <strong>Arnav Jhala</strong></p>
               <p class="venue">Advances in Cognitive Systems (ACS 2025)</p>
             </div>
           </li>
           <li class="pub" id="pub-summerville-2017" data-thread="play">
+            <div class="print art"><img src="assets/img/work/mechanics-meaning.svg" width="320" height="180" loading="lazy" alt=""></div>
             <span class="year">2017</span>
-            <div>
+            <div class="pub-text">
               <p class="title">From Mechanics to Meaning</p>
               <p class="authors">Adam Summerville, Chris Martens, Sarah Harmon, Michael Mateas, Joseph Osborn, Noah Wardrip-Fruin and <strong>Arnav Jhala</strong></p>
               <p class="venue">IEEE Transactions on Computational Intelligence and AI in Games</p>
             </div>
           </li>
           <li class="pub" data-thread="play" data-verify="From memory. Confirm authors, title and venue.">
+            <div class="print art"><img src="assets/img/work/lfd-gda.svg" width="320" height="180" loading="lazy" alt=""></div>
             <span class="year">2012</span>
-            <div>
+            <div class="pub-text">
               <p class="title">Learning from Demonstration for Goal-Driven Autonomy</p>
               <p class="authors">Ben G. Weber, Michael Mateas and <strong>Arnav Jhala</strong></p>
               <p class="venue">AAAI Conference on Artificial Intelligence</p>
             </div>
           </li>
           <li class="pub" data-thread="play" data-verify="From memory. Confirm authors, title and venue.">
+            <div class="print art"><img src="assets/img/work/particle-model.svg" width="320" height="180" loading="lazy" alt=""></div>
             <span class="year">2011</span>
-            <div>
+            <div class="pub-text">
               <p class="title">A Particle Model for State Estimation in Real-Time Strategy Games</p>
               <p class="authors">Ben G. Weber, Michael Mateas and <strong>Arnav Jhala</strong></p>
               <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE)</p>
             </div>
           </li>
           <li class="pub" data-thread="play" data-verify="From memory. Confirm authors, title and venue.">
+            <div class="print art"><img src="assets/img/work/gda-rts.svg" width="320" height="180" loading="lazy" alt=""></div>
             <span class="year">2010</span>
-            <div>
+            <div class="pub-text">
               <p class="title">Applying Goal-Driven Autonomy to StarCraft</p>
               <p class="authors">Ben G. Weber, Michael Mateas and <strong>Arnav Jhala</strong></p>
               <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE)</p>
             </div>
           </li>
           <li class="pub" data-thread="visual" data-verify="From memory. Confirm authors, title and venue.">
+            <div class="print art"><img src="assets/img/work/cinematic-discourse.svg" width="320" height="180" loading="lazy" alt=""></div>
             <span class="year">2010</span>
-            <div>
+            <div class="pub-text">
               <p class="title">Cinematic Visual Discourse: Representation, Generation, and Evaluation</p>
               <p class="authors"><strong>Arnav Jhala</strong> and R. Michael Young</p>
               <p class="venue">IEEE Transactions on Computational Intelligence and AI in Games</p>
             </div>
           </li>
           <li class="pub" data-thread="visual" data-verify="From memory. Confirm authors, title and venue.">
+            <div class="print art"><img src="assets/img/work/affective-camera.svg" width="320" height="180" loading="lazy" alt=""></div>
             <span class="year">2010</span>
-            <div>
+            <div class="pub-text">
               <p class="title">Towards Affective Camera Control in Games</p>
               <p class="authors">Georgios N. Yannakakis, Héctor P. Martínez and <strong>Arnav Jhala</strong></p>
               <p class="venue">User Modeling and User-Adapted Interaction</p>
             </div>
           </li>
           <li class="pub" data-thread="visual" data-verify="From memory. Confirm authors, title and venue.">
+            <div class="print art"><img src="assets/img/work/discourse-planning.svg" width="320" height="180" loading="lazy" alt=""></div>
             <span class="year">2005</span>
-            <div>
+            <div class="pub-text">
               <p class="title">A Discourse Planning Approach to Cinematic Camera Control for Narratives in Virtual Environments</p>
               <p class="authors"><strong>Arnav Jhala</strong> and R. Michael Young</p>
               <p class="venue">AAAI Conference on Artificial Intelligence</p>
@@ -299,24 +271,108 @@
       </div>
     </section>
 
-    <section class="credits wrap" id="cv" aria-labelledby="cv-title">
-      <h2 id="cv-title">CV</h2>
+    <section class="section wrap" id="people" aria-labelledby="people-title">
+      <h2 id="people-title">People</h2>
+      <div class="section-body">
+        <h3 class="group">Current</h3>
+        <ul class="people">
+          <li class="person" data-verify="From commit history. Confirm degree program and that they are current.">
+            <div class="portrait drawn" data-slug="nitish-talekar" aria-hidden="true"><span>NT</span></div>
+            <p class="name">Nitish Pravin Talekar</p>
+            <p class="work">Opinion dynamics and platforms for language-model agents</p>
+            <p class="links"><a href="https://github.com/nitishtalekar">GitHub</a></p>
+          </li>
+          <li class="person" data-verify="From commit history. Confirm degree program and that they are current.">
+            <div class="portrait drawn" data-slug="rehan-mohammed" aria-hidden="true"><span>RM</span></div>
+            <p class="name">Rehan Mohammed</p>
+            <p class="work">EMPATH: emotion in multi-agent debate</p>
+            <p class="links"><a href="https://github.com/ARNAVLab/EMPATH">EMPATH</a></p>
+          </li>
+          <li class="person" data-verify="From commit history. Confirm degree program and that they are current.">
+            <div class="portrait drawn" data-slug="mac-gagne" aria-hidden="true"><span>MG</span></div>
+            <p class="name">Mac Gagné</p>
+            <p class="work">Evacuation messages and simulated residents</p>
+            <p class="links"><a href="https://github.com/MacGBook">GitHub</a></p>
+          </li>
+        </ul>
 
-      <h3>Positions</h3>
-      <dl>
-        <div data-verify="Rank taken from the 2023 lab site. Update if it has changed."><dt>Associate Professor of Computer Science</dt><dd>North Carolina State University<span>2016 to present</span></dd></div>
-        <div data-verify="From the 2023 lab site. Confirm this role is current."><dt>Co-director</dt><dd>Digital Games Research Initiative, NC State</dd></div>
-        <div><dt>Cluster hire, Visual Narrative</dt><dd>Chancellor’s Faculty Excellence Program, NC State<span>2016</span></dd></div>
-        <div data-verify="From memory, not from your files. Confirm, and add your title and years."><dt>Faculty</dt><dd>University of California, Santa Cruz</dd></div>
-      </dl>
-
-      <h3>Education</h3>
-      <dl>
-        <div><dt>PhD, Computer Science</dt><dd>North Carolina State University<span>2009</span></dd></div>
-        <div><dt>MS, Computer Science</dt><dd>North Carolina State University<span>2004</span></dd></div>
-        <div><dt>BEng, Computer Engineering</dt><dd>Gujarat University<span>2001</span></dd></div>
-      </dl>
+        <h3 class="group">Past members and contributors</h3>
+        <ul class="people">
+          <li class="person" data-verify="PhD candidate as of the 2023 lab site. Update if she has graduated.">
+            <div class="portrait" data-slug="sasha-azad"><img src="assets/img/people/sasha-azad.jpg" alt="Sasha Azad" width="480" height="480" loading="lazy"></div>
+            <p class="name">Sasha Azad</p>
+            <p class="work">PhD, social simulation: Anthology and the multipurpose social sim. Co-advised with Chris Martens.</p>
+            <p class="links"><a href="https://sashazd.me">Website</a> <a href="https://github.com/SashaZd">GitHub</a></p>
+          </li>
+          <li class="person" data-verify="From commit history and the 2024 workshop site. Confirm role.">
+            <div class="portrait drawn" data-slug="leonardo-villalobos-arias" aria-hidden="true"><span>LV</span></div>
+            <p class="name">Leonardo Villalobos-Arias</p>
+            <p class="work">AI for strategy games; chaired the 2024 Strategy Games Workshop at AIIDE</p>
+            <p class="links"><a href="https://github.com/lyonva">GitHub</a></p>
+          </li>
+          <li class="person" data-verify="Listed as a workshop co-chair on the lab’s 2024 workshop site. Confirm he was in the group.">
+            <div class="portrait drawn" data-slug="derek-martin" aria-hidden="true"><span>DM</span></div>
+            <p class="name">Derek Martin</p>
+            <p class="work">Co-chair, 2024 Strategy Games Workshop at AIIDE</p>
+          </li>
+          <li class="person" data-verify="Name inferred from commit emails (alexo1110, waowens2). Confirm.">
+            <div class="portrait drawn" data-slug="alex-owens" aria-hidden="true"><span>AO</span></div>
+            <p class="name">Alex Owens</p>
+            <p class="work">Anthology command-line simulator, 2023</p>
+            <p class="links"><a href="https://github.com/alexo1110">GitHub</a></p>
+          </li>
+          <li class="person" data-verify="From commit history. Confirm role.">
+            <div class="portrait drawn" data-slug="isaiah-che" aria-hidden="true"><span>IC</span></div>
+            <p class="name">Isaiah Che</p>
+            <p class="work">Anthology command-line simulator, 2023</p>
+            <p class="links"><a href="https://github.com/swaggimus-grime">GitHub</a></p>
+          </li>
+          <li class="person" data-verify="Name inferred from commit email (Jabali-ClaireA). Confirm.">
+            <div class="portrait drawn" data-slug="claire-aguiar" aria-hidden="true"><span>CA</span></div>
+            <p class="name">Claire Aguiar</p>
+            <p class="work">Multipurpose social sim, 2023 to 2024</p>
+            <p class="links"><a href="https://github.com/Jabali-ClaireA">GitHub</a></p>
+          </li>
+          <li class="person" data-verify="From commit history. Confirm role.">
+            <div class="portrait drawn" data-slug="jackson-peck" aria-hidden="true"><span>JP</span></div>
+            <p class="name">Jackson Peck</p>
+            <p class="work">Multipurpose social sim, 2023</p>
+            <p class="links"><a href="https://github.com/FlizFlaz">GitHub</a></p>
+          </li>
+          <li class="person" data-verify="Co-author of the Anthology paper (AIIDE 2022). Confirm she was in the group.">
+            <div class="portrait drawn" data-slug="jennifer-wellnitz" aria-hidden="true"><span>JW</span></div>
+            <p class="name">Jennifer Wellnitz</p>
+            <p class="work">Anthology, AIIDE 2022</p>
+          </li>
+          <li class="person" data-verify="Co-author of the Anthology paper (AIIDE 2022). Confirm he was in the group.">
+            <div class="portrait drawn" data-slug="luis-garcia" aria-hidden="true"><span>LG</span></div>
+            <p class="name">Luis Garcia</p>
+            <p class="work">Anthology, AIIDE 2022</p>
+          </li>
+        </ul>
+      </div>
     </section>
+
+    <div class="credits-band" id="cv">
+      <section class="credits wrap" aria-labelledby="cv-title">
+        <h2 id="cv-title">CV</h2>
+
+        <h3>Positions</h3>
+        <dl>
+          <div data-verify="Rank taken from the 2023 lab site. Update if it has changed."><dt>Associate Professor of Computer Science</dt><dd>North Carolina State University<span>2016 to present</span></dd></div>
+          <div data-verify="From the 2023 lab site. Confirm this role is current."><dt>Co-director</dt><dd>Digital Games Research Initiative, NC State</dd></div>
+          <div><dt>Cluster hire, Visual Narrative</dt><dd>Chancellor’s Faculty Excellence Program, NC State<span>2016</span></dd></div>
+          <div data-verify="From memory, not from your files. Confirm, and add your title and years."><dt>Faculty</dt><dd>University of California, Santa Cruz</dd></div>
+        </dl>
+
+        <h3>Education</h3>
+        <dl>
+          <div><dt>PhD, Computer Science</dt><dd>North Carolina State University<span>2009</span></dd></div>
+          <div><dt>MS, Computer Science</dt><dd>North Carolina State University<span>2004</span></dd></div>
+          <div><dt>BEng, Computer Engineering</dt><dd>Gujarat University<span>2001</span></dd></div>
+        </dl>
+      </section>
+    </div>
 
     <section class="section wrap" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
@@ -327,6 +383,7 @@
           <li><a href="https://scholar.google.com/citations?user=8x0RJd0AAAAJ">Google Scholar</a></li>
           <li><a href="https://github.com/arnurb">GitHub</a></li>
           <li><a href="https://github.com/ARNAVLab">ARNAV Lab on GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/arnav">LinkedIn</a></li>
           <li data-verify="Handle from the 2023 lab site. Confirm it is still active."><a href="https://twitter.com/_arnav">X (Twitter)</a></li>
         </ul>
         <p class="students" data-verify="Wording is a suggestion. Edit or remove.">Prospective students: if you want to work on narrative, games or social simulation, read one or two of the papers above and email me about what caught your attention.</p>
