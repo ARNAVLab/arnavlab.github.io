@@ -838,3 +838,54 @@ html.review .credits-band [data-verify]::after { color: var(--coral); }
 
 /* Bio: three short paragraphs */
 .bio-text p { margin: 0 0 1em; max-width: 64ch; }
+
+/* Hero: name at a calmer size, lab logo beside it */
+
+.hero h1 { font-size: clamp(44px, 6.4vw, 92px); }
+.hero-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px 40px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.hero-head .role { margin-bottom: 0; }
+.lab-mark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  margin-top: 6px;
+  text-decoration: none;
+}
+.lab-logo {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+.lab-logo.placeholder {
+  border: 1.5px dashed rgba(168, 198, 230, 0.8);
+  font-size: 13px;
+  font-stretch: 87.5%;
+  color: var(--wash);
+  text-align: center;
+}
+.lab-mark img { display: block; width: 88px; height: 88px; object-fit: contain; }
+.lab-name {
+  font-size: 20px;
+  font-weight: 760;
+  font-stretch: 118%;
+  color: var(--white);
+}
+.hero-band .lab-mark:hover .lab-name {
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 760px) {
+  .hero-head { flex-direction: column; }
+  .lab-logo { width: 64px; height: 64px; }
+  .lab-mark img { width: 64px; height: 64px; }
+}
