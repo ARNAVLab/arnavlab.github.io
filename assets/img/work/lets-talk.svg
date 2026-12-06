@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<style>
+.l{fill:none;stroke:#F4F8FC;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lt{fill:none;stroke:#F4F8FC;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.s{fill:none;stroke:#A8C6E6;stroke-width:1;opacity:.5}
+.d{stroke-dasharray:3 4}
+.a{fill:none;stroke:#FF7A59;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:#F4F8FC}.fa{fill:#FF7A59}.fb{fill:#1B3F73}.fm{fill:#2C5A93}
+</style>
+<rect width="320" height="180" fill="#1B3F73"/>
+<rect class="l fb" x="124" y="14" width="72" height="152" rx="10"/><path class="lt" d="M150 24 H170"/>
+<rect class="lt fb" x="134" y="40" width="44" height="16" rx="8"/>
+<rect class="a fb" x="142" y="62" width="44" height="16" rx="8"/>
+<rect class="lt fb" x="134" y="84" width="50" height="16" rx="8"/>
+<rect class="a fb" x="146" y="106" width="40" height="16" rx="8"/>
+<rect class="lt fb" x="134" y="128" width="36" height="16" rx="8"/>
+<path class="l fb" d="M28.0 156 Q28.0 129.1 60.0 129.1 Q92.0 129.1 92.0 156"/><circle class="l fb" cx="60" cy="114.3" r="14.1"/><circle class="f" cx="66.3" cy="113.6" r="1.3"/>
+<path class="l fb" d="M236.0 156 Q236.0 134.2 262.0 134.2 Q288.0 134.2 288.0 156"/><circle class="l fb" cx="262" cy="122.1" r="11.4"/><circle class="f" cx="256.9" cy="121.6" r="1.0"/>
+<path class="s d" d="M92 104 Q110 90 122 92"/><path class="s d" d="M232 112 Q214 98 198 102"/>
+</svg>
