@@ -25,7 +25,10 @@
     btn.addEventListener('click', async () => {
       const source = document.querySelector(btn.dataset.copy);
       if (!source) return;
-      const text = source.textContent.replace(/\s+/g, ' ').trim();
+      // Keep paragraph breaks when the bio has more than one paragraph.
+      const paras = source.querySelectorAll('p');
+      const blocks = paras.length ? Array.from(paras) : [source];
+      const text = blocks.map((el) => el.textContent.replace(/\s+/g, ' ').trim()).join('\n\n');
       try {
         await navigator.clipboard.writeText(text);
         btn.textContent = 'Copied';
