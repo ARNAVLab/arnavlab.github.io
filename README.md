@@ -35,6 +35,10 @@ Look at each downloaded picture before committing. To use a headshot someone sen
 
 Papers, courses and projects carry placeholder links such as `<a href="" data-kind="slides">Slides</a>`. A link with an empty `href` is hidden on the public site. Put the address in, for example a Google Slides link or a PDF saved under `assets/slides/`, and the link appears. Every paper has Slides and Poster placeholders, every course has Syllabus and Student work, and the negotiation game has Technical report and Symposium slides. Review mode (below) shows the ones still empty.
 
+## News
+
+The News section near the top lists talks, press coverage, awards, appointments and papers, newest first. Items from before 2023 sit in a folded "Earlier news" list. To add an item, copy a `news-item` block. Set the date, the kind (`talk`, `press`, `award`, `paper` or `appointment`) and the text. Point the related link at a project or paper on the page, such as `#project-cif-ck` or `#pub-forbes-2024`. Article, slides, video and audio links are placeholders like the others: fill in the `href` to show them.
+
 ## Student work
 
 The Teaching section ends with a Student work area for games, research projects and demos. It stays hidden while it holds only placeholders. To add an entry, fill in one of the `show-item` blocks in `index.html`:
