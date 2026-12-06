@@ -67,13 +67,16 @@
   });
 
   // Review mode: add ?review to the address to outline every fact to check.
-  if (/[?&]review\b/.test(window.location.search)) {
+  // Also shows placeholder links still waiting for an address, and the
+  // student work area while it is empty. Works as ?review or #review.
+  if (/[?&]review\b/.test(window.location.search) || window.location.hash === '#review') {
     document.documentElement.classList.add('review');
-    const count = document.querySelectorAll('[data-verify]').length;
+    const facts = document.querySelectorAll('[data-verify]').length;
+    const links = document.querySelectorAll('a[data-kind][href=""]').length;
     const banner = document.createElement('p');
     banner.className = 'review-banner';
     banner.setAttribute('role', 'status');
-    banner.textContent = `Review mode: ${count} items outlined in red need checking. Remove ?review from the address to hide this.`;
+    banner.textContent = `Review mode: ${facts} facts to check, outlined in red, and ${links} placeholder links waiting for an address, marked +. Leave review mode by removing ?review or #review from the address.`;
     document.body.append(banner);
   }
 })();

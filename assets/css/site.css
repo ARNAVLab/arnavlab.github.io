@@ -889,3 +889,114 @@ html.review .credits-band [data-verify]::after { color: var(--coral); }
   .lab-logo { width: 64px; height: 64px; }
   .lab-mark img { width: 64px; height: 64px; }
 }
+
+/* Placeholder links (slides, posters, syllabi, student work...).
+   An empty href hides the link; fill it in and the link appears. */
+
+a[data-kind][href=""] { display: none; }
+.res { margin: 6px 0 0; font-size: 15px; }
+.res a { margin-right: 1em; font-weight: 560; }
+.res:not(:has(a:not([href=""]))) { display: none; }
+html.review .res:not(:has(a:not([href=""]))) { display: block; }
+html.review a[data-kind][href=""] {
+  display: inline;
+  margin-right: 0.6em;
+  padding: 0 4px;
+  color: var(--ink-2);
+  text-decoration: none;
+  outline: 1.5px dashed var(--coral);
+  outline-offset: 1px;
+}
+html.review a[data-kind][href=""]::after { content: " +"; color: #C2412B; }
+
+/* Teaching: one tile per course */
+
+.courses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 32px;
+}
+.course-plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 16 / 9;
+  padding: 18px 22px;
+  background-color: var(--prussian);
+  background-image:
+    linear-gradient(rgba(168, 198, 230, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 198, 230, 0.16) 1px, transparent 1px);
+  background-size: 33.333% 33.333%;
+  border: 1.5px solid var(--prussian);
+}
+.course-plate::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 20px;
+  width: 36px;
+  height: 4px;
+  background: var(--coral);
+}
+.course-plate .code {
+  font-size: clamp(34px, 4.2vw, 54px);
+  font-weight: 820;
+  font-stretch: 125%;
+  line-height: 1;
+  color: var(--white);
+}
+.course-plate .alt {
+  margin-top: 8px;
+  font-size: 14px;
+  font-stretch: 87.5%;
+  color: var(--wash);
+}
+.course .meta {
+  margin: 14px 0 2px;
+  font-size: 14px;
+  font-stretch: 87.5%;
+  color: var(--ink-2);
+}
+.course h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--prussian);
+}
+.course p { margin: 0 0 8px; font-size: 16.5px; line-height: 1.55; }
+
+/* Student work: hidden until it has real entries (remove the "empty" class) */
+
+.showcase { margin-top: 56px; }
+.showcase.empty { display: none; }
+html.review .showcase.empty { display: block; }
+.also-intro { margin: -8px 0 24px; font-size: 16px; color: var(--ink-2); }
+.show-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: 1.5px dashed var(--wash);
+  background: #F5F8FC;
+  font-size: 14px;
+  font-stretch: 87.5%;
+  color: var(--ink-2);
+}
+.show-item .meta { margin: 14px 0 2px; font-size: 14px; color: var(--ink-2); }
+.show-item h3 { margin: 0 0 6px; font-size: 22px; font-weight: 700; color: var(--prussian); }
+.show-item p { margin: 0 0 8px; font-size: 16.5px; line-height: 1.55; }
+.show-item.placeholder h3,
+.show-item.placeholder p { color: var(--ink-2); }
+
+@media (max-width: 720px) {
+  .courses { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .site-header nav { overflow-x: auto; scrollbar-width: none; }
+  .site-header nav::-webkit-scrollbar { display: none; }
+  .site-header ul { gap: 10px; }
+}
