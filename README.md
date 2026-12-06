@@ -31,6 +31,10 @@ python3 scripts/add_github_photos.py --all           # everyone listed
 
 Look at each downloaded picture before committing. To use a headshot someone sends you instead, save it as `assets/img/people/<slug>.jpg` and run the script with `--file <slug>`.
 
+## Email address
+
+The address is not written anywhere in the page source, so scrapers reading the HTML do not find it. `index.html` stores it reversed and base64-encoded in two halves (`data-u` and `data-d` on the contact block), and `assets/js/site.js` assembles a mailto link only when a visitor clicks "Show email address" or the Email link at the top. Visitors without JavaScript see it written backwards in the source and displayed the right way round by CSS. To change it, encode each half with `printf %s 'name' | rev | base64`.
+
 ## Review mode
 
 Facts that still need checking carry a `data-verify` note. Open the site with `?review` at the end of the address (for example `index.html?review`) to see each one outlined in red with its note. When a fact is confirmed, delete its `data-verify` attribute.

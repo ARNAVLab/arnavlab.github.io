@@ -23,14 +23,11 @@ INDEX = ROOT / "index.html"
 PEOPLE = ROOT / "assets" / "img" / "people"
 
 # People-section slug -> GitHub account, taken from the lab repositories' commit history.
+# Everyone else on the People section has no known account: use --file with a headshot.
 GITHUB = {
     "nitish-talekar": "nitishtalekar",
     "mac-gagne": "MacGBook",
     "leonardo-villalobos-arias": "lyonva",
-    "alex-owens": "alexo1110",
-    "isaiah-che": "swaggimus-grime",
-    "claire-aguiar": "Jabali-ClaireA",
-    "jackson-peck": "FlizFlaz",
 }
 
 

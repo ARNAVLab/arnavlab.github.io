@@ -23,14 +23,16 @@
     "name": "Arnav Jhala",
     "jobTitle": "Associate Professor of Computer Science",
     "image": "https://arnavlab.github.io/assets/img/people/arnav-jhala.jpg",
-    "affiliation": {"@type": "CollegeOrUniversity", "name": "North Carolina State University", "url": "https://www.csc.ncsu.edu/"},
+    "affiliation": [
+      {"@type": "CollegeOrUniversity", "name": "North Carolina State University", "url": "https://www.csc.ncsu.edu/"},
+      {"@type": "CollegeOrUniversity", "name": "Duke University"}
+    ],
     "alumniOf": [
       {"@type": "CollegeOrUniversity", "name": "North Carolina State University"},
       {"@type": "CollegeOrUniversity", "name": "Gujarat University"}
     ],
-    "email": "mailto:ahjhala@ncsu.edu",
     "url": "https://arnavlab.github.io/",
-    "knowsAbout": ["Computational narrative", "Artificial intelligence", "Games", "Social simulation"],
+    "knowsAbout": ["Computational narrative", "Artificial intelligence", "Games", "Social simulation", "Multi-agent systems"],
     "sameAs": [
       "https://scholar.google.com/citations?user=8x0RJd0AAAAJ",
       "https://github.com/arnurb",
@@ -63,13 +65,13 @@
     <div class="hero-band">
       <section class="hero wrap" id="top" aria-labelledby="name">
         <h1 id="name">Arnav Jhala</h1>
-        <p class="role" data-verify="Rank taken from the 2023 lab site. Update if it has changed.">Associate Professor of Computer Science, North Carolina State University</p>
+        <p class="role">Associate Professor of Computer Science, North Carolina State University<br>Adjunct Associate Professor, Duke University</p>
 
         <div class="hero-grid">
           <div class="hero-text">
-            <p class="intro">I study how people tell and understand stories in interactive visual media, like film and games, and build computational tools that help them do it. My group works on visual narrative, the aesthetics of play and simulated characters, lately including language-model agents.</p>
+            <p class="intro">I study how people tell and understand stories in interactive visual media, like film and games, and build computational tools that help them do it. My group works on visual narrative, the aesthetics of play and simulated characters, lately including communities of language-model agents.</p>
             <ul class="quick-links">
-              <li><a href="mailto:ahjhala@ncsu.edu">Email</a></li>
+              <li><a href="#contact" data-email-jump>Email</a></li>
               <li><a href="https://scholar.google.com/citations?user=8x0RJd0AAAAJ">Google Scholar</a></li>
               <li><a href="https://github.com/arnurb">GitHub</a></li>
               <li><a href="https://github.com/ARNAVLab">Lab code</a></li>
@@ -98,7 +100,7 @@
       <div class="section-body bio">
         <img class="headshot" src="assets/img/people/arnav-jhala.jpg" alt="Arnav Jhala" width="400" height="600" loading="lazy" data-verify="Photo from your author profile on the 2023 lab site. Swap it if you have a newer one.">
         <div>
-          <p id="bio-text">Arnav Jhala is an associate professor of computer science at North Carolina State University<span data-verify="From the 2023 lab site. Confirm this role is current.">, where he co-directs the Digital Games Research Initiative</span>. He joined NC State in August 2016 as part of the Chancellor’s Faculty Excellence Program cluster in Visual Narrative<span data-verify="From memory, not from your files. Confirm, and add years if you keep it.">, after serving on the faculty of the University of California, Santa Cruz</span>. His research investigates computational structures and methods for representing and mediating how people interpret and communicate narrative in interactive visual media such as film and games. He received his PhD (2009) and MS (2004) in computer science from NC State and his BEng in computer engineering from Gujarat University (2001).</p>
+          <p id="bio-text">Arnav Jhala is an associate professor of computer science at North Carolina State University, where he directs the Chancellor’s Faculty Excellence Program cluster in Visual Narrative and is associate director of the Digital Games Research Initiative. He is also an adjunct associate professor at Duke University’s Institute for Enterprise Engineering in the Pratt School of Engineering, where he advises the MS in Game Engineering program. His research investigates computational structures and methods for representing and mediating how people interpret and communicate narrative in interactive visual media such as film and games, and how communities of intelligent agents behave and communicate. Before joining NC State in 2016, he was on the faculty of the University of California, Santa Cruz, first as assistant professor of computer science and then as associate professor of computational media, and of the IT University of Copenhagen. He co-founded Jabali AI, an AI-native game generation platform, and serves as fractional chief technical officer of Teen Health Research. His papers have won best paper and best student paper awards at AIIDE and IEEE CIG and a best paper runner-up award at AAMAS. He received his PhD (2009) and MS (2004) in computer science from NC State and his BEng in computer engineering from Gujarat University (2001), and is a Senior Member of the ACM.</p>
           <button type="button" class="copy" data-copy="#bio-text">Copy bio</button>
         </div>
       </div>
@@ -110,17 +112,17 @@
         <p class="lede">The group uses symbolic and probabilistic tools to represent coherent visual discourse, and generative techniques to build automated and semi-automated tools for interpreting and co-creating visual narratives. Methods range from analyzing existing data, such as films and game replays, to building games and systems that elicit specific behavior, to designs that push what computation can do creatively.</p>
 
         <div class="threads">
-          <article class="thread" id="thread-visual">
-            <h3>Visual narrative</h3>
-            <p>How does a sequence of shots tell a story, and can a machine plan one? We model camera, composition and editing as discourse, and use those models to generate, interpret and co-create sequences for film and games.</p>
+          <article class="thread" id="thread-agents">
+            <h3>Communities of agents</h3>
+            <p>Social simulations that combine planning and discrete-event simulation with agent-based models, including language-model agents. We study how heterogeneous agents signal and communicate preferences and norms, and apply simulation engines such as Clockwork to emergency management, like how hurricane warnings reach a population.</p>
           </article>
           <article class="thread" id="thread-play">
-            <h3>Games and the aesthetics of play</h3>
-            <p>Games built to elicit aesthetic judgment: photographic composition, the play of highly skilled players and the gestural aesthetics of dance. Strategy games are a recurring testbed, from replay analysis to agents that play them.</p>
+            <h3>Learning agents and games</h3>
+            <p>With David Roberts’ group, intrinsic motivation and reward shaping for sparse-reward problems, tested in game environments such as MiniGrid and Atari, and agents that weigh exploration against risky states. Earlier work built strategy-game agents and games that elicit aesthetic judgment.</p>
           </article>
-          <article class="thread" id="thread-agents">
-            <h3>Social simulation and agents</h3>
-            <p>Populations of believable characters whose relationships and opinions shift as they interact, from the Anthology framework to multi-party conversations among language-model agents with distinct personalities and emotions.</p>
+          <article class="thread" id="thread-visual">
+            <h3>Visual narrative</h3>
+            <p>How does a sequence of shots tell a story, and can a machine plan one? We model camera, composition and editing as discourse, and use those models to generate, interpret and co-create film sequences, comics and game scenes.</p>
           </article>
         </div>
       </div>
@@ -150,7 +152,7 @@
             <div class="print neg"><img src="assets/img/work/anthology-mpss.webp" width="800" height="450" loading="lazy" alt="The multipurpose social sim in Unity: a grid of houses, workplaces and parks with agents moving between them."></div>
             <p class="meta">2022 to 2024</p>
             <h3>Anthology and the multipurpose social sim</h3>
-            <p>A framework for simulating believable characters with needs, actions and places to go, plus a Unity front end that any social simulation can plug into. Led by Sasha Azad, co-advised with Chris Martens; presented at AIIDE 2022.</p>
+            <p>A framework for simulating believable characters with needs, actions and places to go, plus a Unity front end that any social simulation can plug into. Part of Sasha Azad’s PhD work (2025), alongside Clockwork, a discrete-event and agent-based simulation engine. Presented at AIIDE 2022.</p>
             <p class="links"><a href="https://github.com/ARNAVLab/Anthology-Framework">Framework</a> <a href="https://github.com/ARNAVLab/Anthology-CLI">Command line</a> <a href="https://github.com/ARNAVLab/multipurpose-social-sim">Unity front end</a></p>
           </li>
 
@@ -158,7 +160,7 @@
             <div class="print art"><img src="assets/img/work/evacuation.svg" width="320" height="180" loading="lazy" alt="Drawing: a hurricane offshore, houses along the coast, residents and a phone showing an alert, with a dashed evacuation route inland."></div>
             <p class="meta">2026</p>
             <h3>Evacuation messages and simulated residents</h3>
-            <p>Language-model personas of Manteo, North Carolina residents, including older adults, people with disabilities, people without cars and people with limited English, read a hurricane evacuation alert. An evaluator agent scores how well each understood it, so alert wordings can be compared. With Mac Gagné.</p>
+            <p>Language-model personas of Manteo, North Carolina residents, including older adults, people with disabilities, people without cars and people with limited English, read a hurricane evacuation alert. An evaluator agent scores how well each understood it, so alert wordings can be compared. Part of Mac Gagné’s PhD research on hurricane warning communication.</p>
             <p class="links"><a href="https://github.com/MacGBook/Evacuation-Social-Simulation-Component">Code</a></p>
           </li>
 
@@ -178,6 +180,15 @@
             <p class="links"><a href="https://github.com/arnurb/ASCIIForge">Code</a></p>
           </li>
         </ul>
+        <h3 class="group more-title">More projects</h3>
+        <ul class="more-projects">
+          <li><span class="y">2024 to present</span> <a href="http://lets-talk-families.com">Let’s Talk</a>, an app that helps teens and their parents or caregivers talk about health, hygiene and puberty, built with Teen Health Research under an NIH SBIR Phase I grant.</li>
+          <li><span class="y">2023 to present</span> <a href="http://www.jabali.ai">Jabali.ai</a>, an AI-native game generation platform and game engine architecture.</li>
+          <li><span class="y">2023</span> <a href="http://go.ncsu.edu/biotechsim">Virtual cell culture lab</a>, a virtual biotechnology lab for skills training in NC State’s BIT 410 course.</li>
+          <li><span class="y">2020</span> HEART, an interactive program that teaches adolescents about sexual health and decision-making.</li>
+          <li><span class="y">2020</span> <a href="http://arnav.wordpress.ncsu.edu/transvrse/">transVRse</a>, a virtual reality navigation toolkit for Unreal Engine, supported by an Epic Games MegaGrant.</li>
+          <li><span class="y">2017</span> CiF-CK, a social agent architecture that made <i>Skyrim</i>’s non-player characters more autonomous, with Manuel Guimarães and Pedro Santos. Covered by Polygon, Science Daily and Gamasutra.</li>
+        </ul>
         <p class="note">Hover over or focus an image to see it in its original colors.</p>
       </div>
     </section>
@@ -187,9 +198,9 @@
       <div class="section-body">
         <div class="filters" role="group" aria-label="Filter publications by research thread">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="visual" aria-pressed="false">Narrative and camera</button>
-          <button type="button" data-filter="play" aria-pressed="false">Games and play</button>
-          <button type="button" data-filter="agents" aria-pressed="false">Social simulation and agents</button>
+          <button type="button" data-filter="agents" aria-pressed="false">Communities of agents</button>
+          <button type="button" data-filter="play" aria-pressed="false">Learning agents and games</button>
+          <button type="button" data-filter="visual" aria-pressed="false">Visual narrative</button>
           <p class="filter-status" aria-live="polite"></p>
         </div>
 
@@ -203,21 +214,21 @@
               <p class="venue">ACM International Conference on Intelligent Virtual Agents (IVA 2026)</p>
             </div>
           </li>
+          <li class="pub" id="pub-forbes-2025" data-thread="play">
+            <div class="print art"><img src="assets/img/work/intrinsic-motivation.svg" width="320" height="180" loading="lazy" alt=""></div>
+            <span class="year">2025</span>
+            <div class="pub-text">
+              <p class="title">Action-Dependent Optimality-Preserving Reward Shaping</p>
+              <p class="authors">Grant C. Forbes, Jianxun Wang, Leonardo Villalobos-Arias, <strong>Arnav Jhala</strong> and David L. Roberts</p>
+              <p class="venue">International Conference on Machine Learning (ICML 2025). Extended abstract at <a href="https://doi.org/10.65109/yupb3982">AAMAS 2025</a></p>
+            </div>
+          </li>
           <li class="pub" id="pub-chen-2025" data-thread="play">
             <div class="print art"><img src="assets/img/work/gametilenet.svg" width="320" height="180" loading="lazy" alt=""></div>
             <span class="year">2025</span>
             <div class="pub-text">
               <p class="title"><a href="https://doi.org/10.1609/aiide.v21i1.36805">GameTileNet: A Semantic Dataset for Low-Resolution Game Art in Procedural Content Generation</a></p>
               <p class="authors">Yi-Chun Chen and <strong>Arnav Jhala</strong></p>
-              <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE 2025)</p>
-            </div>
-          </li>
-          <li class="pub" id="pub-villalobos-2025" data-thread="agents">
-            <div class="print art"><img src="assets/img/work/intrinsic-motivation.svg" width="320" height="180" loading="lazy" alt=""></div>
-            <span class="year">2025</span>
-            <div class="pub-text">
-              <p class="title"><a href="https://doi.org/10.1609/aiide.v21i1.36838">Minding Motivation: The Effect of Intrinsic Motivation on Agent Behaviors</a></p>
-              <p class="authors">Leonardo Villalobos-Arias, Grant Forbes, Jianxun Wang, David L. Roberts and <strong>Arnav Jhala</strong></p>
               <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE 2025)</p>
             </div>
           </li>
@@ -230,6 +241,16 @@
               <p class="venue">Advances in Cognitive Systems (ACS 2025)</p>
             </div>
           </li>
+          <li class="pub" id="pub-forbes-2024" data-thread="play">
+            <div class="print art"><img src="assets/img/work/potential-shaping.svg" width="320" height="180" loading="lazy" alt=""></div>
+            <span class="year">2024</span>
+            <div class="pub-text">
+              <p class="title"><a href="https://doi.org/10.65109/qukg3251">Potential-Based Reward Shaping for Intrinsic Motivation</a></p>
+              <p class="authors">Grant C. Forbes, Nitish Gupta, Leonardo Villalobos-Arias, Colin M. Potts, <strong>Arnav Jhala</strong> and David L. Roberts</p>
+              <p class="venue">International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2024)</p>
+              <p class="award">Best paper runner-up</p>
+            </div>
+          </li>
           <li class="pub" id="pub-cardona-2024" data-thread="visual">
             <div class="print art"><img src="assets/img/work/narrative-planning.svg" width="320" height="180" loading="lazy" alt=""></div>
             <span class="year">2024</span>
@@ -237,6 +258,16 @@
               <p class="title"><a href="https://doi.org/10.1609/icaps.v34i1.31509">The Story So Far on Narrative Planning</a></p>
               <p class="authors">Rogelio E. Cardona Rivera, <strong>Arnav Jhala</strong>, Julie Porteous and R. Michael Young</p>
               <p class="venue">International Conference on Automated Planning and Scheduling (ICAPS 2024)</p>
+            </div>
+          </li>
+          <li class="pub" id="pub-behrooz-2019" data-thread="visual">
+            <div class="print art"><img src="assets/img/work/story-interest.svg" width="320" height="180" loading="lazy" alt=""></div>
+            <span class="year">2019</span>
+            <div class="pub-text">
+              <p class="title"><a href="https://doi.org/10.1609/aiide.v15i1.5217">Story Quality as a Matter of Perception: Using Word Embeddings to Estimate Cognitive Interest</a></p>
+              <p class="authors">Morteza Behrooz, Justus Robertson and <strong>Arnav Jhala</strong></p>
+              <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE 2019)</p>
+              <p class="award">Best student paper</p>
             </div>
           </li>
           <li class="pub" id="pub-summerville-2017" data-thread="play">
@@ -263,7 +294,17 @@
             <div class="pub-text">
               <p class="title"><a href="https://doi.org/10.1609/aiide.v7i1.12424">A Particle Model for State Estimation in Real-Time Strategy Games</a></p>
               <p class="authors">Ben G. Weber, Michael Mateas and <strong>Arnav Jhala</strong></p>
-              <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE)</p>
+              <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE 2011)</p>
+            </div>
+          </li>
+          <li class="pub" data-thread="play">
+            <div class="print art"><img src="assets/img/work/reactive-planning.svg" width="320" height="180" loading="lazy" alt=""></div>
+            <span class="year">2010</span>
+            <div class="pub-text">
+              <p class="title"><a href="https://doi.org/10.1109/itw.2010.5593363">Reactive Planning Idioms for Multi-Scale Game AI</a></p>
+              <p class="authors">Ben G. Weber, Peter Mawhorter, Michael Mateas and <strong>Arnav Jhala</strong></p>
+              <p class="venue">IEEE Conference on Computational Intelligence and Games (CIG 2010)</p>
+              <p class="award">Best paper</p>
             </div>
           </li>
           <li class="pub" data-thread="play">
@@ -272,7 +313,8 @@
             <div class="pub-text">
               <p class="title"><a href="https://doi.org/10.1609/aiide.v6i1.12401">Applying Goal-Driven Autonomy to StarCraft</a></p>
               <p class="authors">Ben G. Weber, Michael Mateas and <strong>Arnav Jhala</strong></p>
-              <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE)</p>
+              <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE 2010)</p>
+              <p class="award">Best student paper</p>
             </div>
           </li>
           <li class="pub" data-thread="visual">
@@ -295,11 +337,11 @@
           </li>
           <li class="pub" data-thread="visual">
             <div class="print art"><img src="assets/img/work/discourse-planning.svg" width="320" height="180" loading="lazy" alt=""></div>
-            <span class="year">2006</span>
+            <span class="year">2005</span>
             <div class="pub-text">
-              <p class="title"><a href="https://doi.org/10.1609/aiide.v2i1.18743">Representational Requirements for a Plan Based Approach to Automated Camera Control</a></p>
+              <p class="title">A Discourse Planning Approach to Cinematic Camera Control for Narratives in Virtual Environments</p>
               <p class="authors"><strong>Arnav Jhala</strong> and R. Michael Young</p>
-              <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE)</p>
+              <p class="venue">AAAI Conference on Artificial Intelligence (AAAI-05)</p>
             </div>
           </li>
         </ol>
@@ -307,129 +349,110 @@
         <h3 class="group recent-title">All papers since 2024</h3>
         <ol class="recent">
           <li><span class="y">2026</span> Gavin Koonts, Madeleine Gagné, Nitish Pravin Talekar and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1145/3806774.3827991">Discrowd: Simulating Virtual Agent Communities for Modeling Opinion Dynamics</a>. <i>IVA 2026</i>.</li>
-          <li><span class="y">2026</span> Grant C. Forbes, Leonardo Villalobos-Arias, Jianxun Wang, <strong>Arnav Jhala</strong> and David L. Roberts. <a href="https://doi.org/10.65109/bwfn6920">Preventing Process Reward Model Hacking When Training Large Language Models on Verifiable Rewards</a>. <i>AAMAS 2026</i>.</li>
+          <li><span class="y">2026</span> Grant C. Forbes, Jianxun Wang, Leonardo Villalobos-Arias, <strong>Arnav Jhala</strong> and David L. Roberts. Potential-Based Intrinsic Motivation: Preserving Optimality With Complex, Non-Markovian Shaping Rewards. <i>Journal of Artificial Intelligence Research</i>, forthcoming.</li>
+          <li><span class="y">2026</span> Grant C. Forbes, Leonardo Villalobos-Arias, Jianxun Wang, <strong>Arnav Jhala</strong> and David L. Roberts. <a href="https://doi.org/10.65109/bwfn6920">Preventing Process Reward Model Hacking When Training Large Language Models on Verifiable Rewards</a>. <i>AAMAS 2026</i>, extended abstract.</li>
           <li><span class="y">2026</span> Madeleine Gagné, Colin Potts and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.5055/jem.0977">A Cross-Disciplinary Survey of Narrative Artificial Intelligence Techniques and Dynamic Programming for Weather Warning Communication Optimization to Increase Hurricane Evacuation Turnout</a>. <i>Journal of Emergency Management</i> 24.</li>
           <li><span class="y">2026</span> Josef Spjut and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1145/3799885.3816015">CTRL-G: Controllable Generative Graphics for Games</a>. <i>SIGGRAPH 2026 Frontiers</i>.</li>
           <li><span class="y">2026</span> Madeleine Gagné and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.2139/ssrn.7602492">A Pilot Multimodal Analysis Study of Disaster Tweet Sentiment Data for Crisis Location Prediction</a>. <i>SSRN preprint</i>.</li>
+          <li><span class="y">2025</span> Grant C. Forbes, Jianxun Wang, Leonardo Villalobos-Arias, <strong>Arnav Jhala</strong> and David L. Roberts. Action-Dependent Optimality-Preserving Reward Shaping. <i>ICML 2025</i>; extended abstract at <a href="https://doi.org/10.65109/yupb3982"><i>AAMAS 2025</i></a>.</li>
           <li><span class="y">2025</span> Yi-Chun Chen and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1609/aiide.v21i1.36805">GameTileNet: A Semantic Dataset for Low-Resolution Game Art in Procedural Content Generation</a>. <i>AIIDE 2025</i>.</li>
           <li><span class="y">2025</span> Leonardo Villalobos-Arias, Grant Forbes, Jianxun Wang, David L. Roberts and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1609/aiide.v21i1.36838">Minding Motivation: The Effect of Intrinsic Motivation on Agent Behaviors</a>. <i>AIIDE 2025</i>.</li>
-          <li><span class="y">2025</span> Grant C. Forbes, Jianxun Wang, Leonardo Villalobos-Arias, <strong>Arnav Jhala</strong> and David L. Roberts. <a href="https://doi.org/10.65109/yupb3982">Action-Dependent Optimality-Preserving Reward Shaping</a>. <i>AAMAS 2025</i>.</li>
+          <li><span class="y">2025</span> Yi-Chun Chen and <strong>Arnav Jhala</strong>. <a href="https://arxiv.org/abs/2509.04481">Narrative-to-Scene Generation: An LLM-Driven Pipeline for 2D Game Environments</a>. <i>AIIDE 2025 Workshop on Experimental AI in Games and Intelligent Narrative Technologies</i>.</li>
           <li><span class="y">2025</span> Nitish Pravin Talekar and <strong>Arnav Jhala</strong>. Multi-turn Opinion Dynamics Simulation. <i>Advances in Cognitive Systems (ACS 2025)</i>.</li>
           <li><span class="y">2025</span> Laura Widman, Bianca A. Allison, Jeni L. Burnette, Jennifer M. Grossman, Aaron Lankster, Jordyn McCrimmon, Emma Sell-Goodhand, Sabrina Percher and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1080/00224499.2025.2574882">A Digital Program to Promote Sexual Communication Between Early Adolescents and Parents: Development and Acceptability Testing Results</a>. <i>The Journal of Sex Research</i> 63.</li>
+          <li><span class="y">2025</span> Melissa Srougi, Emily Cartwright, Dan Spencer, Caitlin McKeown, David Tredwell, Colin Potts and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1016/j.jbc.2025.108601">Using Immersive Technologies to Teach Technical Skills in Biotechnology</a>. <i>Journal of Biological Chemistry</i> 301(5), supplement, abstract.</li>
           <li><span class="y">2024</span> Rogelio E. Cardona Rivera, <strong>Arnav Jhala</strong>, Julie Porteous and R. Michael Young. <a href="https://doi.org/10.1609/icaps.v34i1.31509">The Story So Far on Narrative Planning</a>. <i>ICAPS 2024</i>.</li>
-          <li><span class="y">2024</span> Grant C. Forbes, Nitish Gupta, Leonardo Villalobos-Arias, Colin M. Potts, <strong>Arnav Jhala</strong> and David L. Roberts. <a href="https://doi.org/10.65109/qukg3251">Potential-Based Reward Shaping for Intrinsic Motivation</a>. <i>AAMAS 2024</i>.</li>
+          <li><span class="y">2024</span> Grant C. Forbes, Nitish Gupta, Leonardo Villalobos-Arias, Colin M. Potts, <strong>Arnav Jhala</strong> and David L. Roberts. <a href="https://doi.org/10.65109/qukg3251">Potential-Based Reward Shaping for Intrinsic Motivation</a>. <i>AAMAS 2024</i>. Best paper runner-up.</li>
+          <li><span class="y">2024</span> Yi-Chun Chen and <strong>Arnav Jhala</strong>. <a href="https://arxiv.org/abs/2409.17263">Collaborative Comic Generation: Integrating Visual Narrative Theories with AI Models for Enhanced Creativity</a>. <i>CREAI workshop at ECAI 2024</i>.</li>
+          <li><span class="y">2024</span> Derek Martin and <strong>Arnav Jhala</strong>. Coping Strategies for Reinforcement Learning Agents. <i>Advances in Cognitive Systems (ACS 2024)</i>.</li>
+          <li><span class="y">2024</span> Abhijeet Krishnan, Colin M. Potts, <strong>Arnav Jhala</strong>, H. Khadilkar, S. Karande and Chris Martens. Learning Explainable Representations of Complex Game-Playing Strategies. <i>Advances in Cognitive Systems (ACS 2024)</i>.</li>
           <li><span class="y">2024</span> Dan Spencer, Caitlin McKeown, David Tredwell and others, including <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1371/journal.pone.0306224">Student Experiences with a Molecular Biotechnology Course Containing an Interactive 3D Immersive Simulation and Its Impact on Motivational Beliefs</a>. <i>PLOS ONE</i> 19.</li>
         </ol>
-        <p class="more">The full list is on <a href="https://scholar.google.com/citations?user=8x0RJd0AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>.</p>
+        <p class="more">More than 110 refereed journal, conference and workshop papers since 2004. The full list is on <a href="https://scholar.google.com/citations?user=8x0RJd0AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>.</p>
       </div>
     </section>
 
     <section class="section wrap" id="people" aria-labelledby="people-title">
       <h2 id="people-title">People</h2>
       <div class="section-body">
-        <h3 class="group">Current</h3>
+        <h3 class="group">PhD students</h3>
         <ul class="people">
-          <li class="person" data-verify="From papers and commit history. Confirm degree program and that they are current.">
-            <div class="portrait drawn" data-slug="nitish-talekar" aria-hidden="true"><span>NT</span></div>
-            <p class="name">Nitish Pravin Talekar</p>
-            <p class="work">Opinion dynamics with language-model agents; ACS 2025, IVA 2026</p>
-            <p class="links"><a href="https://github.com/nitishtalekar">GitHub</a></p>
-          </li>
-          <li class="person" data-verify="From papers and commit history. Confirm degree program and that they are current.">
+          <li class="person">
             <div class="portrait drawn" data-slug="mac-gagne" aria-hidden="true"><span>MG</span></div>
-            <p class="name">Madeleine (Mac) Gagné</p>
-            <p class="work">Hurricane warnings, evacuation messages and disaster tweets; Discrowd</p>
+            <p class="name">Mac Gagné</p>
+            <p class="work">PhD student since 2022. Hurricane warning communication and emergency management simulation.</p>
             <p class="links"><a href="https://github.com/MacGBook">GitHub</a></p>
           </li>
-          <li class="person" data-verify="First author of Discrowd (IVA 2026). Confirm role.">
-            <div class="portrait drawn" data-slug="gavin-koonts" aria-hidden="true"><span>GK</span></div>
-            <p class="name">Gavin Koonts</p>
-            <p class="work">Discrowd: virtual agent communities and opinion dynamics, IVA 2026</p>
-            <p class="links"><a href="#pub-koonts-2026">Paper</a></p>
-          </li>
-          <li class="person" data-verify="From papers and commit history. Confirm degree program and that he is current.">
+          <li class="person">
             <div class="portrait drawn" data-slug="leonardo-villalobos-arias" aria-hidden="true"><span>LV</span></div>
             <p class="name">Leonardo Villalobos-Arias</p>
-            <p class="work">Intrinsic motivation and strategy-game agents; AIIDE 2025</p>
+            <p class="work">PhD student since 2022. Risk-sensitive agents and intrinsic motivation.</p>
             <p class="links"><a href="https://github.com/lyonva">GitHub</a></p>
-          </li>
-          <li class="person" data-verify="Co-author on reward shaping papers with David L. Roberts (AAMAS 2024 to 2026). Confirm whether he is your student, co-advised, or a collaborator.">
-            <div class="portrait drawn" data-slug="grant-forbes" aria-hidden="true"><span>GF</span></div>
-            <p class="name">Grant C. Forbes</p>
-            <p class="work">Reward shaping and intrinsic motivation; AAMAS 2024 to 2026</p>
-          </li>
-          <li class="person" data-verify="First author of GameTileNet (AIIDE 2025). Confirm role.">
-            <div class="portrait drawn" data-slug="yi-chun-chen" aria-hidden="true"><span>YC</span></div>
-            <p class="name">Yi-Chun Chen</p>
-            <p class="work">Game art datasets for procedural content generation; AIIDE 2025</p>
-            <p class="links"><a href="#pub-chen-2025">Paper</a></p>
-          </li>
-          <li class="person" data-verify="Co-author 2021 to 2026. Role unknown: student, staff or collaborator?">
-            <div class="portrait drawn" data-slug="colin-potts" aria-hidden="true"><span>CP</span></div>
-            <p class="name">Colin M. Potts</p>
-            <p class="work">Narrative reports from large datasets, topic models and language models</p>
-          </li>
-          <li class="person" data-verify="From commit history. Confirm degree program and that they are current.">
-            <div class="portrait drawn" data-slug="rehan-mohammed" aria-hidden="true"><span>RM</span></div>
-            <p class="name">Rehan Mohammed</p>
-            <p class="work">EMPATH: emotion in multi-agent debate</p>
-            <p class="links"><a href="https://github.com/ARNAVLab/EMPATH">EMPATH</a></p>
           </li>
         </ul>
 
-        <h3 class="group">Past members and contributors</h3>
+        <h3 class="group">Student researchers</h3>
         <ul class="people">
-          <li class="person" data-verify="PhD candidate as of the 2023 lab site. Update if she has graduated.">
-            <div class="portrait" data-slug="sasha-azad"><img src="assets/img/people/sasha-azad.jpg" alt="Sasha Azad" width="480" height="480" loading="lazy"></div>
-            <p class="name">Sasha Azad</p>
-            <p class="work">PhD, social simulation: Anthology and the multipurpose social sim. Co-advised with Chris Martens.</p>
-            <p class="links"><a href="https://sashazd.me">Website</a> <a href="https://github.com/SashaZd">GitHub</a></p>
+          <li class="person" data-verify="Not in the dossier. From papers and commit history; confirm role.">
+            <div class="portrait drawn" data-slug="nitish-talekar" aria-hidden="true"><span>NT</span></div>
+            <p class="name">Nitish Pravin Talekar</p>
+            <p class="work">Opinion dynamics with language-model agents; ACS 2025, IVA 2026.</p>
+            <p class="links"><a href="https://github.com/nitishtalekar">GitHub</a></p>
           </li>
-          <li class="person" data-verify="First author of a 2022 paper with you. Confirm role.">
-            <div class="portrait drawn" data-slug="mandar-chaudhary" aria-hidden="true"><span>MC</span></div>
-            <p class="name">Mandar S. Chaudhary</p>
-            <p class="work">Computational trope analysis of textual narratives, 2022</p>
+          <li class="person" data-verify="Not in the dossier. From papers and commit history; confirm role.">
+            <div class="portrait drawn" data-slug="gavin-koonts" aria-hidden="true"><span>GK</span></div>
+            <p class="name">Gavin Koonts</p>
+            <p class="work">Discrowd: virtual agent communities and opinion dynamics; IVA 2026.</p>
+            <p class="links"><a href="#pub-koonts-2026">Paper</a></p>
           </li>
-          <li class="person" data-verify="Listed as a workshop co-chair on the lab’s 2024 workshop site. Confirm he was in the group.">
-            <div class="portrait drawn" data-slug="derek-martin" aria-hidden="true"><span>DM</span></div>
-            <p class="name">Derek Martin</p>
-            <p class="work">Co-chair, 2024 Strategy Games Workshop at AIIDE</p>
-          </li>
-          <li class="person" data-verify="Name inferred from commit emails (alexo1110, waowens2). Confirm.">
-            <div class="portrait drawn" data-slug="alex-owens" aria-hidden="true"><span>AO</span></div>
-            <p class="name">Alex Owens</p>
-            <p class="work">Anthology command-line simulator, 2023</p>
-            <p class="links"><a href="https://github.com/alexo1110">GitHub</a></p>
-          </li>
-          <li class="person" data-verify="From commit history. Confirm role.">
-            <div class="portrait drawn" data-slug="isaiah-che" aria-hidden="true"><span>IC</span></div>
-            <p class="name">Isaiah Che</p>
-            <p class="work">Anthology command-line simulator, 2023</p>
-            <p class="links"><a href="https://github.com/swaggimus-grime">GitHub</a></p>
-          </li>
-          <li class="person" data-verify="Name inferred from commit email (Jabali-ClaireA). Confirm.">
-            <div class="portrait drawn" data-slug="claire-aguiar" aria-hidden="true"><span>CA</span></div>
-            <p class="name">Claire Aguiar</p>
-            <p class="work">Multipurpose social sim, 2023 to 2024</p>
-            <p class="links"><a href="https://github.com/Jabali-ClaireA">GitHub</a></p>
-          </li>
-          <li class="person" data-verify="From commit history. Confirm role.">
-            <div class="portrait drawn" data-slug="jackson-peck" aria-hidden="true"><span>JP</span></div>
-            <p class="name">Jackson Peck</p>
-            <p class="work">Multipurpose social sim, 2023</p>
-            <p class="links"><a href="https://github.com/FlizFlaz">GitHub</a></p>
-          </li>
-          <li class="person" data-verify="Co-author of the Anthology paper (AIIDE 2022). Confirm she was in the group.">
-            <div class="portrait drawn" data-slug="jennifer-wellnitz" aria-hidden="true"><span>JW</span></div>
-            <p class="name">Jennifer Wellnitz</p>
-            <p class="work">Anthology, AIIDE 2022</p>
-          </li>
-          <li class="person" data-verify="Co-author of the Anthology paper (AIIDE 2022). Confirm he was in the group.">
-            <div class="portrait drawn" data-slug="luis-garcia" aria-hidden="true"><span>LG</span></div>
-            <p class="name">Luis Garcia</p>
-            <p class="work">Anthology, AIIDE 2022</p>
+          <li class="person" data-verify="Not in the dossier. From papers and commit history; confirm role.">
+            <div class="portrait drawn" data-slug="rehan-mohammed" aria-hidden="true"><span>RM</span></div>
+            <p class="name">Rehan Mohammed</p>
+            <p class="work">EMPATH: emotion in multi-agent debate.</p>
+            <p class="links"><a href="https://github.com/ARNAVLab/EMPATH">EMPATH</a></p>
           </li>
         </ul>
+        <p class="also"><span>Undergraduate researchers</span> Emma Brodsky and Ryan Topol.</p>
+        <p class="also"><span>Collaborators in David Roberts’ group</span> Grant C. Forbes and Jianxun Wang.</p>
+
+        <h3 class="group">PhD alumni</h3>
+        <ul class="people">
+          <li class="person">
+            <div class="portrait" data-slug="sasha-azad"><img src="assets/img/people/sasha-azad.jpg" alt="Sasha Azad" width="480" height="480" loading="lazy"></div>
+            <p class="name">Sasha Azad</p>
+            <p class="work">PhD 2025. Social simulation with Anthology and Clockwork. Now at Jabali AI.</p>
+            <p class="links"><a href="https://sashazd.me">Website</a> <a href="https://github.com/SashaZd">GitHub</a></p>
+          </li>
+          <li class="person">
+            <div class="portrait drawn" data-slug="chinmaya-dabral" aria-hidden="true"><span>CD</span></div>
+            <p class="name">Chinmaya Dabral</p>
+            <p class="work">PhD 2025.</p>
+          </li>
+          <li class="person">
+            <div class="portrait drawn" data-slug="abhijeet-krishnan" aria-hidden="true"><span>AK</span></div>
+            <p class="name">Abhijeet Krishnan</p>
+            <p class="work">PhD 2024. Explainable representations of game-playing strategies. Now at Meta Research.</p>
+          </li>
+          <li class="person">
+            <div class="portrait drawn" data-slug="derek-martin" aria-hidden="true"><span>DM</span></div>
+            <p class="name">Derek Martin</p>
+            <p class="work">PhD 2024. Decision making and coping strategies for learning agents. Now a research professor at Mississippi State University.</p>
+          </li>
+          <li class="person">
+            <div class="portrait drawn" data-slug="yi-chun-chen" aria-hidden="true"><span>YC</span></div>
+            <p class="name">Yi-Chun Chen</p>
+            <p class="work">PhD 2023. Visual narrative comprehension and comic generation. Postdoc at Yale, then tenure-track faculty at National Cheng Kung University.</p>
+            <p class="links"><a href="#pub-chen-2025">Paper</a></p>
+          </li>
+          <li class="person">
+            <div class="portrait drawn" data-slug="colin-potts" aria-hidden="true"><span>CP</span></div>
+            <p class="name">Colin Potts</p>
+            <p class="work">PhD 2022, then a postdoc in the group. Narrative reports from large datasets and topic models. Now head of AI at Jabali AI.</p>
+          </li>
+        </ul>
+        <p class="also"><span>PhD alumni, UC Santa Cruz</span> Ben Weber, Michael Leece, Sarah Harmon (now tenured at Bowdoin College), Morteza Behrooz and Trevor Santarra.</p>
+        <p class="also"><span>Postdocs</span> Hui-Yin Wu (now at Inria and Université Côte d’Azur), Justus Robertson (now an assistant professor at the Rochester Institute of Technology) and Colin Potts.</p>
+        <p class="also"><span>Undergraduate alumni</span> Thomas Gelman, Adam Imbert, Alex Owens, Claire Aguiar, Isaac Kellogg, Jackson Peck, Tommy Riga, William Flathmann, Manasa Chinta, Wendy Mao, Sana Mahmoud, Mitchell Dunning, Phillips Albright, Zach Harris, Maverick Middleton, Hunter Huvanec, Saif Saleh, Joseph DaSilva, Matthew Maclaurin, Logan Davis, John Watson, Emily Barefoot, Hiruni Nilekutti, Zackary Allen, Abigail Richman, Daxit Agrawal and Matthew Riegel.</p>
       </div>
     </section>
 
@@ -439,10 +462,19 @@
 
         <h3>Positions</h3>
         <dl>
-          <div data-verify="Rank taken from the 2023 lab site. Update if it has changed."><dt>Associate Professor of Computer Science</dt><dd>North Carolina State University<span>2016 to present</span></dd></div>
-          <div data-verify="From the 2023 lab site. Confirm this role is current."><dt>Co-director</dt><dd>Digital Games Research Initiative, NC State</dd></div>
-          <div><dt>Cluster hire, Visual Narrative</dt><dd>Chancellor’s Faculty Excellence Program, NC State<span>2016</span></dd></div>
-          <div data-verify="From memory, not from your files. Confirm, and add your title and years."><dt>Faculty</dt><dd>University of California, Santa Cruz</dd></div>
+          <div><dt>Associate Professor of Computer Science</dt><dd>North Carolina State University<span>2016 to present</span></dd></div>
+          <div><dt>Director, Visual Narrative Cluster</dt><dd>Chancellor’s Faculty Excellence Program, NC State<span>2016 to present</span></dd></div>
+          <div><dt>Associate Director</dt><dd>Digital Games Research Initiative, NC State<span>2016 to present</span></dd></div>
+          <div><dt>Adjunct Associate Professor</dt><dd>Institute for Enterprise Engineering, Pratt School of Engineering, Duke University<span>2025 to present</span></dd></div>
+          <div><dt>Chief Technical Officer (fractional)</dt><dd>Teen Health Research<span>2024 to present</span></dd></div>
+          <div><dt>Co-founder and Chief Scientist</dt><dd>Jabali AI<span>2023 to 2024</span></dd></div>
+          <div><dt>Associate Professor of Computational Media</dt><dd>University of California, Santa Cruz<span>2015 to 2016</span></dd></div>
+          <div><dt>Campus Director, UC Education Abroad Program</dt><dd>University of California, Santa Cruz<span>2015 to 2016</span></dd></div>
+          <div><dt>Assistant Professor of Computer Science</dt><dd>University of California, Santa Cruz<span>2009 to 2015</span></dd></div>
+          <div><dt>Assistant Professor</dt><dd>IT University of Copenhagen<span>2008 to 2009</span></dd></div>
+          <div><dt>Instructor, Talent Identification Program</dt><dd>Duke University and IIM Ahmedabad<span>2007 and 2008</span></dd></div>
+          <div><dt>Research Intern</dt><dd>Virtual Heroes, Cary, NC<span>2006</span></dd></div>
+          <div><dt>Research Programmer</dt><dd>Institute for Creative Technologies, University of Southern California<span>2003 to 2004</span></dd></div>
         </dl>
 
         <h3>Education</h3>
@@ -451,15 +483,61 @@
           <div><dt>MS, Computer Science</dt><dd>North Carolina State University<span>2004</span></dd></div>
           <div><dt>BEng, Computer Engineering</dt><dd>Gujarat University<span>2001</span></dd></div>
         </dl>
+
+        <h3>Honors</h3>
+        <dl>
+          <div><dt>Best paper runner-up</dt><dd>AAMAS 2024<span>With Grant Forbes, Leonardo Villalobos-Arias and David Roberts</span></dd></div>
+          <div><dt>Best student paper</dt><dd>AIIDE 2019<span>With Morteza Behrooz and Justus Robertson</span></dd></div>
+          <div><dt>Best paper</dt><dd>IEEE Computational Intelligence and Games 2010<span>With Ben Weber, Peter Mawhorter and Michael Mateas</span></dd></div>
+          <div><dt>Best student paper</dt><dd>AIIDE 2010<span>With Ben Weber and Michael Mateas</span></dd></div>
+          <div><dt>Best short video, runner-up</dt><dd>AAAI 2008 video competition<span>“Westworld: A Domain for Automatically Generated Movies”</span></dd></div>
+          <div><dt>Senior Member</dt><dd>Association for Computing Machinery<span>Also a member of AAAI, IEEE and AAAS</span></dd></div>
+        </dl>
+
+        <h3>Service, selected</h3>
+        <dl>
+          <div><dt>Founding editorial board</dt><dd>Journal of Interactive Narrative</dd></div>
+          <div><dt>Conference chair</dt><dd>AIIDE 2015, Santa Cruz</dd></div>
+          <div><dt>Program chair</dt><dd>AIIDE 2014, Raleigh</dd></div>
+          <div><dt>Workshops chair</dt><dd>AIIDE 2022</dd></div>
+          <div><dt>Founding chair</dt><dd>Workshop on Intelligent Cinematography and Editing; AIIDE Doctoral Consortium<span>2012</span></dd></div>
+          <div><dt>Panelist</dt><dd>National Science Foundation<span>CISE 2019 and 2020; Graduate Research Fellowships 2012 and 2014</span></dd></div>
+          <div><dt>Chair, curriculum and research subcommittee</dt><dd>NC State esports strategy task force<span>2020 to 2026</span></dd></div>
+        </dl>
+
+        <h3>Teaching</h3>
+        <dl>
+          <div><dt>CSC 281</dt><dd>Foundations of Interactive Games</dd></div>
+          <div><dt>CSC 481/591</dt><dd>Game Engine Foundations</dd></div>
+          <div><dt>CSC 482</dt><dd>Advanced Game Projects</dd></div>
+          <div><dt>CSC 486/591</dt><dd>Visual Narrative Projects<span>A project studio with students from computer science, art and design, and history</span></dd></div>
+          <div><dt>CSC 582</dt><dd>Computational Models of Narrative</dd></div>
+          <div><dt>CSC 591/791</dt><dd>Cognitive Systems</dd></div>
+          <div><dt>Advisor</dt><dd>MS in Game Engineering, Duke University</dd></div>
+        </dl>
+
+        <h3>Invited talks, selected</h3>
+        <dl>
+          <div><dt>UNC School of the Arts, 2026</dt><dd>Music and Sound Effects in Game Engineering: Practical Considerations</dd></div>
+          <div><dt>Duke Institute for Enterprise Engineering, 2025</dt><dd>Multi-Modal Narrative Generation and Opinion Dynamics in Populations of Agents</dd></div>
+          <div><dt>US Air Force Academy, 2023</dt><dd>Efficient Simulation of Societies of Believable Interactive Agents</dd></div>
+          <div><dt>Navy Center for Applied Research in AI, 2023</dt><dd>Understanding Comics: Some Experiments in Multi-Modal Narrative Comprehension and Generation</dd></div>
+          <div><dt>National Science Foundation, 2021</dt><dd>To Be Rather Than To Seem: The Tension Between Robust Cognitive Systems and Expressive AI</dd></div>
+          <div><dt>Imperial College London, 2018</dt><dd>Computational Modeling of Visual Interest and Attention for Semantic Interpretation</dd></div>
+        </dl>
       </section>
     </div>
 
     <section class="section wrap" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
       <div class="section-body">
-        <p class="email"><a href="mailto:ahjhala@ncsu.edu">ahjhala@ncsu.edu</a></p>
-        <p>Department of Computer Science<br>North Carolina State University<br>Raleigh, NC 27695</p>
+        <div class="email" data-u="YWxhaGpoYQ==" data-d="dWRlLnVzY24=">
+          <button type="button" class="email-reveal">Show email address</button>
+          <noscript><p class="email-fallback">Email: <span class="rev">ude.uscn@alahjha</span></p></noscript>
+        </div>
+        <p>Department of Computer Science<br>North Carolina State University<br>Raleigh, NC 27695-7534</p>
         <ul class="quick-links">
+          <li><a href="http://arnav.wordpress.ncsu.edu/">NC State page</a></li>
           <li><a href="https://scholar.google.com/citations?user=8x0RJd0AAAAJ">Google Scholar</a></li>
           <li><a href="https://github.com/arnurb">GitHub</a></li>
           <li><a href="https://github.com/ARNAVLab">ARNAV Lab on GitHub</a></li>

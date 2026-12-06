@@ -716,3 +716,68 @@ html.review .credits-band [data-verify]::after { color: var(--coral); }
 .pub .title a:hover, .pub .title a:focus-visible { color: var(--prussian); text-decoration: underline; text-decoration-color: var(--coral); }
 .recent li a { text-decoration-color: var(--wash); text-decoration-thickness: 1px; }
 .recent li a:hover { text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+
+/* Award line under a publication */
+
+.pub .award {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--wash-soft);
+  color: var(--prussian);
+  font-size: 14px;
+  font-weight: 650;
+  font-stretch: 87.5%;
+}
+
+/* More projects, and the compact name lists under People */
+
+.more-title { margin-top: 56px; }
+.more-projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 72ch;
+}
+.more-projects li {
+  position: relative;
+  padding: 10px 0 10px 8.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.more-projects .y {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-stretch: 80%;
+  color: var(--prussian);
+}
+.more-projects a { font-weight: 600; }
+.also {
+  max-width: 72ch;
+  margin: 24px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.also span {
+  display: block;
+  font-weight: 650;
+  color: var(--prussian);
+}
+.people + .also { margin-top: 32px; }
+
+/* Email: a button until the visitor asks for the address */
+
+.email button { font-size: 17px; padding: 0.55em 1.1em; }
+.email .rev { unicode-bidi: bidi-override; direction: rtl; }
+
+@media (max-width: 640px) {
+  .more-projects li { padding-left: 0; padding-top: 30px; }
+}
+
+.also + .group { margin-top: 48px; }
