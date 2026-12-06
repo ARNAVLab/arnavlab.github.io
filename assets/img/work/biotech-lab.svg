@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<style>
+.l{fill:none;stroke:#F4F8FC;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lt{fill:none;stroke:#F4F8FC;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.s{fill:none;stroke:#A8C6E6;stroke-width:1;opacity:.5}
+.d{stroke-dasharray:3 4}
+.a{fill:none;stroke:#FF7A59;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:#F4F8FC}.fa{fill:#FF7A59}.fb{fill:#1B3F73}.fm{fill:#2C5A93}
+</style>
+<rect width="320" height="180" fill="#1B3F73"/>
+<path class="l fb" d="M24 92 Q24 70 46 70 H110 Q132 70 132 92 Q132 112 110 112 H92 L80 100 L68 112 H46 Q24 112 24 92 Z"/>
+<circle class="lt" cx="56" cy="91" r="11"/><circle class="lt" cx="100" cy="91" r="11"/>
+<path class="a" d="M142.0 92.0 Q156.0 92.0 170.0 92.0"/><path class="a" d="M164.6 94.6 L170.0 92.0 L164.6 89.4"/>
+<rect class="l fb" x="178" y="24" width="126" height="132" rx="3"/><path class="lt" d="M178 54 H304"/>
+<path class="l fb" d="M214 140 L226 104 V82 H240 V104 L252 140 Z"/><path class="a" d="M220 126 H246"/>
+<path class="l" d="M276 64 L268 120 M276 64 L284 60 M266 120 L270 132"/>
+<circle class="f" cx="234" cy="116" r="2"/>
+<circle class="f" cx="240" cy="124" r="2"/>
+<circle class="f" cx="229" cy="122" r="2"/>
+</svg>

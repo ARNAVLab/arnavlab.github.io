@@ -113,20 +113,20 @@
     <section class="section wrap" id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research</h2>
       <div class="section-body">
-        <p class="lede">The group uses symbolic and probabilistic tools to represent coherent visual discourse, and generative techniques to build automated and semi-automated tools for interpreting and co-creating visual narratives. Methods range from analyzing existing data, such as films and game replays, to building games and systems that elicit specific behavior, to designs that push what computation can do creatively.</p>
+        <p class="lede">The group studies how computers can understand, generate and take part in stories. We build systems that plan camera shots and edits, agents that learn to play games when rewards are sparse, and simulated communities of language-model agents for studying how opinions form and how hurricane warnings reach a population. Methods range from analyzing films and game replays to building games and simulations that draw out specific behavior.</p>
 
         <div class="threads">
-          <article class="thread" id="thread-agents">
-            <h3>Communities of agents</h3>
-            <p>Social simulations that combine planning and discrete-event simulation with agent-based models, including language-model agents. We study how heterogeneous agents signal and communicate preferences and norms, and apply simulation engines such as Clockwork to emergency management, like how hurricane warnings reach a population.</p>
+          <article class="thread" id="thread-visual">
+            <h3>Visual narrative</h3>
+            <p>Systems that plan camera shots and edits. We treat camera, composition and editing as discourse, and use those models to generate, interpret and co-create film sequences, comics and game scenes.</p>
           </article>
           <article class="thread" id="thread-play">
             <h3>Learning agents and games</h3>
-            <p>With David Roberts’ group, intrinsic motivation and reward shaping for sparse-reward problems, tested in game environments such as MiniGrid and Atari, and agents that weigh exploration against risky states. Earlier work built strategy-game agents and games that elicit aesthetic judgment.</p>
+            <p>Agents that learn to play games when rewards are sparse. With David Roberts’ group, we develop reward shaping and intrinsic motivation that keep optimal behavior intact, test them in MiniGrid and Atari, and study agents that weigh exploration against risky states. Earlier work built award-winning agents for real-time strategy games.</p>
           </article>
-          <article class="thread" id="thread-visual">
-            <h3>Visual narrative</h3>
-            <p>How does a sequence of shots tell a story, and can a machine plan one? We model camera, composition and editing as discourse, and use those models to generate, interpret and co-create film sequences, comics and game scenes.</p>
+          <article class="thread" id="thread-agents">
+            <h3>Communities of agents</h3>
+            <p>Simulated communities of language-model agents for studying how opinions form and how hurricane warnings reach a population. We combine planning and discrete-event simulation with agent-based models, as in the Clockwork engine, and study how different kinds of agents signal preferences and norms.</p>
           </article>
         </div>
       </div>
@@ -137,45 +137,19 @@
       <div class="section-body">
         <ul class="projects">
           <li class="project">
-            <div class="print neg"><img src="assets/img/work/empath.webp" width="800" height="450" loading="lazy" alt="EMPATH study chart: agents' belief over six debate rounds on universal basic income, with no emotion, changing anger and constant anger."></div>
+            <div class="print neg"><img src="assets/img/work/empath.webp" width="800" height="450" loading="lazy" alt="EMPATH study chart: agents’ belief about universal basic income over six debate rounds, with no emotion added."></div>
             <p class="meta">2026, ongoing</p>
             <h3>EMPATH</h3>
             <p>Language-model agents with personalities and starting opinions debate a statement, while an emotion layer shifts with what they hear. Every message is scored for opinion and emotion to show who moves and who digs in, across 205 recorded debates so far. With Rehan Mohammed and Nitish Pravin Talekar.</p>
             <p class="links"><a href="https://github.com/ARNAVLab/EMPATH">Code</a></p>
           </li>
-
-          <li class="project">
-            <div class="print neg"><img src="assets/img/work/opinion-chart.webp" width="800" height="450" loading="lazy" alt="Chart from the opinion dynamics paper: average opinion per turn in nine conversations on a controversial topic, with some groups converging and others splitting toward the extremes."></div>
-            <p class="meta">2025</p>
-            <h3>Multi-turn opinion dynamics</h3>
-            <p>A framework for long, many-party conversations among language-model agents with rich personality models, testing how consistent they stay and how their opinions change on facts, debatable claims and controversial topics. With Nitish Pravin Talekar.</p>
-            <p class="links"><a href="#pub-talekar-2025">ACS 2025 paper</a> <a href="#pub-koonts-2026">Discrowd, IVA 2026</a></p>
-          </li>
-
-          <li class="project">
-            <div class="print neg"><img src="assets/img/work/anthology-mpss.webp" width="800" height="450" loading="lazy" alt="The multipurpose social sim in Unity: a grid of houses, workplaces and parks with agents moving between them."></div>
-            <p class="meta">2022 to 2024</p>
-            <h3>Anthology and the multipurpose social sim</h3>
-            <p>A framework for simulating believable characters with needs, actions and places to go, plus a Unity front end that any social simulation can plug into. Part of Sasha Azad’s PhD work (2025), alongside Clockwork, a discrete-event and agent-based simulation engine. Presented at AIIDE 2022.</p>
-            <p class="links"><a href="https://github.com/ARNAVLab/Anthology-Framework">Framework</a> <a href="https://github.com/ARNAVLab/Anthology-CLI">Command line</a> <a href="https://github.com/ARNAVLab/multipurpose-social-sim">Unity front end</a></p>
-          </li>
-
           <li class="project">
             <div class="print art"><img src="assets/img/work/evacuation.svg" width="320" height="180" loading="lazy" alt="Drawing: a hurricane offshore, houses along the coast, residents and a phone showing an alert, with a dashed evacuation route inland."></div>
             <p class="meta">2026</p>
             <h3>Evacuation messages and simulated residents</h3>
             <p>Language-model personas of Manteo, North Carolina residents, including older adults, people with disabilities, people without cars and people with limited English, read a hurricane evacuation alert. An evaluator agent scores how well each understood it, so alert wordings can be compared. Part of Mac Gagné’s PhD research on hurricane warning communication.</p>
-            <p class="links"><a href="https://github.com/MacGBook/Evacuation-Social-Simulation-Component">Code</a></p>
+            <p class="links"><a href="https://github.com/MacGBook/Evacuation-Social-Simulation-Component">Code</a> <a href="https://doi.org/10.5055/jem.0977">Survey paper</a></p>
           </li>
-
-          <li class="project">
-            <div class="print"><img src="assets/img/work/emmas-journey.webp" width="800" height="450" loading="lazy" alt="Title screen of Emma’s Journey, a generative game about climate change, set in an assembly hall."></div>
-            <p class="meta">2016 to 2017</p>
-            <h3>Emma’s Journey</h3>
-            <p>A game about climate change that generates story and gameplay together, built on Gemini, a system that reads meaning from a game’s mechanics. With Adam Summerville, Chris Martens, Michael Mateas, Noah Wardrip-Fruin and colleagues at UC Santa Cruz.</p>
-            <p class="links"><a href="https://github.com/LudoNarrative/ClimateChange">Code</a> <a href="#pub-summerville-2017">Paper</a></p>
-          </li>
-
           <li class="project">
             <div class="print"><img src="assets/img/work/asciiforge.webp" width="800" height="450" loading="lazy" alt="Runestead, a real-time strategy game drawn entirely in text characters: forests, a river and gold deposits."></div>
             <p class="meta">2026, side project</p>
@@ -183,15 +157,76 @@
             <p>A 3D ASCII game engine for the browser, written in TypeScript. A platformer, a small real-time strategy game, a brick breaker and a particle-flow music puzzle, all drawn in character cells, with a raycast first-person prototype on the way.</p>
             <p class="links"><a href="https://github.com/arnurb/ASCIIForge">Code</a></p>
           </li>
-        </ul>
-        <h3 class="group more-title">More projects</h3>
-        <ul class="more-projects">
-          <li><span class="y">2024 to present</span> <a href="http://lets-talk-families.com">Let’s Talk</a>, an app that helps teens and their parents or caregivers talk about health, hygiene and puberty, built with Teen Health Research under an NIH SBIR Phase I grant.</li>
-          <li><span class="y">2023 to present</span> <a href="http://www.jabali.ai">Jabali.ai</a>, an AI-native game generation platform and game engine architecture.</li>
-          <li><span class="y">2023</span> <a href="http://go.ncsu.edu/biotechsim">Virtual cell culture lab</a>, a virtual biotechnology lab for skills training in NC State’s BIT 410 course.</li>
-          <li><span class="y">2020</span> HEART, an interactive program that teaches adolescents about sexual health and decision-making.</li>
-          <li><span class="y">2020</span> <a href="http://arnav.wordpress.ncsu.edu/transvrse/">transVRse</a>, a virtual reality navigation toolkit for Unreal Engine, supported by an Epic Games MegaGrant.</li>
-          <li><span class="y">2017</span> CiF-CK, a social agent architecture that made <i>Skyrim</i>’s non-player characters more autonomous, with Manuel Guimarães and Pedro Santos. Covered by Polygon, Science Daily and Gamasutra.</li>
+          <li class="project">
+            <div class="print neg"><img src="assets/img/work/opinion-chart.webp" width="800" height="450" loading="lazy" alt="Chart from the opinion dynamics paper: average opinion per turn in nine conversations on a controversial topic, with some groups converging and others splitting toward the extremes."></div>
+            <p class="meta">2025 to 2026</p>
+            <h3>Opinion dynamics and Discrowd</h3>
+            <p>Long, many-party conversations among language-model agents with rich personality models, testing how consistent they stay and how their opinions change on facts, debatable claims and controversial topics. Discrowd extends this to whole simulated communities. With Nitish Pravin Talekar, Gavin Koonts and Mac Gagné.</p>
+            <p class="links"><a href="#pub-talekar-2025">ACS 2025 paper</a> <a href="#pub-koonts-2026">Discrowd, IVA 2026</a></p>
+          </li>
+          <li class="project">
+            <div class="print art"><img src="assets/img/work/lets-talk.svg" width="320" height="180" loading="lazy" alt="Drawing: a parent and a teen on either side of a phone showing a conversation."></div>
+            <p class="meta">2024 to present</p>
+            <h3>Let’s Talk</h3>
+            <p>An app that helps teens and their parents or caregivers talk about health, hygiene and puberty, built with Teen Health Research under an NIH SBIR Phase I grant.</p>
+            <p class="links"><a href="http://lets-talk-families.com">Website</a></p>
+          </li>
+          <li class="project">
+            <div class="print art"><img src="assets/img/work/jabali.svg" width="320" height="180" loading="lazy" alt="Drawing: a text prompt turning into a playable platform level."></div>
+            <p class="meta">2023 to present</p>
+            <h3>Jabali.ai</h3>
+            <p>An AI-native game generation platform and game engine architecture, built at Jabali AI, the startup Arnav co-founded.</p>
+            <p class="links"><a href="http://www.jabali.ai">Website</a></p>
+          </li>
+          <li class="project">
+            <div class="print art"><img src="assets/img/work/gametilenet.svg" width="320" height="180" loading="lazy" alt="Drawing: small pixel-art game tiles, each with a label, feeding a list of tags."></div>
+            <p class="meta">2025</p>
+            <h3>GameTileNet</h3>
+            <p>A semantic dataset of low-resolution game art for procedural content generation, so a generator can choose tiles by what they depict. With Yi-Chun Chen. Related work turns written narratives into 2D game scenes.</p>
+            <p class="links"><a href="#pub-chen-2025">AIIDE 2025 paper</a> <a href="https://arxiv.org/abs/2509.04481">Narrative-to-scene</a></p>
+          </li>
+          <li class="project">
+            <div class="print neg"><img src="assets/img/work/anthology-mpss.webp" width="800" height="450" loading="lazy" alt="The multipurpose social sim in Unity: a grid of houses, workplaces and parks with agents moving between them."></div>
+            <p class="meta">2022 to 2024</p>
+            <h3>Anthology and the multipurpose social sim</h3>
+            <p>A framework for simulating believable characters with needs, actions and places to go, plus a Unity front end that any social simulation can plug into. Part of Sasha Azad’s PhD work (2025), alongside Clockwork, a discrete-event and agent-based simulation engine. Presented at AIIDE 2022.</p>
+            <p class="links"><a href="https://github.com/ARNAVLab/Anthology-Framework">Framework</a> <a href="https://github.com/ARNAVLab/Anthology-CLI">Command line</a> <a href="https://github.com/ARNAVLab/multipurpose-social-sim">Unity front end</a></p>
+          </li>
+          <li class="project">
+            <div class="print art"><img src="assets/img/work/biotech-lab.svg" width="320" height="180" loading="lazy" alt="Drawing: a virtual reality headset and a virtual lab hood with a flask and a pipette."></div>
+            <p class="meta">2023</p>
+            <h3>Virtual cell culture lab</h3>
+            <p>A virtual lab for training biotechnology laboratory skills, used in NC State’s BIT 410 course. A study of students’ experiences with it appeared in PLOS ONE in 2024.</p>
+            <p class="links"><a href="http://go.ncsu.edu/biotechsim">Try it</a> <a href="https://doi.org/10.1371/journal.pone.0306224">Study</a></p>
+          </li>
+          <li class="project">
+            <div class="print art"><img src="assets/img/work/heart-program.svg" width="320" height="180" loading="lazy" alt="Drawing: a screen showing five modules along a path, four checked off."></div>
+            <p class="meta">2020</p>
+            <h3>HEART</h3>
+            <p>Health Education and Relationship Training: a 45-minute interactive web program in five modules that builds adolescents’ motivation and skills for safer sexual decisions, grounded in health behavior change theory. A collaboration with psychology.</p>
+            <p class="links"><a href="https://doi.org/10.1521/aeap.2021.33.2.89">Paper</a></p>
+          </li>
+          <li class="project">
+            <div class="print art"><img src="assets/img/work/transvrse.svg" width="320" height="180" loading="lazy" alt="Drawing: a virtual reality headset and a floor plan with a dashed route through it."></div>
+            <p class="meta">2020</p>
+            <h3>transVRse</h3>
+            <p>A virtual reality navigation support toolkit for Unreal Engine, supported by an Epic Games MegaGrant.</p>
+            <p class="links"><a href="http://arnav.wordpress.ncsu.edu/transvrse/">Project page</a></p>
+          </li>
+          <li class="project">
+            <div class="print art"><img src="assets/img/work/cif-ck.svg" width="320" height="180" loading="lazy" alt="Drawing: three villagers between two houses, linked by arcs that show their relationships, one of them speaking."></div>
+            <p class="meta">2017</p>
+            <h3>CiF-CK: social characters in <i>Skyrim</i></h3>
+            <p>A social agent architecture that brought the social simulation behind <i>Prom Week</i> to <i>Skyrim</i>’s non-player characters, making their interactions less scripted. With Manuel Guimarães and Pedro Santos. Covered by Polygon, Science Daily and Gamasutra.</p>
+            <p class="links"><a href="https://doi.org/10.1109/cig.2017.8080425">Paper</a></p>
+          </li>
+          <li class="project">
+            <div class="print"><img src="assets/img/work/emmas-journey.webp" width="800" height="450" loading="lazy" alt="Title screen of Emma’s Journey, a generative game about climate change, set in an assembly hall."></div>
+            <p class="meta">2016 to 2017</p>
+            <h3>Emma’s Journey</h3>
+            <p>A game about climate change that generates story and gameplay together, built on Gemini, a system that reads meaning from a game’s mechanics. With Adam Summerville, Chris Martens, Michael Mateas, Noah Wardrip-Fruin and colleagues at UC Santa Cruz.</p>
+            <p class="links"><a href="https://github.com/LudoNarrative/ClimateChange">Code</a> <a href="#pub-summerville-2017">Paper</a></p>
+          </li>
         </ul>
         <p class="note">Hover over or focus an image to see it in its original colors.</p>
       </div>
@@ -202,9 +237,9 @@
       <div class="section-body">
         <div class="filters" role="group" aria-label="Filter publications by research thread">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="agents" aria-pressed="false">Communities of agents</button>
-          <button type="button" data-filter="play" aria-pressed="false">Learning agents and games</button>
           <button type="button" data-filter="visual" aria-pressed="false">Visual narrative</button>
+          <button type="button" data-filter="play" aria-pressed="false">Learning agents and games</button>
+          <button type="button" data-filter="agents" aria-pressed="false">Communities of agents</button>
           <p class="filter-status" aria-live="polite"></p>
         </div>
 
@@ -496,7 +531,7 @@
 
         <h3>Service, selected</h3>
         <dl>
-          <div><dt>Founding editorial board</dt><dd>Journal of Interactive Narrative</dd></div>
+          <div><dt>Associate Editor</dt><dd>IEEE Transactions on Games<span>2026 to present</span></dd></div>
           <div><dt>Conference chair</dt><dd>AIIDE 2015, Santa Cruz</dd></div>
           <div><dt>Program chair</dt><dd>AIIDE 2014, Raleigh</dd></div>
           <div><dt>Workshops chair</dt><dd>AIIDE 2022</dd></div>
