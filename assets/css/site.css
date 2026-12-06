@@ -781,3 +781,15 @@ html.review .credits-band [data-verify]::after { color: var(--coral); }
 }
 
 .also + .group { margin-top: 48px; }
+
+/* CV: one entry per institution, its roles stacked on the left */
+
+.credits dl.grouped > div { padding: 10px 0; }
+.credits dl.grouped dt span { display: block; }
+.credits dl.grouped dt span + span { margin-top: 4px; }
+
+@media (max-width: 640px) {
+  .credits dl.grouped > div { display: flex; flex-direction: column; }
+  .credits dl.grouped dd { order: -1; margin-bottom: 4px; }
+  .credits dl.grouped dt span { line-height: 1.4; }
+}
