@@ -835,3 +835,6 @@ html.review .credits-band [data-verify]::after { color: var(--coral); }
     margin: 0;
   }
 }
+
+/* Bio: three short paragraphs */
+.bio-text p { margin: 0 0 1em; max-width: 64ch; }
