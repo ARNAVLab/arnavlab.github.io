@@ -781,3 +781,57 @@ html.review .credits-band [data-verify]::after { color: var(--coral); }
 }
 
 .also + .group { margin-top: 48px; }
+
+/* CV: one entry per institution, its roles stacked on the left */
+
+.credits dl.grouped > div { padding: 10px 0; }
+.credits dl.grouped dt span { display: block; }
+.credits dl.grouped dt span + span { margin-top: 4px; }
+
+@media (max-width: 640px) {
+  .credits dl.grouped > div { display: flex; flex-direction: column; }
+  .credits dl.grouped dd { order: -1; margin-bottom: 4px; }
+  .credits dl.grouped dt span { line-height: 1.4; }
+}
+
+/* CV: marks for academic, industry and consulting positions.
+   Each kind has its own shape as well as its own color. */
+
+:root {
+  --aff-academic: #A8C6E6;
+  --aff-industry: #FF7A59;
+  --aff-consulting: #7FD1B9;
+}
+.aff-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 22px;
+  margin: -4px 0 18px;
+  font-size: 14px;
+  font-stretch: 87.5%;
+  color: var(--wash);
+}
+.aff-key::before,
+.credits .aff dd::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  vertical-align: 0.05em;
+}
+.aff-key.academic::before, .credits .aff.academic dd::before { background: var(--aff-academic); border-radius: 50%; }
+.aff-key.industry::before, .credits .aff.industry dd::before { background: var(--aff-industry); }
+.aff-key.consulting::before, .credits .aff.consulting dd::before { background: var(--aff-consulting); transform: rotate(45deg) scale(0.9); }
+
+/* On wide screens the mark sits in the gutter between role and institution. */
+@media (min-width: 641px) {
+  .credits .aff dd { position: relative; }
+  .credits .aff dd::before {
+    position: absolute;
+    left: -19px;
+    top: 0.5em;
+    margin: 0;
+  }
+}
