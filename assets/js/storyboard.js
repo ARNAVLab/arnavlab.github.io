@@ -269,7 +269,7 @@
 
   /* ---------- People ---------- */
 
-  const NAMES = ['Ada', 'Bram', 'Cleo', 'Dev', 'Esme', 'Farid', 'Gita', 'Hugo', 'Iris', 'Jun', 'Kofi', 'Lena'];
+  const NAMES = ['Michael', 'Mark', 'Ben', 'Trevor', 'Sarah', 'Colin', 'Gita', 'Hugo', 'Iris', 'Jun', 'Kofi', 'Lena'];
   const footY = (z) => GROUND + 8 + z * (NEAR - GROUND - 8);
   const scaleOf = (z) => 0.95 + 0.7 * z; // figures grow as they come toward the camera
 
