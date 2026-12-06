@@ -31,6 +31,19 @@ python3 scripts/add_github_photos.py --all           # everyone listed
 
 Look at each downloaded picture before committing. To use a headshot someone sends you instead, save it as `assets/img/people/<slug>.jpg` and run the script with `--file <slug>`.
 
+## Slides, posters and other placeholder links
+
+Papers, courses and projects carry placeholder links such as `<a href="" data-kind="slides">Slides</a>`. A link with an empty `href` is hidden on the public site. Put the address in, for example a Google Slides link or a PDF saved under `assets/slides/`, and the link appears. Every paper has Slides and Poster placeholders, every course has Syllabus and Student work, and the negotiation game has Technical report and Symposium slides. Review mode (below) shows the ones still empty.
+
+## Student work
+
+The Teaching section ends with a Student work area for games, research projects and demos. It stays hidden while it holds only placeholders. To add an entry, fill in one of the `show-item` blocks in `index.html`:
+- Put an image in place of the `show-frame` div, for example `<div class="print"><img src="assets/img/showcase/name.webp" alt="..."></div>`.
+- Fill in the course and term, the title and a sentence about the work, and the links.
+- Remove `placeholder` from the item's class.
+
+Then remove `empty` from `<div class="showcase empty">` to show the area. Delete any template blocks you don't use.
+
 ## Lab logo
 
 The top of the page has a dashed placeholder for the ARNAV Lab logo, next to the name. Save the logo as `assets/img/arnav-lab-logo.png` or `.svg`, square, at least 176 px. Then, in `index.html`, replace `<span class="lab-logo placeholder" ...>Lab logo</span>` with:
@@ -45,7 +58,7 @@ The address is not written anywhere in the page source, so scrapers reading the 
 
 ## Review mode
 
-Facts that still need checking carry a `data-verify` note. Open the site with `?review` at the end of the address (for example `index.html?review`) to see each one outlined in red with its note. When a fact is confirmed, delete its `data-verify` attribute.
+Facts that still need checking carry a `data-verify` note. Open the site with `?review` or `#review` at the end of the address (for example `index.html?review`) to see each one outlined in red with its note. Review mode also shows empty placeholder links, marked +, and the Student work area while it is still empty. When a fact is confirmed, delete its `data-verify` attribute.
 
 ## Preview locally
 
