@@ -66,6 +66,20 @@
     a.addEventListener('click', () => revealEmail(false));
   });
 
+  // Links to an item inside the folded "Earlier news" open it first.
+  function revealTarget() {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id || id === 'review') return;
+    const el = document.getElementById(id);
+    const fold = el && el.closest('details');
+    if (fold && !fold.open) {
+      fold.open = true;
+      el.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', revealTarget);
+  revealTarget();
+
   // Review mode: add ?review to the address to outline every fact to check.
   // Also shows placeholder links still waiting for an address, and the
   // student work area while it is empty. Works as ?review or #review.
