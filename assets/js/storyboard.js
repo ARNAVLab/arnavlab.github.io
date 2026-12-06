@@ -57,16 +57,19 @@
   const pick = (list) => list[Math.floor(rand() * list.length)];
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
+  // One landmark for each university Arnav has worked at or studied at.
   const PLACES = [
-    { id: 'library', label: 'Library', x0: 16, x1: 166, at: 'outside the library', to: 'the library' },
-    { id: 'cafe', label: 'Café', x0: 184, x1: 318, at: 'outside the café', to: 'the café' },
-    { id: 'lab', label: 'Lab', x0: 336, x1: 470, at: 'outside the lab', to: 'the lab' },
-    { id: 'park', label: 'Park', x0: 488, x1: 626, at: 'in the park', to: 'the park' },
+    { id: 'ncstate', label: 'NC State', x0: 6, x1: 98, at: 'by the NC State Belltower', to: 'the NC State Belltower' },
+    { id: 'itu', label: 'ITU Copenhagen', x0: 104, x1: 204, at: 'outside ITU Copenhagen', to: 'ITU Copenhagen' },
+    { id: 'duke', label: 'Duke', x0: 210, x1: 328, at: 'outside Duke Chapel', to: 'Duke Chapel' },
+    { id: 'ucsc', label: 'UC Santa Cruz', x0: 334, x1: 430, at: 'among the UC Santa Cruz redwoods', to: 'the UC Santa Cruz redwoods' },
+    { id: 'iima', label: 'IIM Ahmedabad', x0: 436, x1: 536, at: 'under the IIM Ahmedabad arch', to: 'the IIM Ahmedabad arch' },
+    { id: 'usc', label: 'USC', x0: 542, x1: 634, at: 'by the USC bell tower', to: 'the USC bell tower' },
   ];
 
   /* ---------- Scenery, drawn once as slightly wobbly pencil strokes ---------- */
 
-  const scenery = { blue: [], ink: [], ink2: [], rings: [], text: [] };
+  const scenery = { blue: [], ink: [], ink2: [], rings: [], text: [], flags: [] };
 
   function wobble(x0, y0, x1, y1) {
     const len = Math.hypot(x1 - x0, y1 - y0) || 1;
@@ -94,6 +97,50 @@
     line('ink', x + w, y + h, x, y + h);
     line('ink', x, y + h, x, y);
   }
+  // A hand-drawn curve through a control point, with the same pencil double stroke.
+  function curve(x0, y0, cx, cy, x1, y1) {
+    const j = () => between(-0.5, 0.5);
+    scenery.ink.push({ x0: x0 + j(), y0: y0 + j(), cx, cy, x1: x1 + j(), y1: y1 + j() });
+    scenery.ink2.push({ x0: x0 + j(), y0: y0 + j(), cx: cx + j(), cy: cy + j(), x1: x1 + j(), y1: y1 + j() });
+  }
+  function spire(x, base, top, half) {
+    line('ink', x - half, base, x, top);
+    line('ink', x, top, x + half, base);
+  }
+  // Gothic window or door: straight sides and a pointed arch.
+  function pointedArch(x, top, bottom, w) {
+    const spring = top + w * 0.7;
+    line('ink', x, bottom, x, spring);
+    line('ink', x + w, bottom, x + w, spring);
+    curve(x, spring, x, top + w * 0.15, x + w / 2, top);
+    curve(x + w, spring, x + w, top + w * 0.15, x + w / 2, top);
+  }
+  // Romanesque window or door: straight sides and a round arch.
+  function roundArch(x, top, bottom, w) {
+    const spring = top + w / 2;
+    line('ink', x, bottom, x, spring);
+    line('ink', x + w, bottom, x + w, spring);
+    curve(x, spring, x, top, x + w / 2, top);
+    curve(x + w / 2, top, x + w, top, x + w, spring);
+  }
+  // Redwood: a tall trunk under a narrow, layered crown.
+  function redwood(x, top, base, half) {
+    line('ink', x - 2, base, x - 3, GROUND);
+    line('ink', x + 2, base, x + 3, GROUND);
+    const n = 9;
+    let left = [x, top];
+    let right = [x, top];
+    for (let i = 1; i <= n; i++) {
+      const y = top + ((base - top) * i) / n;
+      const w = half * (0.25 + (0.75 * i) / n) * (i % 2 ? 1 : 0.7);
+      line('ink', left[0], left[1], x - w, y);
+      line('ink', right[0], right[1], x + w, y);
+      left = [x - w, y];
+      right = [x + w, y];
+    }
+    line('ink', left[0], left[1], right[0], right[1]);
+  }
+
   function label(text, x, y, size) {
     scenery.text.push({ text, x, y, size });
   }
@@ -109,71 +156,120 @@
       line('blue', x, GROUND, vx + (x - vx) * k, NEAR + 8);
     }
 
-    // Library: pediment, columns and steps.
-    const L = PLACES[0];
-    rect(L.x0 + 6, 80, 138, GROUND - 90);
-    line('ink', L.x0 + 2, 80, L.x0 + 75, 54);
-    line('ink', L.x0 + 75, 54, L.x0 + 148, 80);
-    line('ink', L.x0 + 2, 80, L.x0 + 148, 80);
-    line('ink', L.x0 + 6, 94, L.x0 + 144, 94);
-    for (let i = 0; i < 5; i++) {
-      const x = L.x0 + 20 + i * 27;
-      line('ink', x, 98, x, GROUND - 12);
-      line('ink', x + 7, 98, x + 7, GROUND - 12);
+    // NC State: the Memorial Belltower, a stone shaft with an open belfry and pinnacles.
+    {
+      const cx = 52;
+      rect(cx - 14, 104, 28, GROUND - 104);
+      rect(cx - 16, 66, 32, 38);
+      line('ink', cx - 18, 66, cx + 18, 66);
+      pointedArch(cx - 11, 72, 98, 8);
+      pointedArch(cx + 3, 72, 98, 8);
+      spire(cx - 15, 66, 46, 2.5);
+      spire(cx + 15, 66, 46, 2.5);
+      spire(cx - 5, 66, 54, 2);
+      spire(cx + 5, 66, 54, 2);
+      rect(cx - 3, 120, 6, 22);
+      line('ink', cx - 22, GROUND - 14, cx + 22, GROUND - 14);
+      line('ink', cx - 22, GROUND - 14, cx - 22, GROUND);
+      line('ink', cx + 22, GROUND - 14, cx + 22, GROUND);
+      pointedArch(cx - 5, GROUND - 26, GROUND - 14, 10);
+      label('NC State', cx, 30, 9);
     }
-    line('ink', L.x0 + 2, GROUND - 10, L.x0 + 148, GROUND - 10);
-    line('ink', L.x0 - 2, GROUND - 4, L.x0 + 152, GROUND - 4);
-    label('Library', L.x0 + 75, 74, 10);
 
-    // Café: awning, window, door.
-    const K = PLACES[1];
-    rect(K.x0 + 6, 100, 122, GROUND - 100);
-    line('ink', K.x0 + 2, 120, K.x0 + 130, 120);
-    for (let i = 0; i < 8; i++) {
-      const x = K.x0 + 2 + i * 16;
-      line('ink', x, 120, x + 8, 130);
-      line('ink', x + 8, 130, x + 16, 120);
+    // ITU Copenhagen: a modern block with a Danish flag on the roof.
+    {
+      const cx = 154;
+      rect(cx - 44, 112, 88, GROUND - 112);
+      line('ink', cx - 48, 112, cx + 48, 112);
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 4; c++) rect(cx - 38 + c * 20, 122 + r * 20, 14, 12);
+      }
+      rect(cx - 10, 188, 20, GROUND - 188);
+      line('ink', cx, 188, cx, GROUND);
+      line('ink', cx + 30, 112, cx + 30, 64);
+      scenery.flags.push({ x: cx + 30, y: 64, w: 24, h: 17 });
+      label('ITU Copenhagen', cx, 30, 9);
     }
-    rect(K.x0 + 16, 142, 58, 44);
-    line('ink', K.x0 + 45, 142, K.x0 + 45, 186);
-    rect(K.x0 + 88, 146, 26, GROUND - 146);
-    label('Café', K.x0 + 67, 113, 11);
 
-    // Lab: flat roof, window grid, antenna.
-    const B = PLACES[2];
-    rect(B.x0 + 6, 86, 122, GROUND - 86);
-    line('ink', B.x0 + 2, 86, B.x0 + 132, 86);
-    for (let r = 0; r < 2; r++) {
-      for (let c = 0; c < 4; c++) rect(B.x0 + 16 + c * 28, 100 + r * 32, 20, 22);
+    // Duke: the Chapel, a Gothic nave with its tall pinnacled tower.
+    {
+      const cx = 269;
+      rect(214, 150, 110, GROUND - 150);
+      line('ink', 214, 150, 222, 136);
+      line('ink', 222, 136, 316, 136);
+      line('ink', 316, 136, 324, 150);
+      for (const x of [222, 236, 296, 310]) pointedArch(x, 162, 192, 8);
+      rect(254, 70, 30, 80);
+      line('ink', 252, 70, 286, 70);
+      pointedArch(259, 80, 120, 7);
+      pointedArch(272, 80, 120, 7);
+      spire(255, 70, 46, 2.5);
+      spire(283, 70, 46, 2.5);
+      spire(264, 70, 54, 2);
+      spire(274, 70, 54, 2);
+      pointedArch(262, 180, GROUND, 14);
+      label('Duke', cx, 30, 9);
     }
-    rect(B.x0 + 56, 178, 22, GROUND - 178);
-    line('ink', B.x0 + 104, 86, B.x0 + 104, 62);
-    line('ink', B.x0 + 96, 68, B.x0 + 112, 68);
-    label('Lab', B.x0 + 67, 172, 10);
 
-    // Park: three trees, a bench and a sign.
-    const P = PLACES[3];
-    for (const tree of [
-      { x: P.x0 + 30, y: 128, r: 24 },
-      { x: P.x0 + 78, y: 112, r: 30 },
-      { x: P.x0 + 120, y: 132, r: 21 },
-    ]) {
-      line('ink', tree.x - 1.5, tree.y + tree.r * 0.7, tree.x - 2.5, GROUND);
-      line('ink', tree.x + 1.5, tree.y + tree.r * 0.7, tree.x + 2.5, GROUND);
-      scenery.rings.push({ ...tree, rx: tree.r * between(0.96, 1.04), ry: tree.r * between(0.9, 0.98), rot: between(-0.3, 0.3) });
-      scenery.rings.push({ ...tree, rx: tree.r * 0.98, ry: tree.r * 0.94, rot: between(-0.3, 0.3), ghost: true });
+    // UC Santa Cruz: redwoods.
+    {
+      const cx = 382;
+      redwood(352, 46, 186, 13);
+      redwood(384, 32, 190, 16);
+      redwood(414, 60, 188, 12);
+      for (const x of [340, 366, 400, 426]) {
+        line('ink', x, GROUND, x - 5, GROUND - 7);
+        line('ink', x, GROUND, x + 5, GROUND - 7);
+      }
+      label('UC Santa Cruz', cx, 20, 9);
     }
-    line('ink', P.x0 + 44, GROUND - 12, P.x0 + 100, GROUND - 12);
-    line('ink', P.x0 + 48, GROUND - 12, P.x0 + 48, GROUND - 2);
-    line('ink', P.x0 + 96, GROUND - 12, P.x0 + 96, GROUND - 2);
-    line('ink', P.x0 + 8, GROUND, P.x0 + 8, GROUND - 30);
-    rect(P.x0 - 8, GROUND - 46, 32, 16);
-    label('Park', P.x0 + 8, GROUND - 38, 10);
+
+    // IIM Ahmedabad: an arched stone window with a tree-of-life lattice.
+    {
+      const cx = 486;
+      rect(442, 100, 88, GROUND - 100);
+      line('ink', 456, 200, 456, 140);
+      line('ink', 516, 200, 516, 140);
+      curve(456, 140, 458, 112, cx, 104);
+      curve(516, 140, 514, 112, cx, 104);
+      line('ink', 452, 200, 520, 200);
+      curve(cx, 198, cx - 2, 176, cx, 156);
+      curve(cx, 156, cx, 138, cx, 118);
+      curve(cx, 178, cx - 16, 172, cx - 24, 150);
+      curve(cx, 178, cx + 16, 172, cx + 24, 150);
+      curve(cx, 162, cx - 12, 150, cx - 16, 130);
+      curve(cx, 162, cx + 12, 150, cx + 16, 130);
+      curve(cx, 192, cx - 16, 198, cx - 24, 188);
+      curve(cx, 192, cx + 16, 198, cx + 24, 188);
+      for (const [x, y, r] of [[cx - 24, 146, 4], [cx + 24, 146, 4], [cx - 16, 126, 3.5], [cx + 16, 126, 3.5], [cx, 114, 3.5]]) {
+        scenery.rings.push({ x, y, rx: r, ry: r, rot: 0 });
+      }
+      label('IIM Ahmedabad', cx, 30, 9);
+    }
+
+    // USC: a Romanesque brick bell tower beside a lower hall.
+    {
+      const cx = 588;
+      rect(546, 150, 32, GROUND - 150);
+      roundArch(552, 160, 186, 8);
+      roundArch(565, 160, 186, 8);
+      rect(578, 78, 28, GROUND - 78);
+      line('ink', 574, 78, 610, 78);
+      roundArch(583, 88, 112, 7);
+      roundArch(596, 88, 112, 7);
+      line('ink', 574, 78, 592, 54);
+      line('ink', 592, 54, 610, 78);
+      line('ink', 592, 54, 592, 46);
+      line('ink', 578, 124, 606, 124);
+      line('ink', 578, 170, 606, 170);
+      roundArch(586, 190, GROUND, 12);
+      label('USC', cx, 30, 9);
+    }
   }
 
   /* ---------- People ---------- */
 
-  const NAMES = ['Ada', 'Bram', 'Cleo', 'Dev', 'Esme', 'Farid', 'Gita', 'Hugo', 'Iris'];
+  const NAMES = ['Ada', 'Bram', 'Cleo', 'Dev', 'Esme', 'Farid', 'Gita', 'Hugo', 'Iris', 'Jun', 'Kofi', 'Lena'];
   const footY = (z) => GROUND + 8 + z * (NEAR - GROUND - 8);
   const scaleOf = (z) => 0.95 + 0.7 * z; // figures grow as they come toward the camera
 
@@ -724,6 +820,14 @@
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    // The Danish flag on ITU Copenhagen: red field, white cross toward the hoist.
+    for (const f of scenery.flags) {
+      ctx.fillStyle = C.red;
+      ctx.fillRect(f.x, f.y, f.w, f.h);
+      ctx.fillStyle = C.graphite;
+      ctx.fillRect(f.x + f.w * 0.3, f.y, f.w * 0.12, f.h);
+      ctx.fillRect(f.x, f.y + f.h * 0.43, f.w, f.h * 0.14);
+    }
     ctx.fillStyle = C.graphite2;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

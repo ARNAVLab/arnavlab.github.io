@@ -841,7 +841,7 @@ html.review .credits-band [data-verify]::after { color: var(--coral); }
 
 /* Hero: name at a calmer size, lab logo beside it */
 
-.hero h1 { font-size: clamp(44px, 6.4vw, 92px); }
+.hero h1 { font-size: clamp(36px, 4.4vw, 64px); }
 .hero-head {
   display: flex;
   justify-content: space-between;
