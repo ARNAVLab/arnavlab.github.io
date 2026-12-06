@@ -31,6 +31,14 @@ python3 scripts/add_github_photos.py --all           # everyone listed
 
 Look at each downloaded picture before committing. To use a headshot someone sends you instead, save it as `assets/img/people/<slug>.jpg` and run the script with `--file <slug>`.
 
+## Lab logo
+
+The top of the page has a dashed placeholder for the ARNAV Lab logo, next to the name. Save the logo as `assets/img/arnav-lab-logo.png` or `.svg`, square, at least 176 px. Then, in `index.html`, replace `<span class="lab-logo placeholder" ...>Lab logo</span>` with:
+
+```html
+<img src="assets/img/arnav-lab-logo.png" alt="" width="88" height="88">
+```
+
 ## Email address
 
 The address is not written anywhere in the page source, so scrapers reading the HTML do not find it. `index.html` stores it reversed and base64-encoded in two halves (`data-u` and `data-d` on the contact block), and `assets/js/site.js` assembles a mailto link only when a visitor clicks "Show email address" or the Email link at the top. Visitors without JavaScript see it written backwards in the source and displayed the right way round by CSS. To change it, encode each half with `printf %s 'name' | rev | base64`.
