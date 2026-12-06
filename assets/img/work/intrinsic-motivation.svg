@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<style>
+.l{fill:none;stroke:#F4F8FC;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lt{fill:none;stroke:#F4F8FC;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.s{fill:none;stroke:#A8C6E6;stroke-width:1;opacity:.5}
+.d{stroke-dasharray:3 4}
+.a{fill:none;stroke:#FF7A59;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:#F4F8FC}.fa{fill:#FF7A59}.fb{fill:#1B3F73}.fm{fill:#2C5A93}
+</style>
+<rect width="320" height="180" fill="#1B3F73"/>
+<rect class="l" x="18" y="16" width="284" height="148"/>
+<line class="s" x1="39" y1="16" x2="39" y2="164"/>
+<line class="s" x1="60" y1="16" x2="60" y2="164"/>
+<line class="s" x1="81" y1="16" x2="81" y2="164"/>
+<line class="s" x1="102" y1="16" x2="102" y2="164"/>
+<line class="s" x1="123" y1="16" x2="123" y2="164"/>
+<line class="s" x1="144" y1="16" x2="144" y2="164"/>
+<line class="s" x1="165" y1="16" x2="165" y2="164"/>
+<line class="s" x1="186" y1="16" x2="186" y2="164"/>
+<line class="s" x1="207" y1="16" x2="207" y2="164"/>
+<line class="s" x1="228" y1="16" x2="228" y2="164"/>
+<line class="s" x1="249" y1="16" x2="249" y2="164"/>
+<line class="s" x1="270" y1="16" x2="270" y2="164"/>
+<line class="s" x1="291" y1="16" x2="291" y2="164"/>
+<line class="s" x1="18" y1="37" x2="302" y2="37"/>
+<line class="s" x1="18" y1="58" x2="302" y2="58"/>
+<line class="s" x1="18" y1="79" x2="302" y2="79"/>
+<line class="s" x1="18" y1="100" x2="302" y2="100"/>
+<line class="s" x1="18" y1="121" x2="302" y2="121"/>
+<line class="s" x1="18" y1="142" x2="302" y2="142"/>
+<line class="s" x1="18" y1="163" x2="302" y2="163"/>
+<rect class="f" x="102" y="16" width="6" height="70"/>
+<rect class="f" x="186" y="100" width="6" height="64"/>
+<rect class="f" x="228" y="58" width="52" height="6"/>
+<circle class="s" cx="250" cy="120" r="10" style="opacity:0.55"/>
+<circle class="s" cx="250" cy="120" r="20" style="opacity:0.45"/>
+<circle class="s" cx="250" cy="120" r="30" style="opacity:0.35"/>
+<circle class="s" cx="250" cy="120" r="40" style="opacity:0.25"/>
+<path class="lt d" d="M40 140 C60 120 50 100 70 96 S96 120 130 120 S150 60 160 50 S220 30 214 90 S236 130 252 124"/>
+<circle class="f" cx="40" cy="140" r="6"/>
+<path class="l" d="M272 146 V112"/><path class="fa" d="M272 112 L294 118 L272 126 Z"/>
+<circle class="a" cx="70" cy="96" r="3.5"/>
+<circle class="a" cx="130" cy="120" r="3.5"/>
+<circle class="a" cx="160" cy="50" r="3.5"/>
+<circle class="a" cx="214" cy="90" r="3.5"/>
+</svg>

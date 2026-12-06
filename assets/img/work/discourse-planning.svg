@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<style>
+.l{fill:none;stroke:#F4F8FC;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lt{fill:none;stroke:#F4F8FC;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.s{fill:none;stroke:#A8C6E6;stroke-width:1;opacity:.5}
+.d{stroke-dasharray:3 4}
+.a{fill:none;stroke:#FF7A59;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:#F4F8FC}.fa{fill:#FF7A59}.fb{fill:#1B3F73}.fm{fill:#2C5A93}
+</style>
+<rect width="320" height="180" fill="#1B3F73"/>
+<path class="l" d="M160 31 C160 44 80 40 80 57"/>
+<path class="a" d="M160 31 C160 44 160 40 160 57"/>
+<path class="l" d="M160 31 C160 44 240 40 240 57"/>
+<path class="l" d="M80 75 C80 90 30 86 30 103"/>
+<path class="l" d="M80 75 C80 90 82 86 82 103"/>
+<path class="l" d="M160 75 C160 90 134 86 134 103"/>
+<path class="a" d="M160 75 C160 90 186 86 186 103"/>
+<path class="l" d="M240 75 C240 90 238 86 238 103"/>
+<path class="l" d="M240 75 C240 90 290 86 290 103"/>
+<rect class="l fb" x="136" y="12" width="48" height="20" rx="10"/>
+<g transform="translate(160 23) scale(0.62)"><rect class="lt fb" x="-9" y="-6" width="15" height="12" rx="2"/><path class="lt fb" d="M6 -3 L13 -7 L13 7 L6 3 Z"/><circle class="lt" cx="-5" cy="-11" r="4"/><circle class="lt" cx="3" cy="-11" r="4"/></g>
+<rect class="l fb" x="60" y="57" width="40" height="18" rx="9"/>
+<rect class="a fb" x="140" y="57" width="40" height="18" rx="9"/>
+<rect class="l fb" x="220" y="57" width="40" height="18" rx="9"/>
+<path class="l" d="M30 103 V115"/>
+<rect class="l fb" x="8" y="128" width="44" height="25"/>
+<circle class="l fb" cx="24" cy="137.96" r="2.0"/><path class="l fb" d="M21.6 144.1 Q21.6 140.2 24.0 140.2 Q26.4 140.2 26.4 144.1 Z"/><path class="l" d="M23.2 144.1 L22.9 150 M24.8 144.1 L25.1 150"/>
+<circle class="l fb" cx="36" cy="137.1" r="2.1"/><path class="l fb" d="M33.5 143.7 Q33.5 139.5 36.0 139.5 Q38.5 139.5 38.5 143.7 Z"/><path class="l" d="M35.1 143.7 L34.8 150 M36.9 143.7 L37.2 150"/>
+<path class="l" d="M30 115 V128"/>
+<path class="l" d="M82 103 V115"/>
+<rect class="l fb" x="60" y="128" width="44" height="25"/>
+<path class="l fb" d="M71.0 153 Q71.0 143.8 82.0 143.8 Q93.0 143.8 93.0 153"/><circle class="l fb" cx="82" cy="138.7" r="4.8"/><circle class="f" cx="84.2" cy="138.4" r="0.8"/>
+<path class="l" d="M82 115 V128"/>
+<path class="l" d="M134 103 V115"/>
+<rect class="l fb" x="112" y="128" width="44" height="25"/>
+<path class="l fb" d="M118.0 153 Q118.0 146.3 126.0 146.3 Q134.0 146.3 134.0 153"/><circle class="l fb" cx="126" cy="142.6" r="3.5"/><circle class="f" cx="127.6" cy="142.4" r="0.8"/>
+<path class="l fb" d="M136.0 153 Q136.0 146.3 144.0 146.3 Q152.0 146.3 152.0 153"/><circle class="l fb" cx="144" cy="142.6" r="3.5"/><circle class="f" cx="142.4" cy="142.4" r="0.8"/>
+<path class="l" d="M134 115 V128"/>
+<path class="a" d="M186 103 V115"/>
+<rect class="a fb" x="164" y="128" width="44" height="25"/>
+<circle class="l fb" cx="180" cy="137.96" r="2.0"/><path class="l fb" d="M177.6 144.1 Q177.6 140.2 180.0 140.2 Q182.4 140.2 182.4 144.1 Z"/><path class="l" d="M179.2 144.1 L178.9 150 M180.8 144.1 L181.1 150"/>
+<circle class="l fb" cx="192" cy="137.1" r="2.1"/><path class="l fb" d="M189.4 143.7 Q189.4 139.5 192.0 139.5 Q194.6 139.5 194.6 143.7 Z"/><path class="l" d="M191.1 143.7 L190.8 150 M192.9 143.7 L193.2 150"/>
+<path class="l" d="M186 115 V128"/>
+<path class="l" d="M238 103 V115"/>
+<rect class="l fb" x="216" y="128" width="44" height="25"/>
+<path class="l fb" d="M227.0 153 Q227.0 143.8 238.0 143.8 Q249.0 143.8 249.0 153"/><circle class="l fb" cx="238" cy="138.7" r="4.8"/><circle class="f" cx="240.2" cy="138.4" r="0.8"/>
+<path class="l" d="M238 115 V128"/>
+<path class="l" d="M290 103 V115"/>
+<rect class="l fb" x="268" y="128" width="44" height="25"/>
+<path class="l fb" d="M274.0 153 Q274.0 146.3 282.0 146.3 Q290.0 146.3 290.0 153"/><circle class="l fb" cx="282" cy="142.6" r="3.5"/><circle class="f" cx="283.6" cy="142.4" r="0.8"/>
+<path class="l fb" d="M292.0 153 Q292.0 146.3 300.0 146.3 Q308.0 146.3 308.0 153"/><circle class="l fb" cx="300" cy="142.6" r="3.5"/><circle class="f" cx="298.4" cy="142.4" r="0.8"/>
+<path class="l" d="M290 115 V128"/>
+</svg>

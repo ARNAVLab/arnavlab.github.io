@@ -33,16 +33,17 @@
   const css = getComputedStyle(document.documentElement);
   const color = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
   const C = {
-    panel: color('--panel', '#FFFFFF'),
-    paper: color('--paper', '#F3F5F4'),
-    graphite: color('--graphite', '#1F2124'),
-    graphite2: color('--graphite-2', '#4A4F55'),
-    marker: color('--marker', '#B9BEC2'),
-    blue: color('--nonphoto', '#8CCBE0'),
-    red: color('--carmine', '#C8323C'),
+    // Cyanotype: white pencil on Prussian blue, coral for the camera.
+    panel: color('--sb-ground', '#1B3F73'),
+    graphite: color('--sb-line', '#F4F8FC'),
+    graphite2: color('--sb-guide', '#A8C6E6'),
+    marker: color('--sb-shadow', '#12305A'),
+    blue: color('--sb-guide', '#A8C6E6'),
+    red: color('--sb-accent', '#FF7A59'),
+    accentInk: color('--sb-accent-ink', '#12305A'),
   };
   const FONT = 'Archivo, system-ui, sans-serif';
-  const SHIRTS = ['#FFFFFF', '#E3E7EA', '#D6EAF2', '#CDD2D6', '#F1F3F4'];
+  const SHIRTS = ['#2C5A93', '#24508A', '#3A69A6', '#1F477F', '#335F99'];
 
   // Seeded random numbers, so the street starts the same way on every visit.
   let seed = 20160801;
@@ -711,8 +712,8 @@
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    strokeSegs(ctx, scenery.blue, C.blue, lw * 0.9, 1);
-    strokeSegs(ctx, scenery.ink2, C.graphite, lw * 0.8, 0.25);
+    strokeSegs(ctx, scenery.blue, C.blue, lw * 0.9, 0.5);
+    strokeSegs(ctx, scenery.ink2, C.graphite, lw * 0.8, 0.2);
     strokeSegs(ctx, scenery.ink, C.graphite, lw, 0.85);
     for (const r of scenery.rings) {
       ctx.globalAlpha = r.ghost ? 0.25 : 0.85;
@@ -741,7 +742,7 @@
   function drawViewfinder(ctx, cssScale) {
     const lw = 1.6 / cssScale;
     ctx.fillStyle = C.panel;
-    ctx.globalAlpha = 0.42;
+    ctx.globalAlpha = 0.5;
     ctx.beginPath();
     ctx.rect(-20, -20, W + 40, H + 40);
     ctx.rect(cam.x, cam.y, cam.w, cam.h);
@@ -778,7 +779,7 @@
     bx = clamp(bx, 0, W - tw - padX * 2);
     ctx.fillStyle = C.red;
     ctx.fillRect(bx, by, tw + padX * 2, boxH);
-    ctx.fillStyle = C.panel;
+    ctx.fillStyle = C.accentInk;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, bx + padX, by + boxH / 2 + size * 0.04);
@@ -812,7 +813,7 @@
     const tw = ctx.measureText(num).width;
     ctx.fillStyle = C.red;
     ctx.fillRect(0, 0, tw + 12, 19);
-    ctx.fillStyle = C.panel;
+    ctx.fillStyle = C.accentInk;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(num, 6, 10);

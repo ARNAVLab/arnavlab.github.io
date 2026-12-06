@@ -41,6 +41,28 @@
     });
   });
 
+  // Email: the address is not in the page source. It is stored reversed and
+  // base64-encoded in two halves, and only assembled when a visitor clicks.
+  const emailBox = document.querySelector('.email[data-u]');
+  const decode = (v) => atob(v).split('').reverse().join('');
+  function revealEmail(focus) {
+    if (!emailBox || emailBox.dataset.shown) return;
+    const address = decode(emailBox.dataset.u) + '@' + decode(emailBox.dataset.d);
+    const link = document.createElement('a');
+    link.href = 'mailto:' + address;
+    link.textContent = address;
+    emailBox.replaceChildren(link);
+    emailBox.dataset.shown = '1';
+    if (focus) link.focus();
+  }
+  if (emailBox) {
+    const btn = emailBox.querySelector('.email-reveal');
+    if (btn) btn.addEventListener('click', () => revealEmail(true));
+  }
+  document.querySelectorAll('[data-email-jump]').forEach((a) => {
+    a.addEventListener('click', () => revealEmail(false));
+  });
+
   // Review mode: add ?review to the address to outline every fact to check.
   if (/[?&]review\b/.test(window.location.search)) {
     document.documentElement.classList.add('review');

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<style>
+.l{fill:none;stroke:#F4F8FC;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lt{fill:none;stroke:#F4F8FC;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.s{fill:none;stroke:#A8C6E6;stroke-width:1;opacity:.5}
+.d{stroke-dasharray:3 4}
+.a{fill:none;stroke:#FF7A59;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:#F4F8FC}.fa{fill:#FF7A59}.fb{fill:#1B3F73}.fm{fill:#2C5A93}
+</style>
+<rect width="320" height="180" fill="#1B3F73"/>
+<circle class="l fb" cx="26" cy="32" r="7"/>
+<rect class="l fb" x="38" y="22" width="112" height="22" rx="6"/>
+<path class="lt" d="M46 30 H138 M46 37 H105"/>
+<circle class="l fb" cx="26" cy="72" r="7"/>
+<rect class="l fb" x="38" y="62" width="96" height="22" rx="6"/>
+<path class="lt" d="M46 70 H122 M46 77 H96"/>
+<circle class="l fb" cx="26" cy="112" r="7"/>
+<rect class="a fb" x="38" y="102" width="118" height="22" rx="6"/>
+<path class="lt" d="M46 110 H144 M46 117 H109"/>
+<circle class="l fb" cx="26" cy="152" r="7"/>
+<rect class="l fb" x="38" y="142" width="88" height="22" rx="6"/>
+<path class="lt" d="M46 150 H114 M46 157 H91"/>
+<path class="a" d="M150.0 90.0 Q168.0 90.0 186.0 90.0"/><path class="a" d="M179.7 93.0 L186.0 90.0 L179.7 87.0"/>
+<path class="l" d="M196 150 H306"/><path class="s" d="M196 110 H306 M196 70 H306 M196 30 H306"/>
+<rect class="s" x="204" y="120" width="14" height="30" style="opacity:.6"/>
+<rect class="l" x="204" y="132" width="14" height="18"/>
+<rect class="s" x="224" y="98" width="14" height="52" style="opacity:.6"/>
+<rect class="l" x="224" y="110" width="14" height="40"/>
+<rect class="s" x="244" y="80" width="14" height="70" style="opacity:.6"/>
+<rect class="a" x="244" y="66" width="14" height="84"/>
+<rect class="s" x="264" y="106" width="14" height="44" style="opacity:.6"/>
+<rect class="l" x="264" y="88" width="14" height="62"/>
+<rect class="s" x="284" y="128" width="14" height="22" style="opacity:.6"/>
+<rect class="l" x="284" y="120" width="14" height="30"/>
+</svg>

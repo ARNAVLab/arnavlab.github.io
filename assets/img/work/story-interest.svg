@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<style>
+.l{fill:none;stroke:#F4F8FC;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lt{fill:none;stroke:#F4F8FC;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.s{fill:none;stroke:#A8C6E6;stroke-width:1;opacity:.5}
+.d{stroke-dasharray:3 4}
+.a{fill:none;stroke:#FF7A59;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:#F4F8FC}.fa{fill:#FF7A59}.fb{fill:#1B3F73}.fm{fill:#2C5A93}
+</style>
+<rect width="320" height="180" fill="#1B3F73"/>
+<path class="lt" d="M20 26 H138"/>
+<path class="lt" d="M20 43 H124"/>
+<path class="a" d="M20 60 H142"/>
+<path class="lt" d="M20 77 H116"/>
+<path class="lt" d="M20 94 H136"/>
+<path class="a" d="M20 111 H108"/>
+<path class="lt" d="M20 128 H130"/>
+<path class="lt" d="M20 145 H94"/>
+<path class="a" d="M150.0 90.0 Q165.0 90.0 180.0 90.0"/><path class="a" d="M174.6 92.6 L180.0 90.0 L174.6 87.4"/>
+<path class="l" d="M196 156 H304 M196 156 V24"/>
+<polyline class="l" points="206,130 220,118 234,72 248,110 262,96 276,60 290,104"/>
+<circle class="f" cx="206" cy="130" r="2.4"/>
+<circle class="f" cx="220" cy="118" r="2.4"/>
+<circle class="fa" cx="234" cy="72" r="3.4"/>
+<circle class="f" cx="248" cy="110" r="2.4"/>
+<circle class="f" cx="262" cy="96" r="2.4"/>
+<circle class="fa" cx="276" cy="60" r="3.4"/>
+<circle class="f" cx="290" cy="104" r="2.4"/>
+<path class="s d" d="M196 100 H304"/>
+</svg>
