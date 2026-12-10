@@ -14,10 +14,15 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 | Publication filters, copy-bio button, review mode | `assets/js/site.js` |
 | Project and paper images | `assets/img/work/` |
 | People photos | `assets/img/people/` |
+| Reinforcement learning page | `rl/index.html`, with `assets/css/rl.css` and `assets/js/rl.js` (the novelty map and the discounting chart) |
 
 To add a publication, copy one `<li class="pub">` block in `index.html` and set `data-thread` to `visual`, `play` or `agents` so the filters pick it up.
 
 Images are shown as blue cyanotype prints until a visitor hovers over them. Give a chart or a screenshot with a white background the class `print neg`, a dark or photographic image `print`, and a drawing that is already blue `print art`.
+
+## Reinforcement learning page
+
+`rl/index.html` is a page of its own at https://arnavlab.github.io/rl/, linked from the research thread and the project tile on the main page. Its papers sit in `<li class="paper">` blocks grouped by topic: intrinsic motivation, delay discounting, risk and strategy games. Copy a block to add a paper. The Derek Martin papers and dissertation have empty placeholder links waiting for their addresses, and review mode marks two sentences written without the paper in hand.
 
 ## People photos
 
@@ -74,6 +79,6 @@ Then open http://localhost:8000.
 
 ## Credits
 
-Project images come from the lab's own repositories: the EMPATH study figures, the opinion dynamics paper (Talekar and Jhala, ACS 2025), the multipurpose social sim wiki, the Emma's Journey title screen and ASCIIForge's Runestead. The other drawings in `assets/img/work/` were made for this site.
+Project images come from the lab's own repositories: the EMPATH study figures, the opinion dynamics paper (Talekar and Jhala, ACS 2025), the multipurpose social sim wiki, the Emma's Journey title screen, Runestead and the reinforcement learning benchmark chart from Natyalipi (formerly ASCIIForge). The other drawings in `assets/img/work/` were made for this site.
 
 Type is [Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type, self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`).

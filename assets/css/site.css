@@ -1057,3 +1057,6 @@ html.review .showcase.empty { display: block; }
   .site-header ul { gap: 9px; }
   .site-header nav a { font-size: 14px; }
 }
+
+/* Link from a research thread to its own page */
+.thread p.thread-link { margin-top: 10px; font-size: 16px; font-weight: 600; }

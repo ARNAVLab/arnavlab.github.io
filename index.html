@@ -360,6 +360,7 @@
           <article class="thread" id="thread-play">
             <h3>Learning agents and games</h3>
             <p>Agents that learn to play games when rewards are sparse. With David Roberts’ group, we develop reward shaping and intrinsic motivation that keep optimal behavior intact, test them in MiniGrid and Atari, and study agents that weigh exploration against risky states. Earlier work built award-winning agents for real-time strategy games.</p>
+            <p class="thread-link"><a href="rl/">Reinforcement learning research</a></p>
           </article>
           <article class="thread" id="thread-agents">
             <h3>Communities of agents</h3>
@@ -373,6 +374,27 @@
       <h2 id="projects-title">Projects</h2>
       <div class="section-body">
         <ul class="projects">
+          <li class="project" id="project-natyalipi">
+            <div class="print"><img src="assets/img/work/natyalipi-runestead.webp" width="800" height="450" loading="lazy" alt="Runestead, a real-time strategy game in Natyalipi drawn entirely in text characters: forests, a river and gold deposits."></div>
+            <p class="meta">2026, side project</p>
+            <h3>Natyalipi</h3>
+            <p>A 3D ASCII game engine for the browser, written in TypeScript and formerly called ASCIIForge. Every renderer draws into one grid of character cells. Its games include ShutterByte, a photography game set in generated ASCII worlds; Turnstone, a perspective puzzle; Typecast, an online starship card duel for two players; and Runestead, a small real-time strategy game. Players can submit their own games to a reviewed community gallery, and an optional Python package turns the games into environments for training reinforcement learning agents.</p>
+            <p class="links"><a href="https://arnurb.github.io/natyalipi/" data-verify="Check that the game site is live at this address.">Play</a> <a href="https://github.com/arnurb/natyalipi">Code</a> <a href="rl/#testbeds">RL environments</a></p>
+          </li>
+          <li class="project" id="project-rl">
+            <div class="print art"><img src="assets/img/work/rl-research.svg" width="320" height="180" loading="lazy" alt="Drawing: an agent’s winding path through a grid room toward a flag, beside two curves showing a reward losing value with delay."></div>
+            <p class="meta">2022 to present</p>
+            <h3>Reinforcement learning: intrinsic motivation and delay discounting</h3>
+            <p>Agents that learn when rewards are sparse, delayed or risky. With David Roberts’ group, we convert exploration bonuses into a form that leaves the best behavior unchanged, and measure how those bonuses change the way agents play. Related work looks at how agents discount rewards that arrive later and how they weigh risk. With Grant Forbes, Leonardo Villalobos-Arias, Jianxun Wang and Derek Martin.</p>
+            <p class="links"><a href="rl/">Research page</a> <a href="#pub-forbes-2025">ICML 2025 paper</a> <a href="#news-2024-aamas">AAMAS 2024 award</a></p>
+          </li>
+          <li class="project" id="project-gametilenet">
+            <div class="print art"><img src="assets/img/work/gametilenet.svg" width="320" height="180" loading="lazy" alt="Drawing: small pixel-art game tiles, each with a label, feeding a list of tags."></div>
+            <p class="meta">2025</p>
+            <h3>GameTileNet</h3>
+            <p>A semantic dataset of low-resolution game art for procedural content generation, so a generator can choose tiles by what they depict. With Yi-Chun Chen. Related work turns written narratives into 2D game scenes.</p>
+            <p class="links"><a href="#pub-chen-2025">AIIDE 2025 paper</a> <a href="https://arxiv.org/abs/2509.04481">Narrative-to-scene</a></p>
+          </li>
           <li class="project" id="project-empath">
             <div class="print neg"><img src="assets/img/work/empath.webp" width="800" height="450" loading="lazy" alt="EMPATH study chart: agents’ belief about universal basic income over six debate rounds, with no emotion added."></div>
             <p class="meta">2026, ongoing</p>
@@ -386,13 +408,6 @@
             <h3>Evacuation messages and simulated residents</h3>
             <p>Language-model personas of Manteo, North Carolina residents, including older adults, people with disabilities, people without cars and people with limited English, read a hurricane evacuation alert. An evaluator agent scores how well each understood it, so alert wordings can be compared. Part of Mac Gagné’s PhD research on hurricane warning communication.</p>
             <p class="links"><a href="https://github.com/MacGBook/Evacuation-Social-Simulation-Component">Code</a> <a href="https://doi.org/10.5055/jem.0977">Survey paper</a></p>
-          </li>
-          <li class="project">
-            <div class="print"><img src="assets/img/work/asciiforge.webp" width="800" height="450" loading="lazy" alt="Runestead, a real-time strategy game drawn entirely in text characters: forests, a river and gold deposits."></div>
-            <p class="meta">2026, side project</p>
-            <h3>ASCIIForge</h3>
-            <p>A 3D ASCII game engine for the browser, written in TypeScript. A platformer, a small real-time strategy game, a brick breaker and a particle-flow music puzzle, all drawn in character cells, with a raycast first-person prototype on the way.</p>
-            <p class="links"><a href="https://github.com/arnurb/ASCIIForge">Code</a></p>
           </li>
           <li class="project" id="project-opinion">
             <div class="print neg"><img src="assets/img/work/opinion-chart.webp" width="800" height="450" loading="lazy" alt="Chart from the opinion dynamics paper: average opinion per turn in nine conversations on a controversial topic, with some groups converging and others splitting toward the extremes."></div>
@@ -414,13 +429,6 @@
             <h3>Jabali.ai</h3>
             <p>An AI-native game generation platform and game engine architecture, built at Jabali AI, the startup Arnav co-founded.</p>
             <p class="links"><a href="http://www.jabali.ai">Website</a></p>
-          </li>
-          <li class="project" id="project-gametilenet">
-            <div class="print art"><img src="assets/img/work/gametilenet.svg" width="320" height="180" loading="lazy" alt="Drawing: small pixel-art game tiles, each with a label, feeding a list of tags."></div>
-            <p class="meta">2025</p>
-            <h3>GameTileNet</h3>
-            <p>A semantic dataset of low-resolution game art for procedural content generation, so a generator can choose tiles by what they depict. With Yi-Chun Chen. Related work turns written narratives into 2D game scenes.</p>
-            <p class="links"><a href="#pub-chen-2025">AIIDE 2025 paper</a> <a href="https://arxiv.org/abs/2509.04481">Narrative-to-scene</a></p>
           </li>
           <li class="project" id="project-anthology">
             <div class="print neg"><img src="assets/img/work/anthology-mpss.webp" width="800" height="450" loading="lazy" alt="The multipurpose social sim in Unity: a grid of houses, workplaces and parks with agents moving between them."></div>
@@ -516,7 +524,7 @@
             <div class="print art"><img src="assets/img/work/intrinsic-motivation.svg" width="320" height="180" loading="lazy" alt=""></div>
             <span class="year">2025</span>
             <div class="pub-text">
-              <p class="title">Action-Dependent Optimality-Preserving Reward Shaping</p>
+              <p class="title"><a href="https://arxiv.org/abs/2505.12611">Action-Dependent Optimality-Preserving Reward Shaping</a></p>
               <p class="authors">Grant C. Forbes, Jianxun Wang, Leonardo Villalobos-Arias, <strong>Arnav Jhala</strong> and David L. Roberts</p>
               <p class="venue">International Conference on Machine Learning (ICML 2025). Extended abstract at <a href="https://doi.org/10.65109/yupb3982">AAMAS 2025</a></p>
               <p class="res"><a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></p>
@@ -661,12 +669,12 @@
         <h3 class="group recent-title">All papers since 2024</h3>
         <ol class="recent">
           <li><span class="y">2026</span> Gavin Koonts, Madeleine Gagné, Nitish Pravin Talekar and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1145/3806774.3827991">Discrowd: Simulating Virtual Agent Communities for Modeling Opinion Dynamics</a>. <i>IVA 2026</i>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
-          <li><span class="y">2026</span> Grant C. Forbes, Jianxun Wang, Leonardo Villalobos-Arias, <strong>Arnav Jhala</strong> and David L. Roberts. Potential-Based Intrinsic Motivation: Preserving Optimality With Complex, Non-Markovian Shaping Rewards. <i>Journal of Artificial Intelligence Research</i>, forthcoming. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
+          <li><span class="y">2026</span> Grant C. Forbes, Jianxun Wang, Leonardo Villalobos-Arias, <strong>Arnav Jhala</strong> and David L. Roberts. <a href="https://arxiv.org/abs/2410.12197">Potential-Based Intrinsic Motivation: Preserving Optimality With Complex, Non-Markovian Shaping Rewards</a>. <i>Journal of Artificial Intelligence Research</i>, forthcoming. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
           <li><span class="y">2026</span> Grant C. Forbes, Leonardo Villalobos-Arias, Jianxun Wang, <strong>Arnav Jhala</strong> and David L. Roberts. <a href="https://doi.org/10.65109/bwfn6920">Preventing Process Reward Model Hacking When Training Large Language Models on Verifiable Rewards</a>. <i>AAMAS 2026</i>, extended abstract. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
           <li><span class="y">2026</span> Madeleine Gagné, Colin Potts and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.5055/jem.0977">A Cross-Disciplinary Survey of Narrative Artificial Intelligence Techniques and Dynamic Programming for Weather Warning Communication Optimization to Increase Hurricane Evacuation Turnout</a>. <i>Journal of Emergency Management</i> 24. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
           <li><span class="y">2026</span> Josef Spjut and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1145/3799885.3816015">CTRL-G: Controllable Generative Graphics for Games</a>. <i>SIGGRAPH 2026 Frontiers</i>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
           <li><span class="y">2026</span> Madeleine Gagné and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.2139/ssrn.7602492">A Pilot Multimodal Analysis Study of Disaster Tweet Sentiment Data for Crisis Location Prediction</a>. <i>SSRN preprint</i>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
-          <li><span class="y">2025</span> Grant C. Forbes, Jianxun Wang, Leonardo Villalobos-Arias, <strong>Arnav Jhala</strong> and David L. Roberts. Action-Dependent Optimality-Preserving Reward Shaping. <i>ICML 2025</i>; extended abstract at <a href="https://doi.org/10.65109/yupb3982"><i>AAMAS 2025</i></a>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
+          <li><span class="y">2025</span> Grant C. Forbes, Jianxun Wang, Leonardo Villalobos-Arias, <strong>Arnav Jhala</strong> and David L. Roberts. <a href="https://arxiv.org/abs/2505.12611">Action-Dependent Optimality-Preserving Reward Shaping</a>. <i>ICML 2025</i>; extended abstract at <a href="https://doi.org/10.65109/yupb3982"><i>AAMAS 2025</i></a>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
           <li><span class="y">2025</span> Yi-Chun Chen and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1609/aiide.v21i1.36805">GameTileNet: A Semantic Dataset for Low-Resolution Game Art in Procedural Content Generation</a>. <i>AIIDE 2025</i>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
           <li><span class="y">2025</span> Leonardo Villalobos-Arias, Grant Forbes, Jianxun Wang, David L. Roberts and <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1609/aiide.v21i1.36838">Minding Motivation: The Effect of Intrinsic Motivation on Agent Behaviors</a>. <i>AIIDE 2025</i>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
           <li><span class="y">2025</span> Yi-Chun Chen and <strong>Arnav Jhala</strong>. <a href="https://arxiv.org/abs/2509.04481">Narrative-to-Scene Generation: An LLM-Driven Pipeline for 2D Game Environments</a>. <i>AIIDE 2025 Workshop on Experimental AI in Games and Intelligent Narrative Technologies</i>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
@@ -677,7 +685,7 @@
           <li><span class="y">2024</span> Grant C. Forbes, Nitish Gupta, Leonardo Villalobos-Arias, Colin M. Potts, <strong>Arnav Jhala</strong> and David L. Roberts. <a href="https://doi.org/10.65109/qukg3251">Potential-Based Reward Shaping for Intrinsic Motivation</a>. <i>AAMAS 2024</i>. Best paper runner-up. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
           <li><span class="y">2024</span> Yi-Chun Chen and <strong>Arnav Jhala</strong>. <a href="https://arxiv.org/abs/2409.17263">Collaborative Comic Generation: Integrating Visual Narrative Theories with AI Models for Enhanced Creativity</a>. <i>CREAI workshop at ECAI 2024</i>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
           <li><span class="y">2024</span> Derek Martin and <strong>Arnav Jhala</strong>. Coping Strategies for Reinforcement Learning Agents. <i>Advances in Cognitive Systems (ACS 2024)</i>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
-          <li><span class="y">2024</span> Abhijeet Krishnan, Colin M. Potts, <strong>Arnav Jhala</strong>, H. Khadilkar, S. Karande and Chris Martens. Learning Explainable Representations of Complex Game-Playing Strategies. <i>Advances in Cognitive Systems (ACS 2024)</i>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
+          <li><span class="y">2024</span> Abhijeet Krishnan, Colin M. Potts, <strong>Arnav Jhala</strong>, H. Khadilkar, S. Karande and Chris Martens. <a href="https://arxiv.org/abs/2610.07638">Learning Explainable Representations of Complex Game-Playing Strategies</a>. <i>Advances in Cognitive Systems (ACS 2024)</i>. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
           <li><span class="y">2024</span> Dan Spencer, Caitlin McKeown, David Tredwell and others, including <strong>Arnav Jhala</strong>. <a href="https://doi.org/10.1371/journal.pone.0306224">Student Experiences with a Molecular Biotechnology Course Containing an Interactive 3D Immersive Simulation and Its Impact on Motivational Beliefs</a>. <i>PLOS ONE</i> 19. <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></li>
         </ol>
         <p class="more">More than 110 refereed journal, conference and workshop papers since 2004. The full list is on <a href="https://scholar.google.com/citations?user=8x0RJd0AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>.</p>

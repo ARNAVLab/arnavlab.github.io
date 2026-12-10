@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reinforcement learning research, Arnav Jhala, NC State University</title>
+  <meta name="description" content="Reinforcement learning research with Arnav Jhala at NC State: intrinsic motivation that preserves optimal behavior, delay discounting, risk-sensitive agents and game testbeds.">
+  <meta name="author" content="Arnav Jhala">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reinforcement learning research, Arnav Jhala">
+  <meta property="og:description" content="Intrinsic motivation, delay discounting and risk in reinforcement learning agents, at NC State University.">
+  <meta property="og:url" content="https://arnavlab.github.io/rl/">
+  <meta property="og:image" content="https://arnavlab.github.io/assets/img/work/rl-research.svg">
+  <link rel="canonical" href="https://arnavlab.github.io/rl/">
+  <meta name="theme-color" content="#1B3F73">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/rl.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="monogram" href="../" aria-label="Arnav Jhala, home">AJ</a>
+      <nav aria-label="Sections of the main page">
+        <ul>
+          <li><a href="../#news">News</a></li>
+          <li><a href="../#research">Research</a></li>
+          <li><a href="../#projects">Projects</a></li>
+          <li><a href="../#publications">Papers</a></li>
+          <li><a href="../#people">People</a></li>
+          <li><a href="../#teaching">Teaching</a></li>
+          <li><a href="../#cv">CV</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero-band">
+      <section class="hero wrap rl-hero" id="top" aria-labelledby="page-title">
+        <p class="crumb"><a href="../">Arnav Jhala</a> <span aria-hidden="true">/</span> <a href="../#research">Research</a></p>
+        <h1 id="page-title">Reinforcement learning</h1>
+        <div class="hero-grid">
+          <div>
+            <p class="intro">Agents that learn to act when rewards are sparse, delayed or risky. Most of this work is with David Roberts’ group at NC State. We convert exploration bonuses into a form that cannot change which behavior is best, measure how those bonuses change the way agents play, and study how agents weigh rewards that come later or carry risk.</p>
+            <ul class="quick-links" aria-label="On this page">
+              <li><a href="#intrinsic">Intrinsic motivation</a></li>
+              <li><a href="#discounting">Delay discounting</a></li>
+              <li><a href="#risk">Risk</a></li>
+              <li><a href="#testbeds">Testbeds</a></li>
+              <li><a href="#strategy">Strategy games</a></li>
+              <li><a href="#people">People</a></li>
+            </ul>
+          </div>
+
+          <figure class="novelty" aria-labelledby="novelty-caption">
+            <div class="grid-frame">
+              <canvas class="grid-world" role="img" aria-label="A grid room split by a wall with one door. An agent wanders the left room, finds a key, opens the door and reaches a flag in the right room. Cells it has not visited are lit and dim each time it passes through them."></canvas>
+            </div>
+            <div class="bonus-trace" aria-hidden="true">
+              <canvas class="trace"></canvas>
+            </div>
+            <dl class="readout" aria-hidden="true">
+              <div><dt>Step</dt><dd data-out="step">0</dd></div>
+              <div><dt>Novelty bonus</dt><dd data-out="bonus">1.00</dd></div>
+              <div><dt>Reward from the game</dt><dd data-out="reward">0</dd></div>
+            </dl>
+            <figcaption>
+              <p id="novelty-caption">A count-based novelty bonus at work. Lit cells are ones the agent has not visited yet, and each visit dims a cell: the bonus for entering it is 1/√<i>N</i>, where <i>N</i> counts the visits. The trace above shows the bonus at every step: it sags while the agent crosses ground it has already seen and climbs again when the door opens onto new cells. The game itself pays only at the flag, marked in coral. This is a drawing of the idea, not one of the group’s trained agents.</p>
+              <div class="controls">
+                <button type="button" class="nv-pause">Pause</button>
+                <button type="button" class="nv-new">New room</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <section class="section wrap" id="intrinsic" aria-labelledby="intrinsic-title">
+      <h2 id="intrinsic-title">Intrinsic motivation</h2>
+      <div class="section-body">
+        <p class="lede">In many games the only reward comes after a long run of deliberate actions, so an agent acting at random almost never sees it. Intrinsic motivation adds a reward of the agent’s own, such as a bonus for reaching new states, to push it to explore. The catch is that the agent can learn to chase the bonus instead of the goal, a kind of reward hacking that changes what it ends up doing.</p>
+        <p>Grant Forbes, Leonardo Villalobos-Arias, Jianxun Wang, David Roberts and Arnav extend potential-based reward shaping, a classic guarantee that a shaping reward leaves the optimal policies unchanged, to intrinsic rewards that are themselves learned, complex functions. The methods convert an intrinsic reward into a form that keeps its push to explore but cannot change which behavior is optimal. A companion study measures how much intrinsic rewards change the way agents actually play.</p>
+
+        <ol class="papers">
+          <li class="paper" id="forbes-jair">
+            <span class="y">2026</span>
+            <div>
+              <p class="title"><a href="https://arxiv.org/abs/2410.12197">Potential-Based Intrinsic Motivation: Preserving Optimality With Complex, Non-Markovian Shaping Rewards</a></p>
+              <p class="authors">Grant C. Forbes, Jianxun Wang, Leonardo Villalobos-Arias, <strong>Arnav Jhala</strong> and David L. Roberts</p>
+              <p class="venue">Journal of Artificial Intelligence Research, forthcoming</p>
+              <p class="gist">Proves that the optimality guarantee of potential-based shaping holds for a wider set of shaping functions than before, and introduces Generalized Reward Matching (GRM), which covers every potential-based shaping function. In MiniGrid DoorKey and Cliff Walking, converted intrinsic rewards keep the agent from settling on a suboptimal policy and can speed up training. Expands the AAMAS 2024 paper below.</p>
+              <p class="res"><a href="https://arxiv.org/abs/2410.12197">arXiv</a> <a href="" data-kind="code">Code</a> <a href="" data-kind="slides">Slides</a></p>
+            </div>
+          </li>
+          <li class="paper" id="forbes-aamas-2026">
+            <span class="y">2026</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.65109/bwfn6920">Preventing Process Reward Model Hacking When Training Large Language Models on Verifiable Rewards</a></p>
+              <p class="authors">Grant C. Forbes, Leonardo Villalobos-Arias, Jianxun Wang, <strong>Arnav Jhala</strong> and David L. Roberts</p>
+              <p class="venue">International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2026), extended abstract</p>
+              <p class="gist" data-verify="Written from the title alone. Check it against the paper.">Takes the same problem, a shaping reward optimized at the expense of the real objective, to the process reward models used when training language models on verifiable rewards.</p>
+              <p class="res"><a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></p>
+            </div>
+          </li>
+          <li class="paper" id="forbes-icml-2025">
+            <span class="y">2025</span>
+            <div>
+              <p class="title"><a href="https://arxiv.org/abs/2505.12611">Action-Dependent Optimality-Preserving Reward Shaping</a></p>
+              <p class="authors">Grant C. Forbes, Jianxun Wang, Leonardo Villalobos-Arias, <strong>Arnav Jhala</strong> and David L. Roberts</p>
+              <p class="venue">International Conference on Machine Learning (ICML 2025). Extended abstract at AAMAS 2025</p>
+              <p class="gist">Shows that earlier optimality-preserving methods, GRM and PIES, are of little use in exploration-heavy environments with long episodes, and introduces ADOPS, which lets the intrinsic return depend on the agent’s actions while still keeping the optimal policies. ADOPS lets agents make better use of intrinsic motivation in Montezuma’s Revenge, a famously sparse Atari game.</p>
+              <p class="res"><a href="https://arxiv.org/abs/2505.12611">arXiv</a> <a href="https://doi.org/10.65109/yupb3982">AAMAS extended abstract</a> <a href="" data-kind="code">Code</a> <a href="" data-kind="slides">Slides</a> <a href="" data-kind="poster">Poster</a></p>
+            </div>
+          </li>
+          <li class="paper" id="villalobos-aiide-2025">
+            <span class="y">2025</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1609/aiide.v21i1.36838">Minding Motivation: The Effect of Intrinsic Motivation on Agent Behaviors</a></p>
+              <p class="authors">Leonardo Villalobos-Arias, Grant Forbes, Jianxun Wang, David L. Roberts and <strong>Arnav Jhala</strong></p>
+              <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE 2025)</p>
+              <p class="gist">Asks how three intrinsic motivation methods change what agents do in MiniGrid, not only how much reward they collect. The bonuses raise early rewards but also change how the agents play; GRM reduced this reward hacking in some scenarios.</p>
+              <p class="res"><a href="https://arxiv.org/abs/2507.19725">arXiv</a> <a href="" data-kind="slides">Slides</a></p>
+            </div>
+          </li>
+          <li class="paper" id="forbes-aamas-2024">
+            <span class="y">2024</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.65109/qukg3251">Potential-Based Reward Shaping for Intrinsic Motivation</a></p>
+              <p class="authors">Grant C. Forbes, Nitish Gupta, Leonardo Villalobos-Arias, Colin M. Potts, <strong>Arnav Jhala</strong> and David L. Roberts</p>
+              <p class="venue">International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2024)</p>
+              <p class="award">Best paper runner-up</p>
+              <p class="gist">Introduces Potential-Based Intrinsic Motivation (PBIM), which converts an intrinsic reward into a potential-based form so it guides exploration without changing the set of optimal policies. In MiniGrid DoorKey and Cliff Walking, PBIM keeps agents from converging to a suboptimal policy and can speed up training.</p>
+              <p class="res"><a href="https://arxiv.org/abs/2402.07411">arXiv, extended version</a> <a href="" data-kind="code">Code</a> <a href="" data-kind="slides">Slides</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section wrap" id="discounting" aria-labelledby="discounting-title">
+      <h2 id="discounting-title">Delay discounting</h2>
+      <div class="section-body">
+        <p class="lede">A reward that arrives later is usually worth less to whoever is waiting for it. Reinforcement learning agents almost always discount exponentially, by the same factor γ at every step. Studies of people and animals often fit a hyperbolic curve better: steep over short delays and flat over long ones, so that a preference between two rewards can flip as both draw near.</p>
+
+        <figure class="plate discount" aria-labelledby="discount-caption">
+          <svg class="discount-plot" viewBox="0 0 640 300" role="img" aria-labelledby="discount-desc">
+            <desc id="discount-desc">Value of a reward against its delay in steps, for exponential and hyperbolic discounting with the same half-life.</desc>
+          </svg>
+          <div class="plate-controls">
+            <label for="gamma">Discount factor γ <output class="g-out" for="gamma">0.90</output></label>
+            <input id="gamma" type="range" min="0.80" max="0.99" step="0.005" value="0.90">
+            <p class="plate-read" aria-live="polite"></p>
+          </div>
+          <figcaption id="discount-caption">Value of a reward, as a share of its value now, against how many steps away it is. The white curve discounts exponentially by γ per step; the coral curve is hyperbolic, 1/(1 + <i>kt</i>), with <i>k</i> set so both lose half their value at the same delay. Past that point the exponential curve keeps falling at the same rate while the hyperbolic one levels off.</figcaption>
+        </figure>
+
+        <p data-verify="Check this summary of Derek Martin’s discounting work.">Derek Martin’s PhD research (2024) looked at discounting as something an agent can adjust while it decides, rather than a constant fixed before training, and went on to coping strategies for reinforcement learning agents. <a href="" data-kind="dissertation">Read the dissertation</a></p>
+
+        <ol class="papers">
+          <li class="paper" id="martin-acs-2024">
+            <span class="y">2024</span>
+            <div>
+              <p class="title">Coping Strategies for Reinforcement Learning Agents</p>
+              <p class="authors">Derek Martin and <strong>Arnav Jhala</strong></p>
+              <p class="venue">Advances in Cognitive Systems (ACS 2024), full paper with poster presentation</p>
+              <p class="res"><a href="" data-kind="paper">Paper</a> <a href="" data-kind="poster">Poster</a></p>
+            </div>
+          </li>
+          <li class="paper" id="martin-acs-2022">
+            <span class="y">2022</span>
+            <div>
+              <p class="title">Dynamic Discounting in Decision Making</p>
+              <p class="authors">Derek Martin and <strong>Arnav Jhala</strong></p>
+              <p class="venue">Tenth Annual Conference on Advances in Cognitive Systems (ACS 2022), Arlington, Virginia, long talk</p>
+              <p class="res"><a href="" data-kind="paper">Paper</a> <a href="" data-kind="slides">Slides</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section wrap" id="risk" aria-labelledby="risk-title">
+      <h2 id="risk-title">Risk</h2>
+      <div class="section-body">
+        <p class="lede">Sparse rewards push an agent to explore, but some states are dangerous to explore. Leonardo Villalobos-Arias’ PhD work models risk-sensitivity explicitly, for environments where an agent has to trade exploring for a distant reward against avoiding risky states.</p>
+        <ol class="papers">
+          <li class="paper" id="villalobos-risk-2023">
+            <span class="y">2023</span>
+            <div>
+              <p class="title"><a href="https://arxiv.org/abs/2312.05231">Modeling Risk in Reinforcement Learning: A Literature Mapping</a></p>
+              <p class="authors">Leonardo Villalobos-Arias, Derek Martin, Abhijeet Krishnan, Madeleine Gagné, Colin M. Potts and <strong>Arnav Jhala</strong></p>
+              <p class="venue">arXiv preprint</p>
+              <p class="gist">A systematic mapping of 72 safe reinforcement learning papers from 2017 to 2022, across AI, finance, engineering and medicine. It proposes definitions, characteristics and types of risk that hold across domains, so that safe RL methods can be compared and carried from one field to another.</p>
+              <p class="res"><a href="https://arxiv.org/abs/2312.05231">arXiv</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section wrap" id="testbeds" aria-labelledby="testbeds-title">
+      <h2 id="testbeds-title">Testbeds</h2>
+      <div class="section-body">
+        <p class="lede">The papers above test agents in MiniGrid rooms such as DoorKey and Cliff Walking, and in Atari games such as Montezuma’s Revenge. Natyalipi, Arnav’s ASCII game engine, adds testbeds of its own.</p>
+        <p>An optional Python package, natyalipi-rl, turns Natyalipi games into Gymnasium environments that any compatible library, such as Stable-Baselines3, CleanRL or RLlib, can train on. The games stay in TypeScript: a headless Node process steps many copies of the same game code that players run, so nothing is ported or drifts. The first two environments are Volley, a two-paddle rally game, and Bricksmith, a brick breaker with five levels.</p>
+
+        <figure class="curves">
+          <a class="print neg wide" href="https://github.com/arnurb/natyalipi/blob/main/rl/benchmarks/REPORT.md"><img src="../assets/img/work/natyalipi-ppo-curves.webp" width="1600" height="525" loading="lazy" alt="Two learning-curve charts. Volley: PPO’s return climbs from about minus 7 to about plus 4 within the first million steps, passing the built-in CPU player in the first few hundred thousand. Bricksmith: PPO rises slowly to about 1,200 points after 5 million steps, far below the built-in CPU player’s 4,800."></a>
+          <figcaption>PPO baselines from the natyalipi-rl benchmark report, five seeds per game, 5 million steps each. In Volley, PPO passes the game’s built-in opponent within 300,000 steps in every seed and goes on to win 97 to 100 percent of matches against it. In Bricksmith it is still far below the scripted player after 5 million steps, which makes it the harder benchmark of the two. Hover over or focus the chart to see it in color.</figcaption>
+        </figure>
+
+        <p class="links-row"><a href="https://github.com/arnurb/natyalipi/tree/main/rl">natyalipi-rl on GitHub</a> <a href="https://github.com/arnurb/natyalipi/blob/main/rl/benchmarks/REPORT.md">Benchmark report</a> <a href="../#project-natyalipi">About Natyalipi</a></p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="strategy" aria-labelledby="strategy-title">
+      <h2 id="strategy-title">Strategy games</h2>
+      <div class="section-body">
+        <p class="lede">Before the reward-shaping work, the group built agents that learn to play real-time strategy games such as <i>StarCraft</i>, from reinforcement learning to learning from demonstration and behavior cloning, and more recently agents that turn what they learn into strategies people can read.</p>
+        <ol class="papers">
+          <li class="paper" id="krishnan-acs-2024">
+            <span class="y">2024</span>
+            <div>
+              <p class="title"><a href="https://arxiv.org/abs/2610.07638">Learning Explainable Representations of Complex Game-playing Strategies</a></p>
+              <p class="authors">Abhijeet Krishnan, Colin M. Potts, <strong>Arnav Jhala</strong>, Harshad Khadilkar, Shirish Karande and Chris Martens</p>
+              <p class="venue">Advances in Cognitive Systems (ACS 2024)</p>
+              <p class="gist">Trains agents to turn learned strategies into executable programs built from sequences of gameplay actions, for chess and for tasks in a grid-based environment, and shows the learned strategies produce effective actions.</p>
+              <p class="res"><a href="https://arxiv.org/abs/2610.07638">arXiv</a></p>
+            </div>
+          </li>
+          <li class="paper" id="martin-beclone-2021">
+            <span class="y">2021</span>
+            <div>
+              <p class="title">BeClone: Behavior Cloning with Inference for Real-Time Strategy Games</p>
+              <p class="authors">Derek Martin and <strong>Arnav Jhala</strong></p>
+              <p class="venue">Workshop on Strategy Games at AIIDE 2021</p>
+              <p class="res"><a href="" data-kind="paper">Paper</a></p>
+            </div>
+          </li>
+          <li class="paper" id="leece-aiide-2013">
+            <span class="y">2013</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1609/aiide.v9i1.12675">Reinforcement Learning for Spatial Reasoning in Strategy Games</a></p>
+              <p class="authors">Michael Leece and <strong>Arnav Jhala</strong></p>
+              <p class="venue">AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment (AIIDE 2013)</p>
+            </div>
+          </li>
+          <li class="paper" id="weber-aaai-2012">
+            <span class="y">2012</span>
+            <div>
+              <p class="title"><a href="https://doi.org/10.1609/aaai.v26i1.8311">Learning from Demonstration for Goal-Driven Autonomy</a></p>
+              <p class="authors">Ben G. Weber, Michael Mateas and <strong>Arnav Jhala</strong></p>
+              <p class="venue">AAAI Conference on Artificial Intelligence</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section wrap" id="people" aria-labelledby="people-title">
+      <h2 id="people-title">People</h2>
+      <div class="section-body">
+        <ul class="crew">
+          <li><p class="name">David L. Roberts</p><p class="work">NC State computer science. Co-leads the reward-shaping and intrinsic motivation work.</p></li>
+          <li><p class="name">Grant C. Forbes</p><p class="work">First author of the intrinsic motivation and reward-shaping papers. Advised by David Roberts, with Arnav on his dissertation committee.</p></li>
+          <li><p class="name">Leonardo Villalobos-Arias</p><p class="work">PhD student since 2022, advised by Arnav. Risk-sensitive agents and intrinsic motivation.</p></li>
+          <li><p class="name">Jianxun Wang</p><p class="work">Coauthor of the reward-shaping papers. Advised by David Roberts, with Arnav on the dissertation committee.</p></li>
+          <li><p class="name">Derek Martin</p><p class="work">PhD 2024, advised by Arnav. Discounting and coping strategies for learning agents. Now a research professor at Mississippi State University.</p></li>
+          <li><p class="name">Abhijeet Krishnan</p><p class="work">PhD 2024, advised by Arnav. Explainable representations of game-playing strategies.</p></li>
+        </ul>
+        <p class="also"><span>Also on these papers</span> Nitish Gupta, Colin M. Potts, Madeleine Gagné, Harshad Khadilkar, Shirish Karande, Chris Martens, Michael Leece, Ben G. Weber and Michael Mateas.</p>
+        <p class="also"><a href="../#people">Everyone in the group</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Arnav Jhala</p>
+      <p>Last updated December 2026. <a href="https://github.com/ARNAVLab/arnavlab.github.io">Source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/rl.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>
