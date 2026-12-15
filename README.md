@@ -55,11 +55,13 @@ Then remove `empty` from `<div class="showcase empty">` to show the area. Delete
 
 ## Lab logo
 
-The top of the page has a dashed placeholder for the ARNAV Lab logo, next to the name. Save the logo as `assets/img/arnav-lab-logo.png` or `.svg`, square, at least 176 px. Then, in `index.html`, replace `<span class="lab-logo placeholder" ...>Lab logo</span>` with:
+The ARNAV Lab logo, `assets/img/arnav-lab-logo.png`, appears twice: at the top left of the menu bar on every page, where it links home, and next to the name, where it links to the lab on GitHub. The header is dark blue, so the logo is shown as a negative: white where the original is black, with the paper made transparent. To replace it, run the black-on-white original through the script, which trims the margins and writes the PNG:
 
-```html
-<img src="assets/img/arnav-lab-logo.png" alt="" width="88" height="88">
+```sh
+python3 scripts/make_logo.py path/to/logo.png
 ```
+
+If the new file has a different shape, update the `width` and `height` on the logo images to match: the one in the menu bar of `index.html` and `rl/index.html` (height 40), and the `<img class="lab-logo">` next to the name (height 88).
 
 ## Email address
 
