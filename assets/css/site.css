@@ -872,7 +872,7 @@ html.review .credits-band [data-verify]::after { color: var(--coral); }
   color: var(--wash);
   text-align: center;
 }
-.lab-mark img { display: block; width: 88px; height: 88px; object-fit: contain; }
+.lab-mark img { display: block; width: auto; height: 88px; }
 .lab-name {
   font-size: 20px;
   font-weight: 760;
@@ -887,7 +887,7 @@ html.review .credits-band [data-verify]::after { color: var(--coral); }
 @media (max-width: 760px) {
   .hero-head { flex-direction: column; }
   .lab-logo { width: 64px; height: 64px; }
-  .lab-mark img { width: 64px; height: 64px; }
+  .lab-mark img { width: auto; height: 64px; }
 }
 
 /* Placeholder links (slides, posters, syllabi, student work...).
