@@ -24,6 +24,14 @@ Images are shown as blue cyanotype prints until a visitor hovers over them. Give
 
 `rl/index.html` is a page of its own at https://arnavlab.github.io/rl/, linked from the research thread and the project tile on the main page. Its papers sit in `<li class="paper">` blocks grouped by topic: intrinsic motivation, delay discounting, risk and strategy games. Copy a block to add a paper. The Derek Martin papers and dissertation have empty placeholder links waiting for their addresses, and review mode marks two sentences written without the paper in hand.
 
+## Analytics
+
+Visits are counted with GoatCounter, which sets no cookies, so the site needs no consent banner. The dashboard is at https://arnavsite.goatcounter.com. The script tag is at the end of `index.html`, `rl/index.html` and `404.html`; on the 404 page it records the missing address, which shows broken links pointing at the site.
+
+Clicks on links that leave the site are counted as events, named `out/` plus where they go (for example `out/doi.org/10.65109/qukg3251` or `out/arxiv.org/abs/2410.12197`), with the paper or project title as the label. Clicks on the email link count as `email`; the address itself is never sent. The code is the Analytics part of `assets/js/site.js`.
+
+To keep your own visits out of the numbers, open the site once in each browser you use with `#toggle-goatcounter` at the end of the address. GoatCounter does not count visits from `localhost`.
+
 ## People photos
 
 Sasha Azad's photo and yours come from the 2023 lab site. Everyone else has a drawn placeholder. To use their GitHub profile pictures:

@@ -66,6 +66,35 @@
     a.addEventListener('click', () => revealEmail(false));
   });
 
+  // Analytics. GoatCounter counts page views (its script tag is at the end of
+  // each page). Clicks on links that leave the site, and on the email link,
+  // are counted as events named by where they go, for example
+  // out/doi.org/10.65109/qukg3251, with the paper or project title as the
+  // label. If GoatCounter is blocked or has not loaded, nothing happens.
+  const squash = (s) => (s || '').replace(/\s+/g, ' ').trim();
+  function countOutbound(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    const gc = window.goatcounter;
+    if (!a || !gc || typeof gc.count !== 'function') return;
+    let url;
+    try { url = new URL(a.href, location.href); } catch (_) { return; }
+    if (url.protocol === 'mailto:') {
+      // Counted without the address.
+      gc.count({ path: 'email', title: 'Email link', event: true });
+      return;
+    }
+    if (!/^https?:$/.test(url.protocol) || url.host === location.host) return;
+    const path = 'out/' + url.host + url.pathname.replace(/\/$/, '');
+    const label = squash(a.textContent) || squash(a.getAttribute('aria-label'));
+    const item = a.closest('.pub, .paper, .project, .course, .news-item');
+    const heading = item && item.querySelector('h3, .title');
+    const context = heading && !heading.contains(a) ? squash(heading.textContent) : '';
+    gc.count({ path, title: context ? context + ': ' + label : label, event: true });
+  }
+  document.addEventListener('click', countOutbound, true);
+  document.addEventListener('auxclick', countOutbound, true);
+
   // Links to an item inside the folded "Earlier news" open it first.
   function revealTarget() {
     const id = decodeURIComponent(window.location.hash.slice(1));
