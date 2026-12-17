@@ -67,8 +67,8 @@
   });
 
   // Analytics. GoatCounter counts page views (its script tag is at the end of
-  // each page). Clicks on links that leave the site, and on the email link,
-  // are counted as events named by where they go, for example
+  // each page). Clicks on links that leave the site are counted as events
+  // named by where they go, for example
   // out/doi.org/10.65109/qukg3251, with the paper or project title as the
   // label. If GoatCounter is blocked or has not loaded, nothing happens.
   const squash = (s) => (s || '').replace(/\s+/g, ' ').trim();
@@ -79,11 +79,7 @@
     if (!a || !gc || typeof gc.count !== 'function') return;
     let url;
     try { url = new URL(a.href, location.href); } catch (_) { return; }
-    if (url.protocol === 'mailto:') {
-      // Counted without the address.
-      gc.count({ path: 'email', title: 'Email link', event: true });
-      return;
-    }
+    // Only web links count; the email link is never counted.
     if (!/^https?:$/.test(url.protocol) || url.host === location.host) return;
     const path = 'out/' + url.host + url.pathname.replace(/\/$/, '');
     const label = squash(a.textContent) || squash(a.getAttribute('aria-label'));

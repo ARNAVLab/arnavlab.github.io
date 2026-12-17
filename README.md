@@ -28,7 +28,7 @@ Images are shown as blue cyanotype prints until a visitor hovers over them. Give
 
 Visits are counted with GoatCounter, which sets no cookies, so the site needs no consent banner. The dashboard is at https://arnavsite.goatcounter.com. The script tag is at the end of `index.html`, `rl/index.html` and `404.html`; on the 404 page it records the missing address, which shows broken links pointing at the site.
 
-Clicks on links that leave the site are counted as events, named `out/` plus where they go (for example `out/doi.org/10.65109/qukg3251` or `out/arxiv.org/abs/2410.12197`), with the paper or project title as the label. Clicks on the email link count as `email`; the address itself is never sent. The code is the Analytics part of `assets/js/site.js`.
+Clicks on links that leave the site are counted as events, named `out/` plus where they go (for example `out/doi.org/10.65109/qukg3251` or `out/arxiv.org/abs/2410.12197`), with the paper or project title as the label. Clicks on the email link are not counted. The code is the Analytics part of `assets/js/site.js`.
 
 To keep your own visits out of the numbers, open the site once in each browser you use with `#toggle-goatcounter` at the end of the address. GoatCounter does not count visits from `localhost`.
 
