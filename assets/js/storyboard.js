@@ -201,40 +201,48 @@
       label('ITU Copenhagen', cx, 30, 9);
     }
 
-    // NC State, in the middle: the Memorial Belltower. A tapered granite shaft
-    // with buttressed corners, an open belfry with its bells, a crown of
-    // pinnacles, and a doorway in the base.
+    // NC State, in the middle: the Memorial Belltower. A tall, slender granite
+    // shaft with bands down its edges and a column of slit windows, an
+    // ornamented band under the belfry, three tall narrow openings at the top
+    // and a flat crown, standing on a stepped terrace.
     {
       const cx = 282;
-      const yBase = GROUND - 34; // top of the base
-      const yShaft = 100; // top of the shaft, bottom of the belfry
-      const yCrown = 60; // top of the belfry
-      line('ink', cx - 26, GROUND - 4, cx + 26, GROUND - 4);
-      line('ink', cx - 26, GROUND - 4, cx - 26, GROUND);
-      line('ink', cx + 26, GROUND - 4, cx + 26, GROUND);
-      rect(cx - 20, yBase, 40, GROUND - 4 - yBase);
-      line('ink', cx - 22, yBase, cx + 22, yBase);
-      pointedArch(cx - 6, yBase + 8, GROUND - 4, 12);
-      const hb = 15, ht = 13; // half-widths of the shaft at the bottom and top
-      const half = (y) => hb + ((ht - hb) * (yBase - y)) / (yBase - yShaft);
-      line('ink', cx - hb, yBase, cx - ht, yShaft);
-      line('ink', cx + hb, yBase, cx + ht, yShaft);
-      line('ink', cx - hb + 4, yBase, cx - ht + 3.5, yShaft);
-      line('ink', cx + hb - 4, yBase, cx + ht - 3.5, yShaft);
-      for (const y of [150, 122]) line('ink', cx - half(y), y, cx + half(y), y);
-      rect(cx - 2, 128, 4, 15);
-      line('ink', cx - 17, yShaft, cx + 17, yShaft);
-      rect(cx - 15, yCrown, 30, yShaft - yCrown);
-      pointedArch(cx - 12, yCrown + 6, yShaft - 5, 10);
-      pointedArch(cx + 2, yCrown + 6, yShaft - 5, 10);
-      bell(cx - 7, yCrown + 15, 8, 10);
-      bell(cx + 7, yCrown + 15, 8, 10);
-      line('ink', cx - 18, yCrown, cx + 18, yCrown);
-      for (const x of [-12, -4, 4, 12]) rect(cx + x - 2, yCrown - 4, 4, 4);
-      spire(cx - 16, yCrown, yCrown - 22, 2.5);
-      spire(cx + 16, yCrown, yCrown - 22, 2.5);
-      spire(cx - 8, yCrown - 4, yCrown - 16, 1.6);
-      spire(cx + 8, yCrown - 4, yCrown - 16, 1.6);
+      const yFoot = GROUND - 22; // where the shaft meets its base
+      const yBand = 66; // ornamented band under the belfry
+      const yBelfry = 60; // bottom of the belfry
+      const yTop = 40; // flat top
+      // Terrace steps and the base of the tower.
+      line('ink', cx - 36, GROUND - 4, cx + 36, GROUND - 4);
+      line('ink', cx - 36, GROUND - 4, cx - 36, GROUND);
+      line('ink', cx + 36, GROUND - 4, cx + 36, GROUND);
+      line('ink', cx - 26, GROUND - 9, cx + 26, GROUND - 9);
+      line('ink', cx - 26, GROUND - 9, cx - 26, GROUND - 4);
+      line('ink', cx + 26, GROUND - 9, cx + 26, GROUND - 4);
+      rect(cx - 15, yFoot, 30, GROUND - 9 - yFoot);
+      line('ink', cx - 16, yFoot, cx + 16, yFoot);
+      rect(cx - 4, yFoot + 4, 8, 5);
+      // The shaft, tapering slightly, with an edge band on each side.
+      const hb = 13, ht = 11; // half-widths at the foot and under the band
+      line('ink', cx - hb, yFoot, cx - ht, yBand);
+      line('ink', cx + hb, yFoot, cx + ht, yBand);
+      line('ink', cx - hb + 3.5, yFoot, cx - ht + 3, yBand);
+      line('ink', cx + hb - 3.5, yFoot, cx + ht - 3, yBand);
+      for (const y of [168, 140, 112, 86]) rect(cx - 1.2, y, 2.4, 7);
+      // Ornamented band with a small medallion.
+      line('ink', cx - 12, yBand, cx + 12, yBand);
+      line('ink', cx - 12, yBelfry, cx + 12, yBelfry);
+      line('ink', cx - 12, yBand, cx - 12, yBelfry);
+      line('ink', cx + 12, yBand, cx + 12, yBelfry);
+      scenery.rings.push({ x: cx, y: (yBand + yBelfry) / 2, rx: 2, ry: 2, rot: 0 });
+      // Belfry: three tall, narrow openings.
+      line('ink', cx - 11.5, yBelfry, cx - 11.5, yTop);
+      line('ink', cx + 11.5, yBelfry, cx + 11.5, yTop);
+      for (const x of [cx - 7.5, cx - 1.5, cx + 4.5]) pointedArch(x, yTop + 4, yBelfry - 3, 3);
+      // Flat crown with a low parapet.
+      line('ink', cx - 13, yTop, cx + 13, yTop);
+      line('ink', cx - 12.5, yTop - 3, cx + 12.5, yTop - 3);
+      line('ink', cx - 13, yTop, cx - 12.5, yTop - 3);
+      line('ink', cx + 13, yTop, cx + 12.5, yTop - 3);
       label('NC State', cx, 22, 9);
     }
 
