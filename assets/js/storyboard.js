@@ -201,40 +201,48 @@
       label('ITU Copenhagen', cx, 30, 9);
     }
 
-    // NC State, in the middle: the Memorial Belltower. A tapered granite shaft
-    // with buttressed corners, an open belfry with its bells, a crown of
-    // pinnacles, and a doorway in the base.
+    // NC State, in the middle: the Memorial Belltower. A tall, slender granite
+    // shaft with bands down its edges and a column of slit windows, an
+    // ornamented band under the belfry, three tall narrow openings at the top
+    // and a flat crown, standing on a stepped terrace.
     {
       const cx = 282;
-      const yBase = GROUND - 34; // top of the base
-      const yShaft = 100; // top of the shaft, bottom of the belfry
-      const yCrown = 60; // top of the belfry
-      line('ink', cx - 26, GROUND - 4, cx + 26, GROUND - 4);
-      line('ink', cx - 26, GROUND - 4, cx - 26, GROUND);
-      line('ink', cx + 26, GROUND - 4, cx + 26, GROUND);
-      rect(cx - 20, yBase, 40, GROUND - 4 - yBase);
-      line('ink', cx - 22, yBase, cx + 22, yBase);
-      pointedArch(cx - 6, yBase + 8, GROUND - 4, 12);
-      const hb = 15, ht = 13; // half-widths of the shaft at the bottom and top
-      const half = (y) => hb + ((ht - hb) * (yBase - y)) / (yBase - yShaft);
-      line('ink', cx - hb, yBase, cx - ht, yShaft);
-      line('ink', cx + hb, yBase, cx + ht, yShaft);
-      line('ink', cx - hb + 4, yBase, cx - ht + 3.5, yShaft);
-      line('ink', cx + hb - 4, yBase, cx + ht - 3.5, yShaft);
-      for (const y of [150, 122]) line('ink', cx - half(y), y, cx + half(y), y);
-      rect(cx - 2, 128, 4, 15);
-      line('ink', cx - 17, yShaft, cx + 17, yShaft);
-      rect(cx - 15, yCrown, 30, yShaft - yCrown);
-      pointedArch(cx - 12, yCrown + 6, yShaft - 5, 10);
-      pointedArch(cx + 2, yCrown + 6, yShaft - 5, 10);
-      bell(cx - 7, yCrown + 15, 8, 10);
-      bell(cx + 7, yCrown + 15, 8, 10);
-      line('ink', cx - 18, yCrown, cx + 18, yCrown);
-      for (const x of [-12, -4, 4, 12]) rect(cx + x - 2, yCrown - 4, 4, 4);
-      spire(cx - 16, yCrown, yCrown - 22, 2.5);
-      spire(cx + 16, yCrown, yCrown - 22, 2.5);
-      spire(cx - 8, yCrown - 4, yCrown - 16, 1.6);
-      spire(cx + 8, yCrown - 4, yCrown - 16, 1.6);
+      const yFoot = GROUND - 22; // where the shaft meets its base
+      const yBand = 66; // ornamented band under the belfry
+      const yBelfry = 60; // bottom of the belfry
+      const yTop = 40; // flat top
+      // Terrace steps and the base of the tower.
+      line('ink', cx - 36, GROUND - 4, cx + 36, GROUND - 4);
+      line('ink', cx - 36, GROUND - 4, cx - 36, GROUND);
+      line('ink', cx + 36, GROUND - 4, cx + 36, GROUND);
+      line('ink', cx - 26, GROUND - 9, cx + 26, GROUND - 9);
+      line('ink', cx - 26, GROUND - 9, cx - 26, GROUND - 4);
+      line('ink', cx + 26, GROUND - 9, cx + 26, GROUND - 4);
+      rect(cx - 15, yFoot, 30, GROUND - 9 - yFoot);
+      line('ink', cx - 16, yFoot, cx + 16, yFoot);
+      rect(cx - 4, yFoot + 4, 8, 5);
+      // The shaft, tapering slightly, with an edge band on each side.
+      const hb = 13, ht = 11; // half-widths at the foot and under the band
+      line('ink', cx - hb, yFoot, cx - ht, yBand);
+      line('ink', cx + hb, yFoot, cx + ht, yBand);
+      line('ink', cx - hb + 3.5, yFoot, cx - ht + 3, yBand);
+      line('ink', cx + hb - 3.5, yFoot, cx + ht - 3, yBand);
+      for (const y of [168, 140, 112, 86]) rect(cx - 1.2, y, 2.4, 7);
+      // Ornamented band with a small medallion.
+      line('ink', cx - 12, yBand, cx + 12, yBand);
+      line('ink', cx - 12, yBelfry, cx + 12, yBelfry);
+      line('ink', cx - 12, yBand, cx - 12, yBelfry);
+      line('ink', cx + 12, yBand, cx + 12, yBelfry);
+      scenery.rings.push({ x: cx, y: (yBand + yBelfry) / 2, rx: 2, ry: 2, rot: 0 });
+      // Belfry: three tall, narrow openings.
+      line('ink', cx - 11.5, yBelfry, cx - 11.5, yTop);
+      line('ink', cx + 11.5, yBelfry, cx + 11.5, yTop);
+      for (const x of [cx - 7.5, cx - 1.5, cx + 4.5]) pointedArch(x, yTop + 4, yBelfry - 3, 3);
+      // Flat crown with a low parapet.
+      line('ink', cx - 13, yTop, cx + 13, yTop);
+      line('ink', cx - 12.5, yTop - 3, cx + 12.5, yTop - 3);
+      line('ink', cx - 13, yTop, cx - 12.5, yTop - 3);
+      line('ink', cx + 13, yTop, cx + 12.5, yTop - 3);
       label('NC State', cx, 22, 9);
     }
 
@@ -251,25 +259,69 @@
       label('UC Santa Cruz', cx, 20, 9);
     }
 
-    // IIM Ahmedabad: an arched stone window with a tree-of-life lattice.
+    // IIM Ahmedabad: a brick building with the arched tree-of-life window set
+    // into it, under a brick arch.
     {
       const cx = 486;
-      rect(442, 100, 88, GROUND - 100);
-      line('ink', 456, 200, 456, 140);
-      line('ink', 516, 200, 516, 140);
-      curve(456, 140, 458, 112, cx, 104);
-      curve(516, 140, 514, 112, cx, 104);
-      line('ink', 452, 200, 520, 200);
-      curve(cx, 198, cx - 2, 176, cx, 156);
-      curve(cx, 156, cx, 138, cx, 118);
-      curve(cx, 178, cx - 16, 172, cx - 24, 150);
-      curve(cx, 178, cx + 16, 172, cx + 24, 150);
-      curve(cx, 162, cx - 12, 150, cx - 16, 130);
-      curve(cx, 162, cx + 12, 150, cx + 16, 130);
-      curve(cx, 192, cx - 16, 198, cx - 24, 188);
-      curve(cx, 192, cx + 16, 198, cx + 24, 188);
+      const x0 = 440, x1 = 532, top = 112;
+      rect(x0, top, x1 - x0, GROUND - top);
+      line('ink', x0 - 3, top, x1 + 3, top);
+      line('ink', x0 - 3, top + 4, x1 + 3, top + 4);
+      // The window, scaled from the drawing of the full arch.
+      const X = (x) => cx + (x - cx) * 0.8;
+      const Y = (y) => 124 + (y - 104) * 0.75;
+      line('ink', X(456), Y(200), X(456), Y(140));
+      line('ink', X(516), Y(200), X(516), Y(140));
+      curve(X(456), Y(140), X(458), Y(112), cx, Y(104));
+      curve(X(516), Y(140), X(514), Y(112), cx, Y(104));
+      curve(cx, Y(198), X(cx - 2), Y(176), cx, Y(156));
+      curve(cx, Y(156), cx, Y(138), cx, Y(118));
+      curve(cx, Y(178), X(cx - 16), Y(172), X(cx - 24), Y(150));
+      curve(cx, Y(178), X(cx + 16), Y(172), X(cx + 24), Y(150));
+      curve(cx, Y(162), X(cx - 12), Y(150), X(cx - 16), Y(130));
+      curve(cx, Y(162), X(cx + 12), Y(150), X(cx + 16), Y(130));
+      curve(cx, Y(192), X(cx - 16), Y(198), X(cx - 24), Y(188));
+      curve(cx, Y(192), X(cx + 16), Y(198), X(cx + 24), Y(188));
       for (const [x, y, r] of [[cx - 24, 146, 4], [cx + 24, 146, 4], [cx - 16, 126, 3.5], [cx + 16, 126, 3.5], [cx, 114, 3.5]]) {
-        scenery.rings.push({ x, y, rx: r, ry: r, rot: 0 });
+        scenery.rings.push({ x: X(x), y: Y(y), rx: r * 0.8, ry: r * 0.8, rot: 0 });
+      }
+      // Sill and the brick arch around the window.
+      line('ink', cx - 29, Y(200), cx + 29, Y(200));
+      line('ink', cx - 29, Y(200) + 3, cx + 29, Y(200) + 3);
+      line('ink', cx - 29, Y(200), cx - 29, Y(200) + 3);
+      line('ink', cx + 29, Y(200), cx + 29, Y(200) + 3);
+      const archTop = Y(104) - 6;
+      const spring = Y(140);
+      curve(cx - 30, spring, cx - 28, archTop + 2, cx, archTop);
+      curve(cx + 30, spring, cx + 28, archTop + 2, cx, archTop);
+      for (const a of [0.18, 0.36, 0.5, 0.64, 0.82]) {
+        const ang = Math.PI * a;
+        const rx = 27, ry = spring - Y(104);
+        const ix = cx - Math.cos(ang) * (rx - 3), iy = spring - Math.sin(ang) * (ry - 1);
+        const ox = cx - Math.cos(ang) * (rx + 2), oy = spring - Math.sin(ang) * (ry + 5);
+        line('ink', ix, iy, ox, oy);
+      }
+      // Faint brick coursing on the wall around the window.
+      const gap = (y) => {
+        if (y < archTop - 1 || y > Y(200) + 4) return 0;
+        if (y >= spring) return 31;
+        const k = (spring - y) / (spring - archTop + 2);
+        return 31 * Math.sqrt(Math.max(0, 1 - k * k));
+      };
+      let row = 0;
+      for (let y = top + 10; y < GROUND - 2; y += 6, row++) {
+        const g = gap(y);
+        if (g) {
+          scenery.ink2.push(wobble(x0 + 1, y, cx - g, y));
+          scenery.ink2.push(wobble(cx + g, y, x1 - 1, y));
+        } else {
+          scenery.ink2.push(wobble(x0 + 1, y, x1 - 1, y));
+        }
+        const gm = Math.max(g, gap(y + 3), gap(y + 6));
+        for (let x = x0 + 6 + (row % 2) * 5; x < x1 - 2; x += 10) {
+          if (Math.abs(x - cx) < gm) continue;
+          scenery.ink2.push(wobble(x, y, x, Math.min(y + 6, GROUND)));
+        }
       }
       label('IIM Ahmedabad', cx, 30, 9);
     }
