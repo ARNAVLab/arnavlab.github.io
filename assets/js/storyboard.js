@@ -1,9 +1,9 @@
 /*
   Live storyboard.
 
-  A small street of simulated people walk between four places and stop to
-  talk. Conversations either converge (they agree) or polarize (they argue,
-  and the more stubborn one walks off). A rule-based camera planner scores
+  A small street of simulated people walk between the places and stop to
+  talk. Conversations either settle into agreement or turn into a lively
+  exchange of ideas, after which one of them waves goodbye and heads off. A rule-based camera planner scores
   what is happening, picks a shot type for the most interesting event,
   frames it with the rule of thirds and lead room, and draws each cut into
   the storyboard strip.
@@ -59,9 +59,9 @@
 
   // One landmark for each university Arnav has worked at or studied at.
   const PLACES = [
-    { id: 'ncstate', label: 'NC State', x0: 6, x1: 98, at: 'by the NC State Belltower', to: 'the NC State Belltower' },
-    { id: 'itu', label: 'ITU Copenhagen', x0: 104, x1: 204, at: 'outside ITU Copenhagen', to: 'ITU Copenhagen' },
-    { id: 'duke', label: 'Duke', x0: 210, x1: 328, at: 'outside Duke Chapel', to: 'Duke Chapel' },
+    { id: 'duke', label: 'Duke', x0: 6, x1: 124, at: 'outside Duke Chapel', to: 'Duke Chapel' },
+    { id: 'itu', label: 'ITU Copenhagen', x0: 130, x1: 230, at: 'outside ITU Copenhagen', to: 'ITU Copenhagen' },
+    { id: 'ncstate', label: 'NC State', x0: 236, x1: 328, at: 'by the NC State Belltower', to: 'the NC State Belltower' },
     { id: 'ucsc', label: 'UC Santa Cruz', x0: 334, x1: 430, at: 'among the UC Santa Cruz redwoods', to: 'the UC Santa Cruz redwoods' },
     { id: 'iima', label: 'IIM Ahmedabad', x0: 436, x1: 536, at: 'under the IIM Ahmedabad arch', to: 'the IIM Ahmedabad arch' },
     { id: 'usc', label: 'USC', x0: 542, x1: 634, at: 'by the USC bell tower', to: 'the USC bell tower' },
@@ -106,6 +106,15 @@
   function spire(x, base, top, half) {
     line('ink', x - half, base, x, top);
     line('ink', x, top, x + half, base);
+  }
+  // A bell hanging from a short rod: shoulders, a flared lip and a clapper.
+  function bell(x, top, w, h) {
+    line('ink', x, top - 4, x, top);
+    line('ink', x - w * 0.28, top, x + w * 0.28, top);
+    curve(x - w * 0.28, top, x - w * 0.3, top + h * 0.7, x - w * 0.5, top + h);
+    curve(x + w * 0.28, top, x + w * 0.3, top + h * 0.7, x + w * 0.5, top + h);
+    line('ink', x - w * 0.58, top + h, x + w * 0.58, top + h);
+    scenery.rings.push({ x, y: top + h + 1.3, rx: 1, ry: 1, rot: 0 });
   }
   // Gothic window or door: straight sides and a pointed arch.
   function pointedArch(x, top, bottom, w) {
@@ -156,29 +165,30 @@
       line('blue', x, GROUND, vx + (x - vx) * k, NEAR + 8);
     }
 
-    // NC State: the Memorial Belltower, a stone shaft with an open belfry and pinnacles.
+    // Duke: the Chapel, a Gothic nave with its tall pinnacled tower.
     {
-      const cx = 52;
-      rect(cx - 14, 104, 28, GROUND - 104);
-      rect(cx - 16, 66, 32, 38);
-      line('ink', cx - 18, 66, cx + 18, 66);
-      pointedArch(cx - 11, 72, 98, 8);
-      pointedArch(cx + 3, 72, 98, 8);
-      spire(cx - 15, 66, 46, 2.5);
-      spire(cx + 15, 66, 46, 2.5);
-      spire(cx - 5, 66, 54, 2);
-      spire(cx + 5, 66, 54, 2);
-      rect(cx - 3, 120, 6, 22);
-      line('ink', cx - 22, GROUND - 14, cx + 22, GROUND - 14);
-      line('ink', cx - 22, GROUND - 14, cx - 22, GROUND);
-      line('ink', cx + 22, GROUND - 14, cx + 22, GROUND);
-      pointedArch(cx - 5, GROUND - 26, GROUND - 14, 10);
-      label('NC State', cx, 30, 9);
+      const cx = 65;
+      const o = cx - 269; // drawn around x = 269, shifted into its slot
+      rect(214 + o, 150, 110, GROUND - 150);
+      line('ink', 214 + o, 150, 222 + o, 136);
+      line('ink', 222 + o, 136, 316 + o, 136);
+      line('ink', 316 + o, 136, 324 + o, 150);
+      for (const x of [222, 236, 296, 310]) pointedArch(x + o, 162, 192, 8);
+      rect(254 + o, 70, 30, 80);
+      line('ink', 252 + o, 70, 286 + o, 70);
+      pointedArch(259 + o, 80, 120, 7);
+      pointedArch(272 + o, 80, 120, 7);
+      spire(255 + o, 70, 46, 2.5);
+      spire(283 + o, 70, 46, 2.5);
+      spire(264 + o, 70, 54, 2);
+      spire(274 + o, 70, 54, 2);
+      pointedArch(262 + o, 180, GROUND, 14);
+      label('Duke', cx, 30, 9);
     }
 
     // ITU Copenhagen: a modern block with a Danish flag on the roof.
     {
-      const cx = 154;
+      const cx = 180;
       rect(cx - 44, 112, 88, GROUND - 112);
       line('ink', cx - 48, 112, cx + 48, 112);
       for (let r = 0; r < 3; r++) {
@@ -191,24 +201,41 @@
       label('ITU Copenhagen', cx, 30, 9);
     }
 
-    // Duke: the Chapel, a Gothic nave with its tall pinnacled tower.
+    // NC State, in the middle: the Memorial Belltower. A tapered granite shaft
+    // with buttressed corners, an open belfry with its bells, a crown of
+    // pinnacles, and a doorway in the base.
     {
-      const cx = 269;
-      rect(214, 150, 110, GROUND - 150);
-      line('ink', 214, 150, 222, 136);
-      line('ink', 222, 136, 316, 136);
-      line('ink', 316, 136, 324, 150);
-      for (const x of [222, 236, 296, 310]) pointedArch(x, 162, 192, 8);
-      rect(254, 70, 30, 80);
-      line('ink', 252, 70, 286, 70);
-      pointedArch(259, 80, 120, 7);
-      pointedArch(272, 80, 120, 7);
-      spire(255, 70, 46, 2.5);
-      spire(283, 70, 46, 2.5);
-      spire(264, 70, 54, 2);
-      spire(274, 70, 54, 2);
-      pointedArch(262, 180, GROUND, 14);
-      label('Duke', cx, 30, 9);
+      const cx = 282;
+      const yBase = GROUND - 34; // top of the base
+      const yShaft = 100; // top of the shaft, bottom of the belfry
+      const yCrown = 60; // top of the belfry
+      line('ink', cx - 26, GROUND - 4, cx + 26, GROUND - 4);
+      line('ink', cx - 26, GROUND - 4, cx - 26, GROUND);
+      line('ink', cx + 26, GROUND - 4, cx + 26, GROUND);
+      rect(cx - 20, yBase, 40, GROUND - 4 - yBase);
+      line('ink', cx - 22, yBase, cx + 22, yBase);
+      pointedArch(cx - 6, yBase + 8, GROUND - 4, 12);
+      const hb = 15, ht = 13; // half-widths of the shaft at the bottom and top
+      const half = (y) => hb + ((ht - hb) * (yBase - y)) / (yBase - yShaft);
+      line('ink', cx - hb, yBase, cx - ht, yShaft);
+      line('ink', cx + hb, yBase, cx + ht, yShaft);
+      line('ink', cx - hb + 4, yBase, cx - ht + 3.5, yShaft);
+      line('ink', cx + hb - 4, yBase, cx + ht - 3.5, yShaft);
+      for (const y of [150, 122]) line('ink', cx - half(y), y, cx + half(y), y);
+      rect(cx - 2, 128, 4, 15);
+      line('ink', cx - 17, yShaft, cx + 17, yShaft);
+      rect(cx - 15, yCrown, 30, yShaft - yCrown);
+      pointedArch(cx - 12, yCrown + 6, yShaft - 5, 10);
+      pointedArch(cx + 2, yCrown + 6, yShaft - 5, 10);
+      bell(cx - 7, yCrown + 15, 8, 10);
+      bell(cx + 7, yCrown + 15, 8, 10);
+      line('ink', cx - 18, yCrown, cx + 18, yCrown);
+      for (const x of [-12, -4, 4, 12]) rect(cx + x - 2, yCrown - 4, 4, 4);
+      spire(cx - 16, yCrown, yCrown - 22, 2.5);
+      spire(cx + 16, yCrown, yCrown - 22, 2.5);
+      spire(cx - 8, yCrown - 4, yCrown - 16, 1.6);
+      spire(cx + 8, yCrown - 4, yCrown - 16, 1.6);
+      label('NC State', cx, 22, 9);
     }
 
     // UC Santa Cruz: redwoods.
@@ -265,6 +292,8 @@
       roundArch(586, 190, GROUND, 12);
       label('USC', cx, 30, 9);
     }
+
+    buildProps();
   }
 
   /* ---------- People ---------- */
@@ -273,6 +302,164 @@
   const NAMES = ['Michael', 'Mark', 'Ben', 'Trevor', 'Sarah', 'Colin', 'Jim', 'James', 'Marilyn', 'Noah', 'Dave', 'Andrew'];
   const footY = (z) => GROUND + 8 + z * (NEAR - GROUND - 8);
   const scaleOf = (z) => 0.95 + 0.7 * z; // figures grow as they come toward the camera
+
+  /* ---------- Street props ---------- */
+
+  // Furniture for the places where Arnav did short-term industry work, set on
+  // the sidewalk in perspective and lined up toward the same vanishing point
+  // as the guide lines, with each name lettered on the object itself.
+  const VPX = 320;
+  const VPY = 150;
+  const zAt = (y) => clamp((y - (GROUND + 8)) / (NEAR - GROUND - 8), 0, 1);
+  const props = [];
+
+  // Each prop is drawn in its own frame: u along its length, w across it and
+  // v straight up, scaled for its depth. A prop that recedes runs u toward the
+  // vanishing point with w horizontal; one that faces the street runs u
+  // horizontally with w toward the vanishing point.
+  function makeProp(ox, oy, recede, side) {
+    const z = zAt(oy);
+    const k = scaleOf(z);
+    const dx = VPX - ox;
+    const dy = VPY - oy;
+    const dl = Math.hypot(dx, dy);
+    const toVP = [(dx / dl) * k * 0.62, (dy / dl) * k * 0.62];
+    const U = recede ? toVP : [k, 0];
+    const Wd = recede ? [side * k, 0] : toVP;
+    const at = (u, w, v) => [ox + u * U[0] + w * Wd[0], oy + u * U[1] + w * Wd[1] - v * k];
+    const pr = { z, items: [], fx0: Infinity, fx1: -Infinity, fz0: 1, fz1: 0 };
+    const ink = (pa, pb) => pr.items.push({ kind: 'ink', a: wobble(pa[0], pa[1], pb[0], pb[1]), b: wobble(pa[0], pa[1], pb[0], pb[1]) });
+    pr.line = (a, b) => ink(at(...a), at(...b));
+    pr.poly = (pts, fill = true) => {
+      const q = pts.map((pt) => at(...pt));
+      if (fill) pr.items.push({ kind: 'fill', q });
+      for (let i = 0; i < q.length; i++) ink(q[i], q[(i + 1) % q.length]);
+    };
+    pr.ring = (c, r) => {
+      const [x, y] = at(...c);
+      pr.items.push({ kind: 'ring', x, y, r: r * k });
+    };
+    // Lettering on a face of the prop: along u, along w, or up (for a banner).
+    pr.text = (text, c, axis, size) => {
+      const [x, y] = at(...c);
+      // Letters always run left to right on screen, whichever way the face points.
+      const dir = axis === 'w' ? Wd : U;
+      const sx = dir[0] < 0 ? -1 : 1;
+      const m = axis === 'up' ? [0, -k, k, 0, x, y] : [dir[0] * sx, dir[1] * sx, 0, k, x, y];
+      pr.items.push({ kind: 'text', text, m, size });
+    };
+    // Ground footprint, so people do not stop inside the prop.
+    pr.foot = (pts) => {
+      for (const pt of pts) {
+        const [x, y] = at(pt[0], pt[1], 0);
+        pr.fx0 = Math.min(pr.fx0, x);
+        pr.fx1 = Math.max(pr.fx1, x);
+        pr.fz0 = Math.min(pr.fz0, zAt(y));
+        pr.fz1 = Math.max(pr.fz1, zAt(y));
+      }
+    };
+    props.push(pr);
+    return pr;
+  }
+
+  function buildProps() {
+    // ISRO: a coin-operated telescope on a pedestal, aimed at the sky.
+    {
+      const pr = makeProp(115, 250, false);
+      pr.foot([[0, 0], [16, 0], [16, 6], [0, 6]]);
+      pr.poly([[0, 0, 16], [16, 0, 16], [16, 6, 16], [0, 6, 16]]);
+      pr.poly([[16, 0, 0], [16, 6, 0], [16, 6, 16], [16, 0, 16]]);
+      pr.poly([[0, 0, 0], [16, 0, 0], [16, 0, 16], [0, 0, 16]]);
+      pr.poly([[1.5, 0, 4], [14.5, 0, 4], [14.5, 0, 11.5], [1.5, 0, 11.5]]);
+      pr.text('ISRO', [8, 0, 7.75], 'u', 4.8);
+      pr.line([8, 3, 16], [8, 3, 22]);
+      const ang = 0.4;
+      const rot = (du, dv) => [8 + du * Math.cos(ang) - dv * Math.sin(ang), 3, 26 + du * Math.sin(ang) + dv * Math.cos(ang)];
+      pr.line([6, 3, 22], rot(-2, -2.5));
+      pr.line([10, 3, 22], rot(2, -2.5));
+      pr.poly([rot(-8, -2.5), rot(8, -2.5), rot(8, 2.5), rot(-8, 2.5)]);
+      pr.poly([rot(-11, -1.6), rot(-8, -1.6), rot(-8, 1.6), rot(-11, 1.6)]);
+    }
+
+    // Virtual Heroes: an arcade kiosk with its name on the marquee.
+    {
+      const pr = makeProp(198, 238, false);
+      pr.foot([[0, -3], [44, -3], [44, 14], [0, 14]]);
+      pr.poly([[0, 0, 30], [44, 0, 30], [44, 14, 30], [0, 14, 30]]);
+      pr.poly([[44, 0, 0], [44, 14, 0], [44, 14, 30], [44, 0, 30]]);
+      pr.poly([[0, 0, 0], [44, 0, 0], [44, 0, 30], [0, 0, 30]]);
+      pr.poly([[6, 0, 12], [38, 0, 12], [38, 0, 25], [6, 0, 25]]);
+      pr.poly([[16, 0, 14], [28, 0, 14], [28, 0, 23], [16, 0, 23]]);
+      pr.line([10, 0, 12], [10, 0, 16]);
+      pr.ring([10, 0, 16.8], 1.1);
+      pr.ring([32, 0, 14], 0.9);
+      pr.ring([35, 0, 14], 0.9);
+      pr.poly([[4, 0, 12], [40, 0, 12], [40, -3, 12], [4, -3, 12]]);
+      pr.poly([[-1, 0, 30], [45, 0, 30], [45, 0, 38], [-1, 0, 38]]);
+      pr.text('Virtual Heroes', [22, 0, 34], 'u', 5.4);
+    }
+
+    // Jabali: a lamp post with its name down the banner.
+    {
+      const pr = makeProp(528, 238, false);
+      pr.foot([[-3, 0], [10, 0], [10, 3], [-3, 3]]);
+      pr.poly([[-3, 0, 0], [3, 0, 0], [2, 0, 5], [-2, 0, 5]]);
+      pr.line([0, 0, 5], [0, 0, 56]);
+      pr.line([0, 0, 56], [-6, 0, 56]);
+      pr.poly([[-10, 0, 51], [-2, 0, 51], [-4, 0, 56], [-8, 0, 56]]);
+      pr.line([0, 0, 48], [10, 0, 48]);
+      pr.poly([[1, 0, 48], [10, 0, 48], [10, 0, 26], [5.5, 0, 29], [1, 0, 26]]);
+      pr.text('Jabali', [5.5, 0, 38.5], 'up', 5);
+    }
+
+    // Blackbaud: a park bench angled along the sidewalk, with a dedication
+    // plaque on the backrest.
+    {
+      const L = 46;
+      const D = 10;
+      const h = 8;
+      const pr = makeProp(34, 300, true, -1);
+      pr.foot([[0, 0], [L, 0], [L, D], [0, D]]);
+      pr.line([3, D - 1, 0], [3, D - 1, h]);
+      pr.line([L - 3, D - 1, 0], [L - 3, D - 1, h]);
+      pr.line([5, D, h], [5, D, h + 3]);
+      pr.line([L - 5, D, h], [L - 5, D, h + 3]);
+      pr.poly([[1, D, h + 3], [L - 1, D, h + 3], [L - 1, D, h + 14], [1, D, h + 14]]);
+      pr.poly([[L / 2 - 13, D, h + 5], [L / 2 + 13, D, h + 5], [L / 2 + 13, D, h + 12], [L / 2 - 13, D, h + 12]]);
+      pr.text('Blackbaud', [L / 2, D, h + 8.5], 'u', 4.8);
+      pr.poly([[0, 0, h], [L, 0, h], [L, D, h], [0, D, h]]);
+      pr.poly([[0, 0, h], [L, 0, h], [L, 0, h - 1.5], [0, 0, h - 1.5]]);
+      pr.line([3, 1, 0], [3, 1, h - 1.5]);
+      pr.line([L - 3, 1, 0], [L - 3, 1, h - 1.5]);
+    }
+
+    // Teen Health Research: a swing set angled along the sidewalk, with its
+    // name on the plank across the top.
+    {
+      const L = 70;
+      const pr = makeProp(612, 296, true, 1);
+      pr.foot([[0, -8], [L, -8], [L, 8], [0, 8]]);
+      pr.line([L - 2, 0, 36], [L - 2, -8, 0]);
+      pr.line([L - 2, 0, 36], [L - 2, 8, 0]);
+      const swing = (u) => {
+        pr.line([u, 0, 35], [u, 0, 12]);
+        pr.line([u + 9, 0, 35], [u + 9, 0, 12]);
+        pr.poly([[u - 1, -2.5, 12], [u + 10, -2.5, 12], [u + 10, 2.5, 12], [u - 1, 2.5, 12]]);
+      };
+      swing(44);
+      pr.line([0, 0, 36], [L, 0, 36]);
+      pr.poly([[4, 0, 37], [L - 4, 0, 37], [L - 4, 0, 46], [4, 0, 46]]);
+      pr.text('Teen Health Research', [L / 2, 0, 41.5], 'u', 5.2);
+      swing(18);
+      pr.line([2, 0, 36], [2, -8, 0]);
+      pr.line([2, 0, 36], [2, 8, 0]);
+    }
+  }
+
+  // Whether a spot on the sidewalk is taken by a prop.
+  function blocked(x, z) {
+    return props.some((pr) => x > pr.fx0 - 8 && x < pr.fx1 + 8 && z > pr.fz0 - 0.06 && z < pr.fz1 + 0.06);
+  }
 
   let t = 0;
   const agents = NAMES.map((name, i) => {
@@ -325,8 +512,11 @@
   function goSomewhere(a) {
     const dest = pick(PLACES.filter((p) => p !== a.place));
     a.dest = dest;
-    a.tx = between(dest.x0 + 14, dest.x1 - 14);
-    a.tz = between(0.05, 0.95);
+    for (let i = 0; i < 20; i++) {
+      a.tx = between(dest.x0 + 14, dest.x1 - 14);
+      a.tz = between(0.05, 0.95);
+      if (!blocked(a.tx, a.tz)) break;
+    }
     a.state = 'walk';
     a.place = null;
     a.face = a.tx >= a.x ? 1 : -1;
@@ -334,7 +524,7 @@
   }
 
   function startConvo(a, b) {
-    const type = Math.abs(a.opinion - b.opinion) < 0.7 ? 'agree' : 'argue';
+    const type = Math.abs(a.opinion - b.opinion) < 0.7 ? 'agree' : 'debate';
     const e = addEvent(type, [a, b], a.place, { until: t + between(4.5, 7.5) });
     const left = a.x <= b.x ? a : b;
     const right = left === a ? b : a;
@@ -373,7 +563,7 @@
       const push = Math.sign(a.opinion - b.opinion) || 1;
       a.opinion = clamp(a.opinion + push * dt * 0.04 * a.stubborn, -1, 1);
       b.opinion = clamp(b.opinion - push * dt * 0.04 * b.stubborn, -1, 1);
-      a.mood = b.mood = -1;
+      a.mood = b.mood = 0.6;
     }
     if (t > e.until) finishConvo(e);
   }
@@ -388,11 +578,11 @@
       m.until = t + between(1.5, 5);
       m.lastTalk = t;
     }
-    if (e.type === 'argue') {
+    if (e.type === 'debate') {
       const leaver = a.stubborn >= b.stubborn ? a : b;
       const other = leaver === a ? b : a;
       const dest = goSomewhere(leaver);
-      leaver.walkEvent = addEvent('storm', [leaver, other], dest);
+      leaver.walkEvent = addEvent('farewell', [leaver, other], dest);
     }
   }
 
@@ -458,7 +648,7 @@
       if (!a.convo) a.mood *= Math.pow(0.8, dt);
     }
     for (const e of events) {
-      if (e.active && (e.type === 'agree' || e.type === 'argue')) runConvo(e, dt);
+      if (e.active && (e.type === 'agree' || e.type === 'debate')) runConvo(e, dt);
     }
     matchmake(dt);
     trackGroups();
@@ -474,7 +664,7 @@
     close: 'Close-up',
     track: 'Tracking shot',
   };
-  const INTEREST = { argue: 5, storm: 4.6, group: 3.8, agree: 3.2, walk: 1.5 };
+  const INTEREST = { debate: 5, farewell: 4.6, group: 3.8, agree: 3.2, walk: 1.5 };
   const COUNTS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
 
   let shotCount = 0;
@@ -495,7 +685,7 @@
   }
 
   function kindFor(e) {
-    if (e.type === 'argue') return rand() < 0.55 ? 'close' : 'tight';
+    if (e.type === 'debate') return rand() < 0.55 ? 'close' : 'tight';
     if (e.type === 'agree') return 'two';
     if (e.type === 'group') return 'wide';
     return 'track';
@@ -514,18 +704,28 @@
     const other = subject ? e.members.find((m) => m !== subject) : null;
     switch (kind) {
       case 'wide':
-        return `Wide shot. ${names(e.members)} gather ${p.at}.`;
+        return pick([
+          `Wide shot. ${names(e.members)} gather ${p.at}.`,
+          `Wide shot. ${names(e.members)} catch up ${p.at}.`,
+        ]);
       case 'two':
         return pick([
           `Two-shot. ${e.members[0].name} and ${e.members[1].name} agree ${p.at}.`,
           `Two-shot. ${e.members[0].name} and ${e.members[1].name} find common ground ${p.at}.`,
+          `Two-shot. ${e.members[0].name} and ${e.members[1].name} share a laugh ${p.at}.`,
         ]);
       case 'close':
-        return `Close-up. ${subject.name} digs in as ${other.name} pushes back.`;
+        return pick([
+          `Close-up. ${subject.name} lights up with an idea as ${other.name} listens.`,
+          `Close-up. ${subject.name} makes the case while ${other.name} leans in.`,
+        ]);
       case 'tight':
-        return `Tight two-shot. ${other.name} argues with ${subject.name} ${p.at}.`;
+        return pick([
+          `Tight two-shot. ${other.name} and ${subject.name} trade ideas ${p.at}.`,
+          `Tight two-shot. ${other.name} and ${subject.name} brainstorm ${p.at}.`,
+        ]);
       case 'track':
-        if (e.type === 'storm') return `Tracking shot. ${e.members[0].name} walks away from ${e.members[1].name}.`;
+        if (e.type === 'farewell') return `Tracking shot. ${e.members[0].name} waves goodbye to ${e.members[1].name} and heads to ${p.to}.`;
         return `Tracking shot. ${e.members[0].name} heads to ${p.to}.`;
       default:
         return SHOT_NAMES[kind] + '.';
@@ -717,7 +917,7 @@
     ctx.stroke();
 
     let front = swing * 0.8;
-    if (isSpeaking(a)) front = a.convo.type === 'argue' ? f * 2.1 : f * 1.15;
+    if (isSpeaking(a)) front = a.convo.type === 'debate' ? f * 2.1 : f * 1.15;
     drawArm(ctx, a.x + f * 1.5 * s, neckY + 1.6 * s, front, armLen);
 
     ctx.fillStyle = C.panel;
@@ -783,15 +983,18 @@
     ctx.lineTo(a.x + a.face * 2 * s, fy - h - 0.5 * s);
     ctx.stroke();
     ctx.fillStyle = C.graphite;
-    if (e.type === 'argue') {
-      ctx.lineWidth = lw * 1.6;
+    if (e.type === 'debate') {
+      // A lightbulb: an idea taking shape.
+      ctx.lineWidth = lw * 1.1;
       ctx.beginPath();
-      ctx.moveTo(bx, by - ry * 0.55);
-      ctx.lineTo(bx, by + ry * 0.15);
+      ctx.arc(bx, by - ry * 0.2, 2 * s, Math.PI * 0.8, Math.PI * 2.2);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(bx, by + ry * 0.5, 0.75 * s, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(bx - 1.1 * s, by + ry * 0.38);
+      ctx.lineTo(bx + 1.1 * s, by + ry * 0.38);
+      ctx.moveTo(bx - 0.8 * s, by + ry * 0.6);
+      ctx.lineTo(bx + 0.8 * s, by + ry * 0.6);
+      ctx.stroke();
     } else {
       for (let i = -1; i <= 1; i++) {
         ctx.beginPath();
@@ -799,6 +1002,55 @@
         ctx.fill();
       }
     }
+  }
+
+  function strokeOne(ctx, sg) {
+    ctx.beginPath();
+    ctx.moveTo(sg.x0, sg.y0);
+    ctx.quadraticCurveTo(sg.cx, sg.cy, sg.x1, sg.y1);
+    ctx.stroke();
+  }
+
+  function drawProp(ctx, pr, lw) {
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const it of pr.items) {
+      if (it.kind === 'fill') {
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = C.panel;
+        ctx.beginPath();
+        ctx.moveTo(it.q[0][0], it.q[0][1]);
+        for (let i = 1; i < it.q.length; i++) ctx.lineTo(it.q[i][0], it.q[i][1]);
+        ctx.closePath();
+        ctx.fill();
+      } else if (it.kind === 'ink') {
+        ctx.strokeStyle = C.graphite;
+        ctx.globalAlpha = 0.2;
+        ctx.lineWidth = lw * 0.8;
+        strokeOne(ctx, it.b);
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = lw;
+        strokeOne(ctx, it.a);
+      } else if (it.kind === 'ring') {
+        ctx.strokeStyle = C.graphite;
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (it.kind === 'text') {
+        ctx.save();
+        ctx.transform(...it.m);
+        ctx.globalAlpha = 0.95;
+        ctx.fillStyle = C.graphite;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        setFont(ctx, 650, it.size);
+        ctx.fillText(it.text, 0, 0.2);
+        ctx.restore();
+      }
+    }
+    ctx.globalAlpha = 1;
   }
 
   // cssScale: CSS pixels per world unit, so strokes stay pencil-weight at any zoom.
@@ -837,10 +1089,14 @@
       ctx.fillText(l.text, l.x, l.y);
     }
 
-    const order = agents.slice().sort((a, b) => a.z - b.z);
-    for (const a of order) drawPerson(ctx, a, lw);
+
+    const order = [...agents.map((a) => ({ z: a.z, a })), ...props.map((pr) => ({ z: pr.z, pr }))].sort((m, n) => m.z - n.z);
+    for (const o of order) {
+      if (o.a) drawPerson(ctx, o.a, lw);
+      else drawProp(ctx, o.pr, lw);
+    }
     for (const e of events) {
-      if (e.active && (e.type === 'agree' || e.type === 'argue')) drawBubble(ctx, e, lw);
+      if (e.active && (e.type === 'agree' || e.type === 'debate')) drawBubble(ctx, e, lw);
     }
   }
 
@@ -987,6 +1243,12 @@
 
   function init() {
     buildScenery();
+    for (const a of agents) {
+      for (let i = 0; i < 20 && blocked(a.x, a.z); i++) {
+        a.x = between(a.place.x0 + 14, a.place.x1 - 14);
+        a.z = between(0.1, 0.95);
+      }
+    }
     // Run the street for a few seconds first so the storyboard is not empty.
     for (let i = 0; i < 30 * 13; i++) advance(1 / 30);
     updateCam(0, true);
